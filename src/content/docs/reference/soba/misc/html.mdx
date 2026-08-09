@@ -4,10 +4,10 @@ description: angular-three-soba/misc NgtsHTML component
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Html, { content, sceneGraphContent } from '@soba/misc/html/html?includeContent';
+import Html, { content, sceneGraphContent } from '@soba/misc/html/html.ts?includeContent';
 
-<ReferenceWrapper path="soba/misc/html" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Html client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Html client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
 
 A component for rendering HTML content positioned in 3D space. Creates a THREE.Group anchor point in the scene and projects HTML onto the canvas using CSS positioning or CSS 3D transforms.
@@ -137,3 +137,12 @@ const customCalculatePosition = (el, camera, size) => {
 	<div [htmlContent]="{ calculatePosition: customCalculatePosition }">Custom positioned content</div>
 </ngts-html>
 ```
+
+## Options
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `occlude` | `boolean \| 'raycast' \| 'blending' \| Object3D[]` | Controls occlusion behavior. Default: false |
+| `transform` | `boolean` | When true, uses CSS 3D transforms. When false, projects to 2D screen coordinates. Default: false |
+| `castShadow` | `boolean` | Forward shadow casting to occlusion mesh (blending mode only). Default: false |
+| `receiveShadow` | `boolean` | Forward shadow receiving to occlusion mesh (blending mode only). Default: false |

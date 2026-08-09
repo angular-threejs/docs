@@ -3,25 +3,24 @@ title: NgtpBrightnessContrast
 description: Brightness and contrast adjustment effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
 import BrightnessContrast, {
 	content,
 	sceneGraphContent,
-} from '@postprocessing/brightness-contrast/brightness-contrast?includeContent';
+} from '@postprocessing/brightness-contrast/brightness-contrast.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<BrightnessContrast client:only />
+			<BrightnessContrast client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The brightness/contrast effect allows you to adjust the overall brightness and contrast of your scene, useful for color correction and stylization.

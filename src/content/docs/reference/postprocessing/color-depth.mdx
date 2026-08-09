@@ -3,22 +3,21 @@ title: NgtpColorDepth
 description: Color depth reduction effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
-import ColorDepth, { content, sceneGraphContent } from '@postprocessing/color-depth/color-depth?includeContent';
+import ColorDepth, { content, sceneGraphContent } from '@postprocessing/color-depth/color-depth.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<ColorDepth client:only />
+			<ColorDepth client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The color depth effect reduces the number of colors in the scene, creating a posterized or retro look similar to older graphics hardware.

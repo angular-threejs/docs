@@ -1,4 +1,4 @@
-// Fetches compatibility matrix from angular-three-plugin at build time
+// Compatibility data is vendored so documentation builds are deterministic.
 
 export interface CombinedEntry {
 	angularThree: string;
@@ -23,29 +23,10 @@ export interface CompatMatrix {
 	packages: Record<string, PackageInfo>;
 }
 
-let cachedMatrix: CompatMatrix | null = null;
+import matrix from './compat-matrix.json';
 
 export async function getCompatMatrix(): Promise<CompatMatrix> {
-	if (cachedMatrix) {
-		return cachedMatrix;
-	}
-
-	try {
-		const response = await fetch('https://unpkg.com/angular-three-plugin@latest/compat-matrix.json');
-		if (!response.ok) {
-			throw new Error(`Failed to fetch compat matrix: ${response.statusText}`);
-		}
-
-		cachedMatrix = await response.json();
-		return cachedMatrix!;
-	} catch (error) {
-		console.error('Error fetching compat matrix:', error);
-		return {
-			updatedAt: new Date().toISOString(),
-			combined: [],
-			packages: {},
-		};
-	}
+	return matrix as CompatMatrix;
 }
 
 export async function getPackagePeerDeps(packageName: string): Promise<PackageEntry[]> {

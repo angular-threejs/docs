@@ -7,12 +7,75 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import PointerLockControls, {
 	content,
 	sceneGraphContent,
-} from '@soba/controls/pointer-lock-controls/pointer-lock-controls?includeContent';
+} from '@soba/controls/pointer-lock-controls/pointer-lock-controls.ts?includeContent';
 
 <ReferenceWrapper
-	path="soba/controls/pointer-lock-controls"
 	demoContent={content}
 	demoSceneGraphContent={sceneGraphContent}
 >
-	<PointerLockControls client:only />
+	<PointerLockControls client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsPointerLockControls` is a wrapper around Three.js [PointerLockControls](https://threejs.org/docs/#examples/en/controls/PointerLockControls) which provides first-person style controls by locking the mouse pointer.
+
+### Usage
+
+```angular-ts
+import { NgtsPointerLockControls } from 'angular-three-soba/controls';
+```
+
+```angular-html
+<ngts-pointer-lock-controls />
+```
+
+### With Selector
+
+Use the `selector` option to specify which elements should trigger pointer lock when clicked.
+
+```angular-html
+<ngts-pointer-lock-controls [options]="{ selector: '#lock-button' }" />
+```
+
+### Handling Events
+
+```angular-html
+<ngts-pointer-lock-controls
+  (lock)="onLock()"
+  (unlock)="onUnlock()"
+  (change)="onChange($event)"
+/>
+```
+
+```angular-ts
+onLock() {
+  console.log('Pointer locked');
+}
+
+onUnlock() {
+  console.log('Pointer unlocked');
+}
+
+onChange(event: any) {
+  console.log('Camera orientation changed');
+}
+```
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `lock` | `void` | Emits when the pointer is locked. |
+| `unlock` | `void` | Emits when the pointer is unlocked. |
+| `change` | `any` | Emits when the camera orientation changes. |
+
+## Options
+
+Extends [PointerLockControls](https://threejs.org/docs/#examples/en/controls/PointerLockControls).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `camera` | `THREE.Camera` | The camera to control. If not provided, the default camera will be used. |
+| `domElement` | `HTMLElement` | The DOM element to attach the controls to. If not provided, the current connected element will be used. |
+| `makeDefault` | `boolean` | Whether to make this control the default one. Default: false |
+| `enabled` | `boolean` | Whether the controls are enabled. Default: true |
+| `selector` | `string` | A CSS selector for elements that will trigger pointer lock on click. |

@@ -3,8 +3,7 @@ title: NgtSelection
 description: angular-three NgtSelection API
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import SelectionDemo from '@scenes/selection-demo/selection-demo';
+import SelectionDemo from '@scenes/selection-demo/selection-demo.ts';
 
 `NgtSelection` provides a declarative way to manage selections of objects in your scene graph. It's commonly used with postprocessing effects like `NgtpOutline` and `NgtpSelectiveBloom` to specify which objects should be affected declaratively.
 
@@ -77,11 +76,11 @@ The `NgtSelect` directive can be used on:
 - `ngt-mesh`: Selects only the individual mesh
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<SelectionDemo client:only />
+	<SelectionDemo client:only="@analogjs/astro-angular" />
 </div>
 
 <Tabs>
-    <TabItem label="scene-graph.ts">
+    <Tab title="scene-graph.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
     import { NgtArgs, NgtSelectionApi, type NgtThreeElements } from 'angular-three';
@@ -117,8 +116,8 @@ The `NgtSelect` directive can be used on:
         protected selected = signal<NgtThreeElements['ngt-mesh'] | null>(null);
     }
     ```
-    </TabItem>
-    <TabItem label="box.ts">
+    </Tab>
+    <Tab title="box.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, input, model, viewChild } from '@angular/core';
     import { beforeRender, NgtSelection, type NgtThreeElements } from 'angular-three';
@@ -155,6 +154,6 @@ The `NgtSelect` directive can be used on:
         }
     }
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>

@@ -4,8 +4,26 @@ description: angular-three-soba/performances NgtsAdaptiveDpr introduction
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import AdaptiveDpr, { content, sceneGraphContent } from '@soba/performances/adaptive/adaptive?includeContent';
+import AdaptiveDpr, { content, sceneGraphContent } from '@soba/performances/adaptive/adaptive.ts?includeContent';
 
-<ReferenceWrapper path="soba/performances/adaptive-dpr" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<AdaptiveDpr client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent} creditText="Credits: AdaptiveDpr from Drei" creditLink="https://drei.docs.pmnd.rs/performances/adaptive-dpr">
+	<AdaptiveDpr client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsAdaptiveDpr` is a port of [Drei's `AdaptiveDpr`](https://drei.docs.pmnd.rs/performances/adaptive-dpr) which dynamically adjusts the device pixel ratio (DPR) based on the canvas' performance settings to improve performance. This allows for dynamic quality adjustment to maintain performance, for example during camera movements (see `regress` flag in Soba's controls).
+
+### Usage
+
+```angular-ts
+import { NgtsAdaptiveDpr } from 'angular-three-soba/performances';
+```
+
+```angular-html
+<ngts-adaptive-dpr [pixelated]="pixelated()" />
+```
+
+## Inputs
+
+| Name | Type | Description | Required |
+| --- | --- | --- | --- |
+| `pixelated` | `boolean` | pixelated, default to false | no |

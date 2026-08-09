@@ -1,66 +1,25 @@
-# Starlight Starter Kit: Tailwind
+# Angular Three documentation
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+The documentation site for [Angular Three](https://angularthree.org), built with [Blume](https://blume.build), Astro, and Angular client islands.
 
-```
-npm create astro@latest -- --template starlight/tailwind
-```
+## Development setup
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/starlight/tree/main/examples/tailwind)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/starlight/tree/main/examples/tailwind)
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/withastro/starlight&create_from_path=examples/tailwind)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwithastro%2Fstarlight%2Ftree%2Fmain%2Fexamples%2Ftailwind&project-name=my-starlight-docs&repository-name=my-starlight-docs)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   ├── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-├── tailwind.config.mjs
-└── tsconfig.json
-```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🛠️ Development setup
-
-This project uses [mise](https://mise.jdx.dev/) to manage its Node.js and pnpm versions. After installing and activating mise, set up the repository with:
+This project uses [mise](https://mise.jdx.dev/) to manage Node.js and pnpm. The required versions are declared in [`mise.toml`](./mise.toml).
 
 ```shell
 mise install
 pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-The required tool versions are declared in [`mise.toml`](./mise.toml) and are selected automatically while working in the repository.
+## Commands
 
-## 🧞 Commands
+| Command           | Action                                              |
+| ----------------- | --------------------------------------------------- |
+| `pnpm dev`        | Start the local Blume development server            |
+| `pnpm check`      | Validate content and type-check the site            |
+| `pnpm build`      | Build the static site to `dist/`                    |
+| `pnpm preview`    | Preview the production build                        |
+| `pnpm update-ngt` | Update the Angular Three packages used by the demos |
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Site configuration lives in [`blume.config.ts`](./blume.config.ts), navigation in [`navigation.ts`](./navigation.ts), and documentation content in [`src/content/docs`](./src/content/docs).

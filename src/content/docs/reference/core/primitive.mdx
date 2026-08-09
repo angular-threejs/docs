@@ -4,7 +4,7 @@ description: angular-three ngt-primitive API
 ---
 
 import Credit from '@ui/credit.astro';
-import GLTFDemo from '@scenes/gltf-demo/gltf-demo';
+import GLTFDemo from '@scenes/gltf-demo/gltf-demo.ts';
 
 There are occasions where you have a pre-existing THREE.js object that you want to include in our Angular Three scene graph, you can use the `ngt-primitive` element to do this.
 
@@ -63,7 +63,7 @@ export class SceneGraph {
 ```
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<GLTFDemo client:only />
+	<GLTFDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://threejs.org/examples/#webgl_animation_keyframes">
 	Credits: THREE.js Animation Keyframes; Model Littlest Tokyo by Glen Fox

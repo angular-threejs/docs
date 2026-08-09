@@ -1,3 +1,8 @@
+declare module '*.png' {
+	const value: { readonly src: string };
+	export default value;
+}
+
 declare module '*.glb' {
 	const value: string;
 	export default value;

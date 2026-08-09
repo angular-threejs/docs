@@ -7,12 +7,73 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import TrackballControls, {
 	content,
 	sceneGraphContent,
-} from '@soba/controls/trackball-controls/trackball-controls?includeContent';
+} from '@soba/controls/trackball-controls/trackball-controls.ts?includeContent';
 
 <ReferenceWrapper
-	path="soba/controls/trackball-controls"
 	demoContent={content}
 	demoSceneGraphContent={sceneGraphContent}
 >
-	<TrackballControls client:only />
+	<TrackballControls client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsTrackballControls` is a wrapper around Three.js [TrackballControls](https://threejs.org/docs/#examples/en/controls/TrackballControls) which provides trackball-style camera controls. Unlike OrbitControls, TrackballControls have no restrictions on vertical rotation, allowing the camera to flip upside down.
+
+### Usage
+
+```angular-ts
+import { NgtsTrackballControls } from 'angular-three-soba/controls';
+```
+
+```angular-html
+<ngts-trackball-controls />
+```
+
+### With Options
+
+```angular-html
+<ngts-trackball-controls [options]="{ makeDefault: true }" />
+```
+
+### Handling Events
+
+```angular-html
+<ngts-trackball-controls
+  (changed)="onControlsChange($event)"
+  (started)="onStart()"
+  (ended)="onEnd()"
+/>
+```
+
+```angular-ts
+onControlsChange(event: any) {
+  console.log('Camera changed');
+}
+
+onStart() {
+  console.log('User interaction started');
+}
+
+onEnd() {
+  console.log('User interaction ended');
+}
+```
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `changed` | `any` | Emits when the camera position/orientation changes. |
+| `started` | `any` | Emits when user interaction starts. |
+| `ended` | `any` | Emits when user interaction ends. |
+
+## Options
+
+Extends [TrackballControls](https://threejs.org/docs/#examples/en/controls/TrackballControls).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `camera` | `THREE.Camera` | The camera to control. If not provided, the default camera will be used. |
+| `domElement` | `HTMLElement` | The DOM element to attach the controls to. If not provided, the current connected element will be used. |
+| `target` | `[number, number, number]` | The target point to orbit around. Default: [0, 0, 0] |
+| `makeDefault` | `boolean` | Whether to make this control the default one. Default: false |
+| `regress` | `boolean` | Whether to regress performance. Default: false |

@@ -4,10 +4,10 @@ description: angular-three-soba/misc depthBuffer API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import DepthBuffer, { content, sceneGraphContent } from '@soba/misc/depth-buffer/depth-buffer?includeContent';
+import DepthBuffer, { content, sceneGraphContent } from '@soba/misc/depth-buffer/depth-buffer.ts?includeContent';
 
-<ReferenceWrapper path="soba/misc/depth-buffer" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<DepthBuffer client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<DepthBuffer client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
 
 Creates a depth buffer texture that captures scene depth information. Renders the scene to an off-screen FBO with a depth texture attachment, which can be used for effects like soft particles, SSAO, or custom shaders.
@@ -95,3 +95,16 @@ class SoftParticles {
 :::note
 `injectDepthBuffer` is deprecated. Use `depthBuffer` instead.
 :::
+
+## Arguments
+
+| Name | Type | Description | Required |
+| --- | --- | --- | --- |
+| `params` | `() => { size?: number; frames?: number }` | Signal returning configuration object with size (resolution, default 256) and frames (number of frames to render, default Infinity) | no |
+| `options` | `{ injector?: Injector }` | Optional configuration object with injector | no |
+
+## Returns
+
+| Type | Description | Properties |
+| --- | --- | --- |
+| `THREE.DepthTexture` | A depth texture that captures scene depth information |  |

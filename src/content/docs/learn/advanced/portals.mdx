@@ -5,8 +5,8 @@ description: Portals in Angular Three
 
 import FloatingCodeBlock from '@ui/floating-code-block.astro';
 import Credit from '@ui/credit.astro';
-import TemplateOutletDemo from '@scenes/template-outlet/template-outlet';
-import HudDemo from '@scenes/hud-demo/hud-demo';
+import TemplateOutletDemo from '@scenes/template-outlet/template-outlet.ts';
+import HudDemo from '@scenes/hud-demo/hud-demo.ts';
 
 Portals might have different meaning depending on the use-cases. In general,
 it means that we want to render something as children of something else without following
@@ -82,7 +82,7 @@ export class SceneGraph {
 ```
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<TemplateOutletDemo client:only step={1} />
+	<TemplateOutletDemo client:only="@analogjs/astro-angular" step={1} />
 </div>
 <Credit link="https://threlte.xyz/docs/reference/extras/portal#render-to-a-portaltarget">
 	Credits: Threlte's PortalTarget Demo
@@ -197,6 +197,6 @@ over `THREE.PerspectiveCamera` that has the ability to make itself the default c
 />
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<HudDemo client:only step={1} />
+	<HudDemo client:only="@analogjs/astro-angular" step={1} />
 </div>
 <Credit link="https://drei.docs.pmnd.rs/portals/hud">Credits: R3F Drei's HUD</Credit>

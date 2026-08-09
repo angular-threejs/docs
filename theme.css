@@ -1,0 +1,75 @@
+/* Angular Three additions layered after Blume's generated theme. */
+@theme {
+	--color-accent-200: #f5b4ed;
+	--color-accent-500: #dc087d;
+	--color-accent-600: #9717e7;
+	--color-accent-900: #5600a8;
+	--color-accent-950: #320066;
+}
+
+:root {
+	--blume-content-width: 72rem;
+	--ng-hot-red: #e40035;
+	--ng-vivid-pink: #dc087d;
+	--ng-electric-violet: #6c00f5;
+	--ng-brand-gradient: linear-gradient(
+		90deg,
+		var(--ng-hot-red) 0%,
+		#f60a48 24%,
+		var(--ng-vivid-pink) 50%,
+		#9717e7 75%,
+		var(--ng-electric-violet) 100%
+	);
+
+	/* Compatibility tokens used by the small local Astro components. */
+	--sl-color-gray-2: var(--blume-muted-foreground);
+	--sl-color-gray-5: var(--blume-border);
+	--sl-color-gray-6: var(--blume-muted);
+	--sl-color-gray-7: var(--blume-background);
+	--sl-color-text-accent: var(--blume-accent);
+	--sl-color-accent-high: var(--blume-accent);
+}
+
+.prose astro-island[ng-version],
+.prose ngt-canvas {
+	margin-top: 0;
+}
+
+/* The landing page is intentionally a sequence of full demo sections. */
+.prose > section {
+	max-width: none;
+}
+
+/* Angular's press-kit red → pink → violet gradient is the primary brand cue. */
+html [data-blume-banner][data-banner-key] {
+	background: var(--ng-brand-gradient);
+	color: white;
+}
+
+html [data-blume-banner][data-banner-key] [data-blume-banner-dismiss] {
+	color: rgb(255 255 255 / 80%);
+}
+
+[data-blume-header]::after {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 1px;
+	content: '';
+	background: var(--ng-brand-gradient);
+	opacity: 0.55;
+}
+
+[data-blume-header] nav a[aria-current='page'],
+[data-blume-nav-drawer] a[aria-current='page'] {
+	color: var(--blume-accent);
+	background: color-mix(in srgb, var(--blume-accent) 9%, transparent);
+}
+
+/* Preserve the gradient-highlighted words from the original landing page. */
+.prose > section .text-accent-600 {
+	color: transparent;
+	background: var(--ng-brand-gradient);
+	background-clip: text;
+	-webkit-background-clip: text;
+}

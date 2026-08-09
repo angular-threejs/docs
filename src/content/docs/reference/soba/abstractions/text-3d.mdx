@@ -4,8 +4,56 @@ description: angular-three-soba/abstractions NgtsText3D API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Text3D, { content, sceneGraphContent } from '@soba/abstractions/text-3d/text-3d?includeContent';
+import Text3D, { content, sceneGraphContent } from '@soba/abstractions/text-3d/text-3d.ts?includeContent';
 
-<ReferenceWrapper path="soba/abstractions/text-3d" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Text3D client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent} creditText="Credits: Text3D Alignment" creditLink="https://codesandbox.io/p/sandbox/text3d-alignment-forked-p8psjr?file=/src/App.js:44,33">
+	<Text3D client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsText3D` renders 3D text using [TextGeometry](https://threejs.org/docs/index.html#examples/en/geometries/TextGeometry)
+
+### Usage
+
+```angular-ts
+import { NgtsText3D } from 'angular-three-soba/abstractions';
+```
+
+```angular-html
+<ngts-text-3d text="hello\nworld" [font]="fontUrl" />
+```
+
+### Custom Material
+
+`NgtsText3D` can accept custom material(s) via content projection.
+
+```angular-html
+<ngts-text-3d text="hello world" [font]="fontUrl">
+    <ngt-mesh-basic-material [color]="color()" />
+</ngts-text-3d>
+```
+
+### Alignment
+
+You can align `NgtsText3D` by wrapping it with [`NgtsCenter`](/reference/soba/staging/center) component.
+
+```angular-html
+<ngts-center [options]="{ top: true, left: true }">
+    <ngts-text-3d text="hello\nworld" [font]="fontUrl" />
+</ngts-center>
+```
+
+## Inputs
+
+| Name | Type | Description | Required |
+| --- | --- | --- | --- |
+| `text` | `string` | text to render | yes |
+| `font` | `string` | url of the font | yes |
+
+## Options
+
+Extends [THREE.Mesh](https://threejs.org/docs/index.html#api/en/objects/Mesh), [TextGeometryParameters](https://github.com/pmndrs/three-stdlib/blob/main/src/geometries/TextGeometry.ts#L5).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bevelSegments` | `number` | The number of vertical/horizontal segments that make up each glyph's rectangular plane. Default: 4 |
+| `smooth` | `number` | Merges vertices with a tolerance and calls computeVertexNormals() |

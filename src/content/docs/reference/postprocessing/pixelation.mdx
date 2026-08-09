@@ -3,22 +3,21 @@ title: NgtpPixelation
 description: Retro pixelation effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
-import Pixelation, { content, sceneGraphContent } from '@postprocessing/pixelation/pixelation?includeContent';
+import Pixelation, { content, sceneGraphContent } from '@postprocessing/pixelation/pixelation.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<Pixelation client:only />
+			<Pixelation client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The pixelation effect reduces the resolution of the rendered image, creating a retro, 8-bit style appearance.

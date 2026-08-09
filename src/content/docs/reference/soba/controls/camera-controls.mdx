@@ -7,8 +7,39 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import CameraControls, {
 	content,
 	sceneGraphContent,
-} from '@soba/controls/camera-controls/camera-controls?includeContent';
+} from '@soba/controls/camera-controls/camera-controls.ts?includeContent';
 
-<ReferenceWrapper path="soba/controls/camera-controls" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<CameraControls client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent} creditText="Credits: Drei camera controls" creditLink="https://codesandbox.io/s/sew669">
+	<CameraControls client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsCameraControls` is a port of [Drei's CameraControls](https://drei.docs.pmnd.rs/controls/camera-controls) that is a wrapper around [CameraControls](https://github.com/yomotsu/camera-controls) which allows you to control the camera with mouse and touch events.
+
+### Usage
+
+```angular-ts
+import { NgtsCameraControls } from 'angular-three-soba/controls';
+```
+
+```angular-html
+<ngts-camera-controls />
+```
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `changed` | `any` | The event object that is emitted when the camera is changed. |
+| `started` | `any` | The event object that is emitted when the camera starts moving. |
+| `ended` | `any` | The event object that is emitted when the camera stops moving. |
+
+## Options
+
+Extends [CameraControls](https://github.com/yomotsu/camera-controls).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `camera` | `NgtCamera` | The camera to control. If not provided, the default camera will be used. |
+| `domElement` | `HTMLElement` | The DOM element to attach the controls to. If not provided, the current connected element will be used. |
+| `makeDefault` | `boolean` | Whether to make this control the default one. Default: false |
+| `regress` | `boolean` | Whether to regress performance. Default: false |

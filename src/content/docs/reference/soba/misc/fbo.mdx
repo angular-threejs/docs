@@ -4,10 +4,10 @@ description: angular-three-soba/misc fbo API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Fbo, { content, sceneGraphContent } from '@soba/misc/fbo/fbo?includeContent';
+import Fbo, { content, sceneGraphContent } from '@soba/misc/fbo/fbo.ts?includeContent';
 
-<ReferenceWrapper path="soba/misc/fbo" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Fbo client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Fbo client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
 
 Creates a `WebGLRenderTarget` (Frame Buffer Object) for off-screen rendering. The FBO is automatically sized to the canvas dimensions if width/height are not specified, and is disposed on component destroy.
@@ -120,3 +120,16 @@ A structural directive that renders a part of your scene into an FBO using `ng-t
 :::note
 `injectFBO` is deprecated. Use `fbo` instead.
 :::
+
+## Arguments
+
+| Name | Type | Description | Required |
+| --- | --- | --- | --- |
+| `params` | `() => NgtsFBOParams` | Signal returning FBO configuration with width, height, and settings | no |
+| `options` | `{ injector?: Injector }` | Optional configuration object with injector | no |
+
+## Returns
+
+| Type | Description | Properties |
+| --- | --- | --- |
+| `THREE.WebGLRenderTarget` | A WebGLRenderTarget for off-screen rendering |  |

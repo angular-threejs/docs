@@ -4,8 +4,21 @@ description: angular-three-soba/abstractions NgtsBillboard API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Billboard, { content, sceneGraphContent } from '@soba/abstractions/billboard/billboard?includeContent';
+import Billboard, { content, sceneGraphContent } from '@soba/abstractions/billboard/billboard.ts?includeContent';
 
-<ReferenceWrapper path="soba/abstractions/billboard" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Billboard client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Billboard client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+A component that rotates its contents to always face the camera (billboarding effect). Useful for sprites, labels, or any content that should always face the viewer.
+
+## Options
+
+Extends [THREE.Group](https://threejs.org/docs/index.html#api/en/objects/Group).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `follow` | `boolean` | Whether the billboard should follow (face) the camera. Default true. |
+| `lockX` | `boolean` | Lock rotation on the X axis, preventing the billboard from rotating around X. Default false. |
+| `lockY` | `boolean` | Lock rotation on the Y axis, preventing the billboard from rotating around Y. Default false. |
+| `lockZ` | `boolean` | Lock rotation on the Z axis, preventing the billboard from rotating around Z. Default false. |

@@ -4,10 +4,10 @@ description: angular-three-soba/misc sampler API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Sampler, { content, sceneGraphContent } from '@soba/misc/sampler/sampler?includeContent';
+import Sampler, { content, sceneGraphContent } from '@soba/misc/sampler/sampler.ts?includeContent';
 
-<ReferenceWrapper path="soba/misc/sampler" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Sampler client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Sampler client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
 
 Utilities for distributing instances across a mesh surface using THREE.js `MeshSurfaceSampler`.
@@ -148,3 +148,11 @@ class MyComponent {
 ### Return Value
 
 Returns a `Signal<THREE.InstancedBufferAttribute>` containing the transform matrices.
+
+## Options
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `count` | `number` | Number of samples to distribute across the mesh surface. Default: 16 |
+| `weight` | `string` | Name of a vertex attribute for weighted sampling. Higher values = more likely to be sampled |
+| `transform` | `TransformFn` | Custom transform function applied to each sampled instance |

@@ -3,25 +3,24 @@ title: NgtpChromaticAberration
 description: Chromatic aberration post-processing effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
 import ChromaticAberration, {
 	content,
 	sceneGraphContent,
-} from '@postprocessing/chromatic-aberration/chromatic-aberration?includeContent';
+} from '@postprocessing/chromatic-aberration/chromatic-aberration.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<ChromaticAberration client:only />
+			<ChromaticAberration client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 Chromatic aberration simulates the color fringing that occurs in real camera lenses, where different wavelengths of light are focused at slightly different points.

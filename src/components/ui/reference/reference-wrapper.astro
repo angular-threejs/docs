@@ -1,56 +1,37 @@
 ---
-import { getEntry, render } from 'astro:content';
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
-import DemoWrapper from '@ui/demo-wrapper.astro';
+import CodeBlock from 'blume/components/content/CodeBlock.astro';
+import Tab from 'blume/components/content/Tab.astro';
+import Tabs from 'blume/components/content/Tabs.astro';
 import Credit from '@ui/credit.astro';
-
-import ReferenceOptions from './reference-options.astro';
-import ReferenceIO from './reference-io.astro';
-import ReferenceReturns from './reference-returns.astro';
+import DemoWrapper from '@ui/demo-wrapper.astro';
 
 interface Props {
-	path: string;
 	demoContent?: string;
 	demoSceneGraphContent?: string;
+	creditText?: string;
+	creditLink?: string;
 }
 
-const { path, demoContent, demoSceneGraphContent } = Astro.props;
-
-const entry = await getEntry('references', path);
-
-if (!entry) {
-	throw new Error(`Reference ${path} not found`);
-}
-
-const { options, outputs, inputs, credits, arguments: args, returns } = entry.data;
-const { Content } = await render(entry);
+const { demoContent, demoSceneGraphContent, creditText, creditLink } = Astro.props;
 ---
 
 {
 	demoContent ? (
 		<Tabs>
-			<TabItem label="Preview">
+			<Tab title="Preview">
 				<DemoWrapper>
 					<slot />
 				</DemoWrapper>
-				{credits ? <Credit link={credits.link}>{credits.text}</Credit> : null}
-			</TabItem>
-			<TabItem label="canvas.ts">
-				<Code code={demoContent} lang="angular-ts" />
-			</TabItem>
+				{creditText && creditLink ? <Credit link={creditLink}>{creditText}</Credit> : null}
+			</Tab>
+			<Tab title="canvas.ts">
+				<CodeBlock code={demoContent} lang="angular-ts" />
+			</Tab>
 			{demoSceneGraphContent ? (
-				<TabItem label="scene-graph.ts">
-					<Code code={demoSceneGraphContent} lang="angular-ts" />
-				</TabItem>
+				<Tab title="scene-graph.ts">
+					<CodeBlock code={demoSceneGraphContent} lang="angular-ts" />
+				</Tab>
 			) : null}
 		</Tabs>
 	) : null
 }
-
-<Content />
-
-{inputs ? <ReferenceIO title="Inputs" items={inputs} withRequired /> : null}
-{outputs ? <ReferenceIO title="Outputs" items={outputs} /> : null}
-{options ? <ReferenceOptions options={options} /> : null}
-{args ? <ReferenceIO title="Arguments" items={args} withRequired /> : null}
-{returns ? <ReferenceReturns title="Returns" items={returns} /> : null}

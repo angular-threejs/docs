@@ -1,0 +1,28 @@
+---
+import BlumePage from 'blume/components/BlumePage.astro';
+import PageLayout from 'blume/components/layout/PageLayout.astro';
+import data from 'blume:data';
+
+const home = data.routes.find((route) => route.path === '/');
+if (!home) throw new Error('Home content route not found');
+const { config } = data;
+---
+
+<PageLayout
+	site={{ title: config.title, description: config.description }}
+	logo={config.logo}
+	banner={config.banner}
+	analytics={config.analytics}
+	navigation={data.navigation}
+	favicon={config.favicon}
+	fontCssVars={data.fontCssVars}
+	themeMode={config.theme.mode}
+	searchEnabled={config.search.enabled}
+	siteUrl={config.site}
+	ogEnabled={config.og.enabled}
+	page={{ title: config.title, description: config.description, route: '/' }}
+>
+	<div class="prose mx-auto w-full max-w-none px-6">
+		<BlumePage id={home.entryId} collection={home.collection} />
+	</div>
+</PageLayout>

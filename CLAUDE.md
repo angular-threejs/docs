@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with the Angular Three d
 
 ## Repository Overview
 
-This is the Astro-based documentation site for Angular Three. It uses Starlight theme.
+This is the Blume-based documentation site for Angular Three. It uses Astro with Analog-powered Angular client islands.
 
 ## Source Code Reference
 
@@ -44,9 +44,8 @@ src/content/
 │       ├── core/               # Core library APIs
 │       ├── soba/               # Soba components
 │       └── plugin/             # Nx plugin
-├── references/                 # Detailed API references (markdown)
-│   └── soba/                   # Soba component references
 └── snippets/                   # Reusable code snippets
+pages/                          # Custom full-width home and blog index routes
 ```
 
 ## Commands
@@ -81,6 +80,8 @@ When documenting a component/function:
 - Use Angular 19+ syntax (signals, new control flow)
 - Import from published packages: `angular-three`, `angular-three-soba/*`
 - Keep examples minimal but complete
+- Import page-local Angular components with a `.ts` suffix
+- Render every Angular MDX island with `client:only="@analogjs/astro-angular"`
 
 ### Frontmatter
 
@@ -131,6 +132,10 @@ To get accurate API information, read from the source repo:
 # etc.
 ```
 
-## Sidebar Configuration
+## Site Configuration
 
-The sidebar is configured in `astro.sidebar.mjs`. Update this when adding new pages.
+- Site, theme, deployment, Astro integrations: `blume.config.ts`
+- Tabs, sidebar, and featured navigation: `navigation.ts`
+- Theme additions: `theme.css`
+
+Keep API prose and generated tables directly in the owning MDX page so Blume includes them in search, TOCs, raw Markdown, and LLM exports.

@@ -3,22 +3,21 @@ title: NgtpToneMapping
 description: HDR to LDR tone mapping effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
-import ToneMapping, { content, sceneGraphContent } from '@postprocessing/tone-mapping/tone-mapping?includeContent';
+import ToneMapping, { content, sceneGraphContent } from '@postprocessing/tone-mapping/tone-mapping.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<ToneMapping client:only />
+			<ToneMapping client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The tone mapping effect converts High Dynamic Range (HDR) values to Low Dynamic Range (LDR) for display. This is essential when using HDR rendering or physically-based lighting.

@@ -15,7 +15,7 @@ import terrazoUrl from '@common-assets/terrazo.png' with { loader: 'file' };
 	template: `
 		<ngtp-effect-composer>
 			@if (result.value(); as lut) {
-				<ngtp-lut [options]="{ lut, tetrahedralInterpolation: true }" />
+				<ngtp-lut [options]="{ lut: lut.texture3D, tetrahedralInterpolation: true }" />
 			}
 		</ngtp-effect-composer>
 	`,

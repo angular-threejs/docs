@@ -140,7 +140,7 @@ export class Shoe {
 			const model = this.modelRef()?.nativeElement;
 			if (!model) return;
 
-			objectEvents.ngtObjectEvents.set(model);
+			objectEvents.events.set(model);
 		});
 	}
 }

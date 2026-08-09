@@ -3,11 +3,10 @@ title: Loading Assets
 description: Loading assets in 3D applications
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
-import GLTFDemo from '@scenes/gltf-demo/gltf-demo';
-import GLTFDemoAnimation from '@scenes/gltf-demo-animation/gltf-demo-animation';
-import TextureDemo from '@scenes/texture-demo/texture-demo';
+import GLTFDemo from '@scenes/gltf-demo/gltf-demo.ts';
+import GLTFDemoAnimation from '@scenes/gltf-demo-animation/gltf-demo-animation.ts';
+import TextureDemo from '@scenes/texture-demo/texture-demo.ts';
 
 In a THREE.js application, there are various types of assets that you can load and THREE.js provides [different types of loaders](https://threejs.org/docs/index.html?q=loader)
 for these different types of assets.
@@ -118,8 +117,8 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<GLTFDemo client:only />
+<div class="border-accent-600 dark:border-accent-200 h-[600px] w-full rounded border border-dashed">
+	<GLTFDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://threejs.org/examples/#webgl_animation_keyframes">
 	Credits: THREE.js Animation Keyframes; Model Littlest Tokyo by Glen Fox
@@ -184,8 +183,8 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<GLTFDemoAnimation client:only />
+<div class="border-accent-600 dark:border-accent-200 h-[600px] w-full rounded border border-dashed">
+	<GLTFDemoAnimation client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://threejs.org/examples/#webgl_animation_keyframes">
 	Credits: THREE.js Animation Keyframes; Model Littlest Tokyo by Glen Fox
@@ -228,7 +227,7 @@ export class MyCmp {
 }
 ```
 
-Similarly to GLTF assets, you can use a dedicated [`textureResource`](/reference/soba/loaders/texture) instead of `loaderResource`
+Similarly to GLTF assets, you can use a dedicated [`textureResource`](/reference/soba/loaders/texture-resource) instead of `loaderResource`
 
 ```angular-ts
 // scene-graph.ts
@@ -281,8 +280,8 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<TextureDemo client:only />
+<div class="border-accent-600 dark:border-accent-200 h-[600px] w-full rounded border border-dashed">
+	<TextureDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://franky-arkon-digital.medium.com/make-your-own-earth-in-three-js-8b875e281b1e">
 	Credits: Make your own Earth in Three.js by Franky Hung

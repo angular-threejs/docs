@@ -3,9 +3,8 @@ title: On-demand Rendering
 description: Performance / on-demand rendering in Angular Three
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
-import ColorGradingDemo from '@scenes/color-grading-demo/color-grading-demo';
+import ColorGradingDemo from '@scenes/color-grading-demo/color-grading-demo.ts';
 
 Like most THREE.js applications, Angular Three typically operates in a game loop that executes 60 times per second (60fps). This approach works well for scenes with constant animation or movement, like games.
 
@@ -14,7 +13,7 @@ However, continuous rendering cycle can be the primary cause of battery drain an
 Angular Three allows you to opt-in to on-demand rendering, which triggers renders only when changes occur. This optimization significantly reduces battery consumption and minimizes system load.
 
 <Tabs>
-    <TabItem label="canvas.ts">
+    <Tab title="canvas.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from "@angular/core";
     import { NgtCanvas, } from "angular-three/dom";
@@ -37,8 +36,8 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
         protected frameloop = computed(() => (this.onDemand() ? "demand" : "always"));
     }
     ```
-    </TabItem>
-    <TabItem label="scene-graph.ts">
+    </Tab>
+    <Tab title="scene-graph.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
     import { NgtsEnvironment } from "angular-three-soba/staging";
@@ -64,8 +63,8 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
         protected readonly Math = Math;
     }
     ```
-    </TabItem>
-    <TabItem label="sphere.ts">
+    </Tab>
+    <Tab title="sphere.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
     import { NgtArgs } from "angular-three";
@@ -89,8 +88,8 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
         protected texture = textureResource(() => terrazoUrl.src);
     }
     ```
-    </TabItem>
-    <TabItem label="grading.ts">
+    </Tab>
+    <Tab title="grading.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component } from "@angular/core";
     import { NgtpEffectComposer, NgtpLUT } from "angular-three-postprocessing";
@@ -118,12 +117,12 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
         );
     }
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<ColorGradingDemo client:only />
+	<ColorGradingDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://drei.docs.pmnd.rs/portals/color-grading">Credits: R3F Drei's Color Grading</Credit>
 

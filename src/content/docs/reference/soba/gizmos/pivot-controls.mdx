@@ -4,8 +4,80 @@ description: angular-three-soba/gizmos NgtsPivotControls API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import PivotControls, { content, sceneGraphContent } from '@soba/gizmos/pivot-controls/pivot-controls?includeContent';
+import PivotControls, { content, sceneGraphContent } from '@soba/gizmos/pivot-controls/pivot-controls.ts?includeContent';
 
-<ReferenceWrapper path="soba/gizmos/pivot-controls" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<PivotControls client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<PivotControls client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsPivotControls` is an interactive pivot-style gizmo with arrows for translation, plane sliders for 2D movement, rotators for rotation, and spheres for scaling. Supports transformation limits and anchor points.
+
+### Usage
+
+```angular-ts
+import { NgtsPivotControls } from 'angular-three-soba/gizmos';
+```
+
+Basic usage:
+
+```angular-html
+<ngts-pivot-controls [options]="{ scale: 0.5 }">
+  <ngt-mesh>
+    <ngt-box-geometry />
+    <ngt-mesh-standard-material />
+  </ngt-mesh>
+</ngts-pivot-controls>
+```
+
+With limits and callbacks:
+
+```angular-html
+<ngts-pivot-controls
+  [options]="{
+    disableRotations: true,
+    disableScaling: true,
+    translationLimits: [[-1, 1], undefined, undefined]
+  }"
+  (dragged)="onDrag($event)"
+  (dragStarted)="onDragStart($event)"
+  (dragEnded)="onDragEnd()"
+>
+  <ngt-mesh />
+</ngts-pivot-controls>
+```
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `dragStarted` | `any` | Emits when drag operation starts. |
+| `dragged` | `any` | Emits during drag with transform matrices. |
+| `dragEnded` | `any` | Emits when drag operation ends. |
+
+## Options
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `enabled` | `boolean` | Whether the control is enabled. Default: true |
+| `scale` | `number` | Scale of the gizmo. Default: 1 |
+| `lineWidth` | `number` | Width of the gizmo lines. Default: 4 |
+| `fixed` | `boolean` | If true, gizmo remains constant in screen size. Default: false |
+| `offset` | `[number, number, number]` | Position offset of the pivot point. Default: [0, 0, 0] |
+| `rotation` | `[number, number, number]` | Starting rotation of the gizmo in radians. Default: [0, 0, 0] |
+| `matrix` | `Matrix4` | Starting transformation matrix. Default: undefined |
+| `anchor` | `[number, number, number]` | Bounding box anchor point [-1, 0, +1] per axis. Default: undefined |
+| `autoTransform` | `boolean` | Auto-apply local transform on drag. Default: true |
+| `activeAxes` | `[boolean, boolean, boolean]` | Which axes are active [x, y, z]. Default: [true, true, true] |
+| `disableAxes` | `boolean` | Disables all translation arrows. Default: false |
+| `disableSliders` | `boolean` | Disables all plane sliders. Default: false |
+| `disableRotations` | `boolean` | Disables all rotation handles. Default: false |
+| `disableScaling` | `boolean` | Disables all scaling spheres. Default: false |
+| `translationLimits` | `[[number, number] \| undefined, [number, number] \| undefined, [number, number] \| undefined]` | Translation limits per axis as [min, max] pairs. Default: undefined |
+| `rotationLimits` | `[[number, number] \| undefined, [number, number] \| undefined, [number, number] \| undefined]` | Rotation limits per axis as [min, max] pairs. Default: undefined |
+| `scaleLimits` | `[[number, number] \| undefined, [number, number] \| undefined, [number, number] \| undefined]` | Scale limits per axis as [min, max] pairs. Default: undefined |
+| `axisColors` | `[string, string, string]` | Colors for the X, Y, and Z axes. Default: ['#ff2060', '#20df80', '#2080ff'] |
+| `hoveredColor` | `string` | Color when a gizmo element is hovered. Default: '#ffff40' |
+| `annotations` | `boolean` | Whether to show HTML value annotations. Default: false |
+| `depthTest` | `boolean` | Whether gizmo is occluded by scene geometry. Default: true |
+| `opacity` | `number` | Opacity of the gizmo elements. Default: 1 |
+| `visible` | `boolean` | Whether the gizmo is visible. Default: true |

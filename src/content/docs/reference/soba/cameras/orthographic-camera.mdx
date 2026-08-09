@@ -7,12 +7,38 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import OrthographicCamera, {
 	content,
 	sceneGraphContent,
-} from '@soba/cameras/orthographic-camera/orthographic-camera?includeContent';
+} from '@soba/cameras/orthographic-camera/orthographic-camera.ts?includeContent';
 
-<ReferenceWrapper
-	path="soba/cameras/orthographic-camera"
-	demoContent={content}
-	demoSceneGraphContent={sceneGraphContent}
->
-	<OrthographicCamera client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<OrthographicCamera client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+A responsive [`THREE.OrthographicCamera`](https://threejs.org/docs/#api/en/cameras/OrthographicCamera) with the ability to set itself as the default camera.
+
+### Usage
+
+```angular-ts
+import { NgtsOrthographicCamera } from 'angular-three-soba/cameras';
+```
+
+```angular-html
+<ngt-canvas>
+    <ng-template canvasContent>
+        <ngts-orthographic-camera [options]="{ makeDefault: true }" />
+    </ng-template>
+</ngt-canvas>
+```
+
+`NgtsOrthographicCamera` API is the same as [`NgtsPerspectiveCamera`](./perspective-camera).
+
+## Options
+
+Extends [THREE.OrthographicCamera](https://threejs.org/docs/index.html#api/en/cameras/OrthographicCamera).
+
+| Name          | Type            | Description                                                            |
+| ------------- | --------------- | ---------------------------------------------------------------------- |
+| `frames`      | `number`        | how many frames to render the FBO, default to Infinity                 |
+| `resolution`  | `number`        | the resolution of the FBO, default to 256                              |
+| `envMap`      | `THREE.Texture` | custom environment map that is temporarily set as the scene background |
+| `makeDefault` | `boolean`       | registers the camera as the system default, default to false           |
+| `manual`      | `boolean`       | makes the camera manual, default to false                              |

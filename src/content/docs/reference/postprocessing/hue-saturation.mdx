@@ -3,25 +3,24 @@ title: NgtpHueSaturation
 description: Hue and saturation adjustment effect
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
 import HueSaturation, {
 	content,
 	sceneGraphContent,
-} from '@postprocessing/hue-saturation/hue-saturation?includeContent';
+} from '@postprocessing/hue-saturation/hue-saturation.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<HueSaturation client:only />
+			<HueSaturation client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The hue/saturation effect allows you to shift colors and adjust color intensity across the entire scene.

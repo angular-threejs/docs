@@ -4,10 +4,10 @@ description: angular-three-soba/misc NgtsDecal component
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Decal, { content, sceneGraphContent } from '@soba/misc/decal/decal?includeContent';
+import Decal, { content, sceneGraphContent } from '@soba/misc/decal/decal.ts?includeContent';
 
-<ReferenceWrapper path="soba/misc/decal" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Decal client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Decal client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
 
 Abstraction around THREE.js `DecalGeometry`. Projects textures onto mesh surfaces for effects like stickers, logos, or damage marks.
@@ -101,3 +101,15 @@ Set `debug: true` to visualize the decal's bounding box:
 	<ngt-mesh-basic-material color="red" />
 </ngts-decal>
 ```
+
+## Options
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `map` | `THREE.Texture` | The texture to use for the decal |
+| `position` | `[number, number, number]` | Position of the decal. Default: [0, 0, 0] |
+| `rotation` | `[number, number, number] \| number` | Rotation of the decal. A single number spins around the normal |
+| `scale` | `number \| [number, number, number]` | Scale of the decal. Default: 1 |
+| `debug` | `boolean` | Makes the bounding box of the decal visible. Default: false |
+| `depthTest` | `boolean` | Whether to enable depth testing. Default: false |
+| `polygonOffsetFactor` | `number` | The factor by which the polygon offset is multiplied. Default: -10 |

@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from 'blume/components/layout/PageLayout.astro';
+import data from 'blume:data';
+
+const routeById = new Map(data.routes.map((route) => [route.id, route.path]));
+const posts = (await getCollection('docs'))
+	.filter((entry) => entry.data.type === 'blog' && !entry.data.draft)
+	.map((entry) => ({
+		date: entry.data.date,
+		description: entry.data.description,
+		href: routeById.get(entry.id),
+		title: entry.data.title,
+	}))
+	.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+const { config } = data;
+---
+
+<PageLayout
+	site={{ title: config.title, description: config.description }}
+	logo={config.logo}
+	banner={config.banner}
+	analytics={config.analytics}
+	navigation={data.navigation}
+	favicon={config.favicon}
+	fontCssVars={data.fontCssVars}
+	themeMode={config.theme.mode}
+	searchEnabled={config.search.enabled}
+	siteUrl={config.site}
+	ogEnabled={config.og.enabled}
+	page={{
+		title: `Blog - ${config.title}`,
+		description: 'Angular Three release announcements and news.',
+		route: '/blog',
+	}}
+>
+	<section class="mx-auto w-full max-w-4xl px-6 py-16">
+		<h1 class="font-display text-foreground text-4xl font-semibold">Angular Three blog</h1>
+		<p class="text-muted-foreground mt-3">Release announcements and project news.</p>
+		<div class="mt-10 grid gap-4">
+			{
+				posts.map((post) => (
+					<a
+						class="rounded-blume border-border hover:bg-muted border p-6 no-underline transition-colors"
+						href={post.href}
+					>
+						<article>
+							<h2 class="text-foreground text-xl font-semibold">{post.title}</h2>
+							{post.date && (
+								<time class="text-muted-foreground mt-2 block text-sm">{String(post.date)}</time>
+							)}
+							{post.description && <p class="text-muted-foreground mt-3">{post.description}</p>}
+						</article>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</PageLayout>

@@ -1,56 +1,39 @@
 ---
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import { getEntry, render } from 'astro:content';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Tab from 'blume/components/content/Tab.astro';
+import Tabs from 'blume/components/content/Tabs.astro';
 
 interface Props {
 	class?: string;
 	snippets: { name: string; title?: string }[];
 }
 
-const { snippets, class: className = '' } = Astro.props;
-
-const settledResults = await Promise.allSettled(
-	snippets.map(async (snippet) => {
-		const entryPromise = getEntry('snippets', snippet.name);
-		if (!entryPromise) {
-			return Promise.reject(new Error(`Snippet ${snippet.name} not found`));
-		}
-
-		const entry = await entryPromise;
-		return { entry, tabTitle: snippet.title };
-	}),
-);
-
-const results = [];
-
-for (const settledResult of settledResults) {
-	if (settledResult.status === 'rejected') {
-		throw settledResult.reason;
-	}
-
-	results.push(settledResult.value);
+interface SnippetModule {
+	Content: AstroComponentFactory;
 }
 
-const rendered = await Promise.all(
-	results.map(async (resultEntry) => {
-		const { Content } = await render(resultEntry.entry);
-		return { Content, tabTitle: resultEntry.tabTitle };
-	}),
-);
+const snippetModules = import.meta.glob<SnippetModule>('../../content/snippets/**/*.md', { eager: true });
+const { snippets, class: className = '' } = Astro.props;
+
+const rendered = snippets.map((snippet) => {
+	const modulePath = Object.keys(snippetModules).find((path) => path.endsWith(`/${snippet.name}.md`));
+	if (!modulePath) throw new Error(`Snippet ${snippet.name} not found`);
+	return { Content: snippetModules[modulePath].Content, tabTitle: snippet.title };
+});
 ---
 
 <div
 	class:list={[
-		'h-fit overflow-y-auto rounded border border-dashed border-accent-600 p-4 shadow-2xl dark:border-accent-200',
+		'border-accent-600 dark:border-accent-200 h-fit overflow-y-auto rounded border border-dashed p-4 shadow-2xl',
 		className,
 	]}
 >
 	<Tabs>
 		{
 			rendered.map(({ Content, tabTitle }) => (
-				<TabItem label={tabTitle || ''}>
+				<Tab title={tabTitle || ''}>
 					<Content />
-				</TabItem>
+				</Tab>
 			))
 		}
 	</Tabs>

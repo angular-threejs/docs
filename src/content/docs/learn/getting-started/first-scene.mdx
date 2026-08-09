@@ -3,9 +3,8 @@ title: Your First Scene
 description: Create our first 3D scene with Angular Three.
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
-import FirstScene from '@scenes/first-scene/first-scene';
+import FirstScene from '@scenes/first-scene/first-scene.ts';
 
 :::note
 
@@ -46,7 +45,7 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
 
 <Tabs>
 
-    <TabItem label="styles.css">
+    <Tab title="styles.css">
     ```css
     html,
     body {
@@ -55,8 +54,8 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
         margin: 0;
     }
     ```
-    </TabItem>
-    <TabItem label="app.component.ts">
+    </Tab>
+    <Tab title="app.component.ts">
     ```diff lang="angular-ts"
     import { Component } from "@angular/core";
     import { NgtCanvas } from "angular-three/dom";
@@ -76,7 +75,7 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
     })
     export class AppComponent {}
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>
 
@@ -96,7 +95,7 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
 
 <Tabs>
 
-    <TabItem label="scene-graph.ts">
+    <Tab title="scene-graph.ts">
     ```angular-ts
     import { Component } from "@angular/core";
 
@@ -106,9 +105,9 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
     })
     export class SceneGraph {}
     ```
-    </TabItem>
+    </Tab>
 
-    <TabItem label="app.component.ts">
+    <Tab title="app.component.ts">
     ```diff lang="angular-ts"
     import { Component } from "@angular/core";
     import { NgtCanvas } from "angular-three/dom";
@@ -126,7 +125,7 @@ We'll also need to adjust the `NgtCanvas` dimensions by adjusting the parent's d
     })
     export class AppComponent {}
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>
 
@@ -225,7 +224,7 @@ export class SceneGraph {}
 :::
 
 <DemoWrapper>
-	<FirstScene client:only step={1} />
+	<FirstScene client:only="@analogjs/astro-angular" step={1} />
 </DemoWrapper>
 
 :::note[Did you know?]
@@ -300,7 +299,7 @@ export class SceneGraph {}
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={2} />
+	<FirstScene client:only="@analogjs/astro-angular" step={2} />
 </DemoWrapper>
 
 <details>
@@ -354,7 +353,7 @@ export class SceneGraph {}
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={3} />
+	<FirstScene client:only="@analogjs/astro-angular" step={3} />
 </DemoWrapper>
 
 <details>
@@ -416,7 +415,7 @@ export class AppComponent {}
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={4} />
+	<FirstScene client:only="@analogjs/astro-angular" step={4} />
 </DemoWrapper>
 
 ## Animate the Cube
@@ -490,7 +489,7 @@ export class SceneGraph {
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={5} />
+	<FirstScene client:only="@analogjs/astro-angular" step={5} />
 </DemoWrapper>
 
 ## Make a component
@@ -628,7 +627,7 @@ export class Cube {
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={6} />
+	<FirstScene client:only="@analogjs/astro-angular" step={6} />
 </DemoWrapper>
 
 ### Render another cube
@@ -710,7 +709,7 @@ export class SceneGraph {}
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={7} />
+	<FirstScene client:only="@analogjs/astro-angular" step={7} />
 </DemoWrapper>
 
 Now, we have two cubes that have their own states, and react to events independently.
@@ -805,7 +804,7 @@ export class Cube {
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={8} />
+	<FirstScene client:only="@analogjs/astro-angular" step={8} />
 </DemoWrapper>
 
 ## Cast shadows
@@ -936,7 +935,7 @@ export class Cube {
 ```
 
 <DemoWrapper>
-	<FirstScene client:only step={9} />
+	<FirstScene client:only="@analogjs/astro-angular" step={9} />
 </DemoWrapper>
 
 ## Conclusion

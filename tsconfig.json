@@ -1,7 +1,14 @@
 {
 	"extends": "astro/tsconfigs/strict",
-	"include": [".astro/types.d.ts", "**/*"],
-	"exclude": ["dist"],
+	"include": [
+		".blume/.astro/types.d.ts",
+		".blume/src/env.d.ts",
+		"blume.config.ts",
+		"navigation.ts",
+		"pages/**/*",
+		"src/**/*"
+	],
+	"exclude": ["dist", "node_modules", "angular-three", ".blume/src/pages", ".blume/src/generated", ".blume/cache"],
 	"compilerOptions": {
 		"baseUrl": ".",
 		"paths": {

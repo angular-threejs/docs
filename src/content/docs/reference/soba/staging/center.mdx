@@ -4,8 +4,35 @@ description: angular-three-soba/staging NgtsCenter API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Center, { content, sceneGraphContent } from '@soba/staging/center/center?includeContent';
+import Center, { content, sceneGraphContent } from '@soba/staging/center/center.ts?includeContent';
 
-<ReferenceWrapper path="soba/staging/center" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Center client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Center client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsCenter` is a port of [Drei's Center](https://drei.docs.pmnd.rs/staging/center) which is a component that calculates a bounding box and center its children accordingly.
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `centered` | `NgtsCenterState` | Emits when the component centers its children. |
+
+## Options
+
+Extends [THREE.Group](https://threejs.org/docs/index.html#api/en/objects/Group).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `top` | `boolean` | Whether to center the children along the top axis. |
+| `right` | `boolean` | Whether to center the children along the right axis. |
+| `bottom` | `boolean` | Whether to center the children along the bottom axis. |
+| `left` | `boolean` | Whether to center the children along the left axis. |
+| `front` | `boolean` | Whether to center the children along the front axis. |
+| `back` | `boolean` | Whether to center the children along the back axis. |
+| `disable` | `boolean` | Disable all axes. |
+| `disableX` | `boolean` | Disable x-axis centering. |
+| `disableY` | `boolean` | Disable y-axis centering. |
+| `disableZ` | `boolean` | Disable z-axis centering. |
+| `precise` | `boolean` | See https://threejs.org/docs/index.html?q=box3#api/en/math/Box3.setFromObject. Default: true |
+| `cacheKey` | `any` | Optional cacheKey to keep the component from recalculating on every render. Default: 0 |

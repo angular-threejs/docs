@@ -3,9 +3,8 @@ title: WebGPU Renderer
 description: Using WebGPU renderer Angular Three
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
-import WebGPURendererDemo from '@scenes/webgpu-demo/webgpu-demo';
+import WebGPURendererDemo from '@scenes/webgpu-demo/webgpu-demo.ts';
 
 :::caution
 
@@ -72,7 +71,7 @@ export class MyCmp {
 ```
 
 <Tabs>
-    <TabItem label="canvas.ts">
+    <Tab title="canvas.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
     import type { NgtFrameloop, NgtGLOptions } from "angular-three";
@@ -106,8 +105,8 @@ export class MyCmp {
         };
     }
     ```
-    </TabItem>
-    <TabItem label="scene-graph.ts">
+    </Tab>
+    <Tab title="scene-graph.ts">
     ```angular-ts
     import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from "@angular/core";
     import { extend, beforeRender, type NgtAfterAttach, NgtArgs } from "angular-three";
@@ -212,11 +211,11 @@ export class MyCmp {
         }
     }
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<WebGPURendererDemo client:only />
+	<WebGPURendererDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://threlte.xyz/docs/learn/advanced/webgpu">Credits: Threlte's WebGPU Demo</Credit>

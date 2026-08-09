@@ -3,25 +3,24 @@ title: NgtpSelectiveBloom
 description: Bloom effect for selected objects only
 ---
 
-import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
 import DemoWrapper from '@ui/demo-wrapper.astro';
 import SelectiveBloom, {
 	content,
 	sceneGraphContent,
-} from '@postprocessing/selective-bloom/selective-bloom?includeContent';
+} from '@postprocessing/selective-bloom/selective-bloom.ts?includeContent';
 
 <Tabs>
-	<TabItem label="Preview">
+	<Tab title="Preview">
 		<DemoWrapper>
-			<SelectiveBloom client:only />
+			<SelectiveBloom client:only="@analogjs/astro-angular" />
 		</DemoWrapper>
-	</TabItem>
-	<TabItem label="canvas.ts">
-		<Code code={content} lang="angular-ts" />
-	</TabItem>
-	<TabItem label="scene-graph.ts">
-		<Code code={sceneGraphContent} lang="angular-ts" />
-	</TabItem>
+	</Tab>
+	<Tab title="canvas.ts">
+		<CodeBlock code={content} lang="angular-ts" />
+	</Tab>
+	<Tab title="scene-graph.ts">
+		<CodeBlock code={sceneGraphContent} lang="angular-ts" />
+	</Tab>
 </Tabs>
 
 The selective bloom effect applies bloom only to specific objects in your scene, giving you precise control over which elements glow.

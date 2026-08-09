@@ -4,8 +4,29 @@ description: angular-three-soba/abstractions NgtsGrid API
 ---
 
 import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
-import Grid, { content, sceneGraphContent } from '@soba/abstractions/grid/grid?includeContent';
+import Grid, { content, sceneGraphContent } from '@soba/abstractions/grid/grid.ts?includeContent';
 
-<ReferenceWrapper path="soba/abstractions/grid" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
-	<Grid client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Grid client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsGrid` is a port of [Drei's Grid](https://drei.docs.pmnd.rs/gizmos/grid#grid) which is a y-up oriented; shader-based grid implementation.
+
+## Options
+
+Extends [THREE.Mesh](https://threejs.org/docs/index.html#api/en/objects/Mesh).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `planeArgs` | `ConstructorArguments<THREE.PlaneGeometry>` | Arguments for the plane geometry. Default [] |
+| `cellThickness` | `number` | Cell thickness, default: 0.5 |
+| `cellColor` | `THREE.ColorRepresentation` | Cell color, default: black |
+| `sectionSize` | `number` | Section size, default: 1 |
+| `sectionThickness` | `number` | Section thickness, default: 0.1 |
+| `sectionColor` | `THREE.ColorRepresentation` | Section color, default: black |
+| `followCamera` | `boolean` | Whether to follow the camera, default: true |
+| `infiniteGrid` | `boolean` | Whether to make the grid infinite, default: false |
+| `fadeDistance` | `number` | Fade distance, default: 100 |
+| `fadeStrength` | `number` | Fade strength, default: 10 |
+| `fadeFrom` | `number` | Fade from camera (1) or origin (0), or somewhere in between, default: camera |
+| `side` | `THREE.Side` | Material side, default: THREE.BackSide |

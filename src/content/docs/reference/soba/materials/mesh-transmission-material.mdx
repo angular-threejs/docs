@@ -7,12 +7,119 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import MeshTransmissionMaterial, {
 	content,
 	sceneGraphContent,
-} from '@soba/materials/mesh-transmission-material/mesh-transmission-material?includeContent';
+} from '@soba/materials/mesh-transmission-material/mesh-transmission-material.ts?includeContent';
 
 <ReferenceWrapper
-	path="soba/materials/mesh-transmission-material"
 	demoContent={content}
 	demoSceneGraphContent={sceneGraphContent}
 >
-	<MeshTransmissionMaterial client:only />
+	<MeshTransmissionMaterial client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsMeshTransmissionMaterial`, port from [Drei's MeshTransmissionMaterial](https://drei.docs.pmnd.rs/shaders/mesh-transmission-material), is an enhanced version of [`THREE.MeshPhysicalMaterial`](https://threejs.org/docs/index.html#api/en/materials/MeshPhysicalMaterial) with advanced features for realistic transmission effects. It maintains all standard `THREE.MeshPhysicalMaterial` properties (`transmission`, `thickness`, `IOR`, `roughness` etc...) while adding: chromatic aberration, noise-based roughness blur, primitive anisotropic blur support, and ability to _see_ other transmissive/transparent objects.
+
+### Usage
+
+```angular-ts
+import { NgtsMeshTransmissionMaterial } from 'angular-three-soba/materials';
+```
+
+```angular-html
+<ngt-mesh>
+    <ngt-mesh-transmission-material />
+</ngt-mesh>
+```
+
+## Performance Considerations
+
+`NgtsMeshTransmissionMaterial` causes an additional render pass of the scene. You can use low `samples` and `resolution` for better performance.
+
+### Roughness
+
+With `roughness`, you might need to consider a small resolutions (i.e: `32x32`) for good performance with good visuals.
+
+### Opt-out of transmission
+
+For performance and visual reasons, the parent `ngt-mesh` is temporarily removed from the render stack. If you have objects that you do not want to see reflected in the material, you can render those objects as `ngt-mesh` content.
+
+### Sharing buffer textures
+
+For improved performance when using multiple `NgtsMeshTransmissionMaterial`, you can share buffer textures in different ways:
+
+#### Using `transmissionSampler` property
+
+This property enables internal THREE.js buffer used by `THREE.MeshPhysicalMaterial`
+
+```angular-html
+<ngt-mesh>
+    <ngts-mesh-transmission-material [options]="{ transmissionSampler: true }" />
+</ngt-mesh>
+<ngt-mesh>
+    <ngts-mesh-transmission-material [options]="{ transmissionSampler: true }" />
+</ngt-mesh>
+```
+
+> **Note**
+>
+> With this approach, transmissive materials cannot _see_ other transparent or transmissive objects.
+#### With `fbo`
+
+You can create an FBO with [`fbo`](/reference/soba/misc/fbo) and pass the texture to `buffer` option
+
+```angular-ts
+@Component({
+    template: `
+        <ngt-mesh>
+            <ngts-mesh-transmission-material [options]="{ buffer: fbo.texture }" />
+        </ngt-mesh>
+        <ngt-mesh>
+            <ngts-mesh-transmission-material [options]="{ buffer: fbo.texture }" />
+        </ngt-mesh>
+    `
+})
+export class MyCmp {
+    protected fbo = fbo();
+
+    constructor() {
+        beforeRender(({ gl, scene, camera }) => {
+            gl.setRenderTarget(this.fbo);
+            gl.render(scene, camera);
+            gl.setRenderTarget(null);
+        });
+    }
+}
+```
+
+#### Using `NgtsPerspectiveCamera`
+
+You can also use a [`NgtsPerspectiveCamera`](/reference/soba/cameras/perspective-camera) to create a shared buffer
+
+```angular-html
+<ngts-perspective-camera [options]="{ makeDefault: true, fov: 75, position: [10, 0, 15], resolution: 1024 }">
+    <ng-template cameraContent let-texture>
+        <ngt-mesh>
+            <ngts-mesh-transmission-material [options]="{ buffer: texture }" />
+        </ngt-mesh>
+        <ngt-mesh>
+            <ngts-mesh-transmission-material [options]="{ buffer: texture }" />
+        </ngt-mesh>
+    </ng-template>
+</ngts-perspective-camera>
+```
+
+## Options
+
+Extends [THREE.MeshPhysicalMaterial](https://threejs.org/docs/index.html#api/en/materials/MeshPhysicalMaterial), [MeshTransmissionMaterial](https://github.com/pmndrs/drei-vanilla/blob/main/src/materials/MeshTransmissionMaterial.ts).
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `anisotropicBlur` | `number` | The amount of anisotropic blurring used to reduce artifacts. |
+| `buffer` | `THREE.Texture` | The buffer texture that is used to store the transmission data. |
+| `transmissionSampler` | `boolean` | transmissionSampler, you can use the threejs transmission sampler texture that is generated once for all transmissive materials. The upside is that it can be faster if you use multiple MeshPhysical and Transmission materials, the downside is that transmissive materials using this can't see other transparent or transmissive objects, default: false |
+| `backside` | `boolean` | Render the backside of the material (more cost, better results), default: false |
+| `backsideThickness` | `number` | Backside thickness (when backside is true), default: 0 |
+| `backsideEnvMapIntensity` | `number` | Backside env map intensity (when backside is true), default: 1 |
+| `resolution` | `number` | Resolution of the local buffer, default: undefined (fullscreen) |
+| `backsideResolution` | `number` | Resolution of the local buffer for backfaces, default: undefined (fullscreen) |
+| `samples` | `number` | Refraction samples, default: 6 |
+| `background` | `THREE.Texture \| THREE.Color \| null` | Buffer scene background (can be a texture, a cubetexture or a color), default: null |

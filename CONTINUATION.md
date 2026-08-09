@@ -5,7 +5,7 @@ This document summarizes the documentation overhaul progress and provides contex
 ## Project Structure
 
 ```
-/Users/nartc/code/github/angular-threejs/docs          # Documentation site (Astro + Starlight)
+/Users/nartc/code/github/angular-threejs/docs          # Documentation site (Blume + Astro)
 /Users/nartc/code/github/angular-threejs/angular-three # Source code repository
 ```
 
@@ -65,7 +65,7 @@ src/components/soba/{category}/{component-name}/
 ├── {component-name}.ts    # Canvas wrapper component
 └── scene-graph.ts         # Scene content component
 
-src/content/references/soba/{category}/{component-name}.md  # API reference (YAML frontmatter)
+src/content/docs/reference/soba/{category}/{component-name}.mdx  # Demo and API reference
 ```
 
 ### Canvas Wrapper Template
@@ -129,29 +129,27 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import ComponentName, {
 	content,
 	sceneGraphContent,
-} from '@soba/{category}/{component-name}/{component-name}?includeContent';
+} from '@soba/{category}/{component-name}/{component-name}.ts?includeContent';
 
-<ReferenceWrapper
-	path="soba/{category}/{component-name}"
-	demoContent={content}
-	demoSceneGraphContent={sceneGraphContent}
->
-	<ComponentName client:only />
+<ReferenceWrapper demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<ComponentName client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+<!-- Keep the API prose and tables directly in this MDX file so Blume can index them. -->
 ```
 
 ## Key Files
 
 ### Configuration
 
-- `astro.config.mjs` - Astro configuration (includes noop image service)
-- `astro.sidebar.mjs` - Sidebar navigation structure
+- `blume.config.ts` - Blume, Astro, Analog, theme, and deployment configuration
+- `navigation.ts` - Tabs, sidebar navigation, and featured links
+- `theme.css` - Angular Three theme additions
 - `tsconfig.json` - TypeScript paths (`@soba/*`, `@ui/*`, etc.)
 
 ### Reference Data
 
-- `src/content/references/soba/` - API reference markdown files (YAML frontmatter + content)
-- `src/content.config.ts` - Content collection schemas
+- `src/content/docs/reference/` - API reference MDX, including indexed API prose and tables
 
 ### Existing Demos (for reference)
 
@@ -213,10 +211,10 @@ pnpm preview
     - Import from `angular-three-soba/{category}`
 
 3. **Common issues**:
-    - If build fails on Sharp, the noop image service is already configured
-    - Scene-graph import errors are timing issues (files created in sequence)
-    - Check export names in source if component not found
-    - **Reference not found errors**: Ensure corresponding `.md` file exists in `src/content/references/soba/{category}/`
+    - Scene-graph import errors are usually timing issues when files are created in sequence
+    - Check export names in source if a component is not found
+    - Keep the `.ts` suffix and `client:only="@analogjs/astro-angular"` hint on Angular MDX imports
+    - Keep reference prose in the owning MDX page so search, TOCs, and LLM exports include it
 
 4. **API naming**:
     - Deprecated: `injectGLTF`, `injectTexture`, etc.

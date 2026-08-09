@@ -7,12 +7,72 @@ import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
 import MeshPortalMaterial, {
 	content,
 	sceneGraphContent,
-} from '@soba/materials/mesh-portal-material/mesh-portal-material?includeContent';
+} from '@soba/materials/mesh-portal-material/mesh-portal-material.ts?includeContent';
 
 <ReferenceWrapper
-	path="soba/materials/mesh-portal-material"
 	demoContent={content}
 	demoSceneGraphContent={sceneGraphContent}
 >
-	<MeshPortalMaterial client:only />
+	<MeshPortalMaterial client:only="@analogjs/astro-angular" />
 </ReferenceWrapper>
+
+`NgtsMeshPortalMaterial` is a port of [Drei's MeshPortalMaterial](https://drei.docs.pmnd.rs/shaders/mesh-portal-material) that creates a portal effect, rendering a separate scene inside a mesh. It supports smooth blending between the portal scene and the world scene, edge blur, and automatic visibility culling.
+
+### Usage
+
+```angular-ts
+import { NgtsMeshPortalMaterial } from 'angular-three-soba/materials';
+```
+
+```angular-html
+<ngt-mesh>
+    <ngt-plane-geometry />
+    <ngts-mesh-portal-material [options]="{ blend: 1, blur: 0.5 }">
+        <ng-template>
+            <!-- Portal scene content -->
+            <ngt-mesh>
+                <ngt-box-geometry />
+                <ngt-mesh-basic-material color="red" />
+            </ngt-mesh>
+        </ng-template>
+    </ngts-mesh-portal-material>
+</ngt-mesh>
+```
+
+### Example with Animated Blend
+
+```angular-ts
+@Component({
+    template: `
+        <ngt-mesh (pointerenter)="hovered.set(true)" (pointerleave)="hovered.set(false)">
+            <ngt-plane-geometry *args="[2, 3]" />
+            <ngts-mesh-portal-material [options]="{ blend: hovered() ? 1 : 0, blur: 0.2 }">
+                <ng-template>
+                    <ngt-ambient-light [intensity]="0.5" />
+                    <ngt-mesh>
+                        <ngt-sphere-geometry />
+                        <ngt-mesh-standard-material color="orange" />
+                    </ngt-mesh>
+                </ng-template>
+            </ngts-mesh-portal-material>
+        </ngt-mesh>
+    `
+})
+export class PortalScene {
+    hovered = signal(false);
+}
+```
+
+The portal creates an isolated scene that can have its own lighting, objects, and environment. Use `blend` to smoothly transition between seeing the world and seeing the portal contents.
+
+## Options
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `blend` | `number` | Mix the portal's own scene with the world scene. 0 = world only, 0.5 = both, 1 = portal only. |
+| `blur` | `number` | Edge fade blur using signed distance field (SDF). |
+| `resolution` | `number` | SDF resolution. Smaller values result in faster start-up time. |
+| `worldUnits` | `boolean` | Whether portal contents use world-space coordinates. |
+| `eventPriority` | `number` | Event priority for the portal's raycasting. |
+| `renderPriority` | `number` | Render priority for the portal scene. |
+| `events` | `boolean` | Whether to enable events inside the portal. |

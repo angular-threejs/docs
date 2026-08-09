@@ -3,16 +3,15 @@ title: Movement Regression
 description: Performance / movement regression in Angular Three
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
-import MovementRegressionDemo from '@scenes/movement-regression-demo/movement-regression-demo';
+import MovementRegressionDemo from '@scenes/movement-regression-demo/movement-regression-demo.ts';
 
 High-end 3D platforms maintain fluid 60 FPS experiences across all devices by implementing performance regression. This technique temporarily reduces quality of effects, textures, and shadows during movement to maintain responsiveness.
 
 Play with the example below to see the effect of this technique.
 
 <Tabs>
-    <TabItem label="scene-graph.ts">
+    <Tab title="scene-graph.ts">
     ```angular-ts
     // Credits: https://codesandbox.io/p/sandbox/pz0q6?file=/src/App.js:1,1-115,1
     // This demo shows how to use react-three-fibers regression system
@@ -48,8 +47,8 @@ Play with the example below to see the effect of this technique.
     })
     export class SceneGraph {}
     ```
-    </TabItem>
-    <TabItem label="lerped-mouse.ts">
+    </Tab>
+    <Tab title="lerped-mouse.ts">
     ```angular-ts
     function equals(a: THREE.Vector2, b: THREE.Vector2, epsilon = 0.001) {
         return Math.abs(a.x - b.x) < epsilon && Math.abs(a.y - b.y) < epsilon;
@@ -72,8 +71,8 @@ Play with the example below to see the effect of this technique.
         }
     }
     ```
-    </TabItem>
-    <TabItem label="ybot.ts">
+    </Tab>
+    <Tab title="ybot.ts">
     ```angular-ts
     @Component({
         selector: 'app-ybot',
@@ -119,8 +118,8 @@ Play with the example below to see the effect of this technique.
         }
     }
     ```
-    </TabItem>
-    <TabItem label="lights.ts">
+    </Tab>
+    <Tab title="lights.ts">
     ```angular-ts
     RectAreaLightUniformsLib.init();
     @Component({
@@ -158,8 +157,8 @@ Play with the example below to see the effect of this technique.
         }
     }
     ```
-    </TabItem>
-    <TabItem label="effects.ts">
+    </Tab>
+    <Tab title="effects.ts">
     ```angular-ts
     @Component({
         selector: 'app-effects',
@@ -173,12 +172,12 @@ Play with the example below to see the effect of this technique.
     })
     export class Effects {}
     ```
-    </TabItem>
+    </Tab>
 
 </Tabs>
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<MovementRegressionDemo client:only />
+	<MovementRegressionDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://codesandbox.io/p/sandbox/pz0q6?file=/src/App.js:1,1-115,1">
 	Credits: R3F Movement Regression

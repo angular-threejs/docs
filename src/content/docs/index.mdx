@@ -1,29 +1,13 @@
 ---
 title: Welcome to Angular Three
 description: Get started building your 3D scene graphs with Angular Three
-template: splash
-hero:
-    title: |
-        Declarative 3D experiences with
-        <code class="text-accent-600 dark:text-accent-200">Angular</code>
-    image:
-        dark: ../../assets/angular-three-dark.svg
-        light: ../../assets/angular-three.svg
-    actions:
-        - text: Getting started
-          link: /learn/getting-started/introduction
-          icon: right-arrow
-        - text: Check out the demo
-          link: https://demo.angularthree.org
-          icon: external
-          variant: minimal
 ---
 
 import FloatingCodeBlock from '@ui/floating-code-block.astro';
-import SimpleScene from '@scenes/simple-scene/simple-scene';
-import RapierDemo from '@scenes/rapier-demo/rapier-demo';
-import PointerDemo from '@scenes/pointer-demo/pointer-demo';
-import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
+import SimpleScene from '@scenes/simple-scene/simple-scene.ts';
+import RapierDemo from '@scenes/rapier-demo/rapier-demo.ts';
+import PointerDemo from '@scenes/pointer-demo/pointer-demo.ts';
+import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home.ts';
 
 <section class="flex min-h-screen w-full items-center justify-center py-12 md:py-0">
 	<div class="grid h-full w-full grid-cols-1 gap-8 md:grid-cols-8 md:gap-4">
@@ -38,7 +22,7 @@ import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
 				batteries-included APIs like <strong>Signal</strong>, and more
 			</p>
 			<div class="h-[300px] w-full">
-				<SimpleScene client:only />
+				<SimpleScene client:only="@analogjs/astro-angular" />
 			</div>
 		</div>
 		<FloatingCodeBlock
@@ -71,7 +55,7 @@ import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
 				of utilities to help you focus on building your ideas.
 			</p>
 			<div class="h-[300px] w-full">
-				<RapierDemo client:only />
+				<RapierDemo client:only="@analogjs/astro-angular" />
 			</div>
 		</div>
 	</div>
@@ -90,7 +74,7 @@ import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
 				behaviors with custom <strong>Directives</strong>. Everything Angular provides is at your fingertips.
 			</p>
 			<div class="h-[300px] w-full">
-				<PointerDemo client:only />
+				<PointerDemo client:only="@analogjs/astro-angular" />
 			</div>
 		</div>
 		<FloatingCodeBlock
@@ -122,7 +106,7 @@ import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
 				GLTF models with just a few lines of code.
 			</p>
 			<div class="h-[300px] w-full">
-				<GLTFDemoHome client:only />
+				<GLTFDemoHome client:only="@analogjs/astro-angular" />
 			</div>
 		</div>
 	</div>

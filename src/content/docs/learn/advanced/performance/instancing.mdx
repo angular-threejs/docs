@@ -4,7 +4,7 @@ description: Performance / instancing in Angular Three
 ---
 
 import Credit from '@ui/credit.astro';
-import InstanceScatterDemo from '@scenes/instance-scatter-demo/instance-scatter-demo';
+import InstanceScatterDemo from '@scenes/instance-scatter-demo/instance-scatter-demo.ts';
 
 When rendering 3D scenes, each mesh typically results in a draw call to the GPU. For optimal performance, it's important to manage these draw calls effectively:
 
@@ -178,7 +178,7 @@ export class SceneGraph {
 ```
 
 <div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
-	<InstanceScatterDemo client:only />
+	<InstanceScatterDemo client:only="@analogjs/astro-angular" />
 </div>
 <Credit link="https://threejs.org/examples/#webgl_instancing_scatter">Credits: THREE.js Instancing Scatter</Credit>
 

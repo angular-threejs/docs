@@ -33,7 +33,7 @@ import cubicleCube from '@common-assets/cubicle-99.CUBE' with { loader: 'file' }
 
 		<ngtp-effect-composer>
 			@if (lutResult.value(); as lut) {
-				<ngtp-lut [options]="{ lut, tetrahedralInterpolation: true }" />
+				<ngtp-lut [options]="{ lut: lut.texture3D, tetrahedralInterpolation: true }" />
 			}
 		</ngtp-effect-composer>
 	`,
