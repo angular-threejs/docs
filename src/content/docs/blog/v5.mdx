@@ -1,0 +1,31 @@
+---
+title: Angular Three v5 is here!
+excerpt: Angular Three v5 adopts Angular’s official library builder, and v5.1 adds wider Three.js support and a fix for projected content.
+date: 2026-12-07T13:03:42Z
+authors:
+    - chau
+tags:
+    - angular
+    - three
+    - release
+featured: true
+---
+
+Angular Three v5 is out. Version 5.0 moved our library builds to Angular’s official library builder. Version 5.1 is now the latest release, with support for newer Three.js revisions and a fix for projected content inside conditional views.
+
+## What changed in 5.0
+
+Angular Three now uses Angular’s `@angular/build:library` builder instead of ng-packagr. The new builder reads library entry points from `package.json` exports. This changes how we build and publish the packages, not how you import them or write a scene.
+
+**Angular Three v5 requires Angular 22.3.2 or later within Angular 22.** If your app uses Angular 20, Angular 21, or an earlier Angular 22 release, stay on Angular Three 4.3.0 until you can upgrade Angular.
+
+## What changed in 5.1
+
+- **Three.js r157 through r187 are supported.** The release also widens the supported ranges for Rapier, `three-mesh-bvh`, and `troika-three-text`. You don’t have to upgrade those dependencies if your versions already fit.
+- **Projected content survives a receiving `@if` toggle.** A view that hides projected content no longer destroys the DOM or Three.js objects it received from another view. The renderer cleans those objects up when the view that created them is destroyed.
+
+## Upgrading
+
+Check your Angular version first, then update `angular-three` and any companion packages you use to 5.1.0. If you use `angular-three-plugin` to generate or configure scenes, update it too. Keep the packages on the same Angular Three major.
+
+See the [installation guide](/learn/getting-started/installation/) and the [compatibility table](/learn/getting-started/installation/#compatibility-matrix) for the supported ranges. The full release notes are on GitHub: [5.0.0](https://github.com/angular-threejs/angular-three/releases/tag/v5.0.0) and [5.1.0](https://github.com/angular-threejs/angular-three/releases/tag/v5.1.0).

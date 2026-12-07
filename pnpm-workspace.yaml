@@ -6,11 +6,11 @@ allowBuilds:
   nx: false
   sharp: false
 minimumReleaseAgeExclude:
-  - angular-three-cannon@5.0.0
-  - angular-three-plugin@5.0.0
-  - angular-three-postprocessing@5.0.0
-  - angular-three-rapier@5.0.0
-  - angular-three-soba@5.0.0
-  - angular-three-theatre@5.0.0
-  - angular-three-tweakpane@5.0.0
-  - angular-three@5.0.0
+  - angular-three-cannon@5.1.0
+  - angular-three-plugin@5.1.0
+  - angular-three-postprocessing@5.1.0
+  - angular-three-rapier@5.1.0
+  - angular-three-soba@5.1.0
+  - angular-three-theatre@5.1.0
+  - angular-three-tweakpane@5.1.0
+  - angular-three@5.1.0
