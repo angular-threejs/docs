@@ -12,11 +12,12 @@ featured: true
 ---
 
 import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
-import HudScene, {
+import BlogDemo from '@ui/blog-demo.astro';
+import {
 	content as hudContent,
 	sceneGraphContent as hudSceneGraphContent,
 } from '@scenes/hud-demo/hud-demo?includeContent';
-import LightformerDemo, {
+import {
 	content as lightformerContent,
 	sceneGraphContent as lightformerSceneGraphContent,
 } from '@scenes/lightformer-demo/lightformer-demo?includeContent';
@@ -345,9 +346,7 @@ You can check out the code here: [HudScene](https://github.com/angular-threejs/a
 
 <Tabs>
 	<TabItem label="Preview">
-		<div class="border-accent-500 h-96 w-full rounded border border-dashed">
-			<HudScene client:only />
-		</div>
+		<BlogDemo demo="hud" />
 	</TabItem>
 	<TabItem label="canvas.ts">
 		<Code code={hudContent} lang="angular-ts" />
@@ -363,9 +362,7 @@ You can check out the code here: [HudScene](https://github.com/angular-threejs/a
 
 <Tabs>
 	<TabItem label="Preview">
-		<div class="border-accent-500 h-96 w-full rounded border border-dashed">
-			<LightformerDemo client:only />
-		</div>
+		<BlogDemo demo="lightformer" />
 	</TabItem>
 	<TabItem label="canvas.ts">
 		<Code code={lightformerContent} lang="angular-ts" />

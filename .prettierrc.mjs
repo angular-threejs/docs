@@ -5,6 +5,7 @@ export default {
 	printWidth: 120,
 	singleQuote: true,
 	htmlWhitespaceSensitivity: 'ignore',
+	tailwindStylesheet: './src/tailwind.css',
 	plugins: ['prettier-plugin-astro', 'prettier-plugin-organize-imports', 'prettier-plugin-tailwindcss'],
 	overrides: [
 		{

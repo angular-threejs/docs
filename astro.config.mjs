@@ -1,6 +1,6 @@
 import analogjsangular from '@analogjs/astro-angular';
 import starlight from '@astrojs/starlight';
-import tailwind from '@astrojs/tailwind';
+import tailwind from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import glob from 'fast-glob';
 import { readFileSync } from 'node:fs';
@@ -85,13 +85,16 @@ export default defineConfig({
 		},
 	},
 	vite: {
-		esbuild: {
-			jsxDev: true,
-		},
-		plugins: [includeContentPlugin()],
+		plugins: [tailwind(), includeContentPlugin()],
+		// Analog compiles the Angular scenes. Keep Vite's TypeScript transform enabled for Starlight and other scripts.
+		oxc: {},
 		optimizeDeps: {
 			// The Angular islands load these together. Discovering them after hydration starts can reload the client.
 			include: ['angular-three', 'angular-three/dom', 'three'],
+		},
+		environments: {
+			// Keep Satteri next to its platform-specific native dependency.
+			prerender: { resolve: { external: ['satteri'] } },
 		},
 		ssr: {
 			noExternal: [
@@ -160,6 +163,5 @@ export default defineConfig({
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/angular-threejs/angular-three' }],
 			customCss: ['./src/tailwind.css'],
 		}),
-		tailwind({ applyBaseStyles: false }),
 	],
 });
