@@ -1,4 +1,4 @@
-// Fetches compatibility matrix from angular-three-plugin at build time
+import { devDependencies } from '../../package.json';
 
 export interface CombinedEntry {
 	angularThree: string;
@@ -31,7 +31,11 @@ export async function getCompatMatrix(): Promise<CompatMatrix> {
 	}
 
 	try {
-		const response = await fetch('https://unpkg.com/angular-three-plugin@latest/compat-matrix.json');
+		// Read the matrix for the pinned release; the plugin tarball does not contain this file.
+		const release = devDependencies['angular-three-plugin'];
+		const response = await fetch(
+			`https://raw.githubusercontent.com/angular-threejs/angular-three/v${release}/tools/compat-matrix.config.json`,
+		);
 		if (!response.ok) {
 			throw new Error(`Failed to fetch compat matrix: ${response.statusText}`);
 		}

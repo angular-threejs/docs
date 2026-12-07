@@ -89,6 +89,10 @@ export default defineConfig({
 			jsxDev: true,
 		},
 		plugins: [includeContentPlugin()],
+		optimizeDeps: {
+			// The Angular islands load these together. Discovering them after hydration starts can reload the client.
+			include: ['angular-three', 'angular-three/dom', 'three'],
+		},
 		ssr: {
 			noExternal: [
 				'angular-three-soba/**',
