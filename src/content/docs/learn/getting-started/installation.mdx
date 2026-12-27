@@ -5,7 +5,7 @@ description: Install Angular Three and its dependencies.
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-We'll always need: `angular-three` core package and the `three` itself.
+We'll always need: the `angular-three` core package, `three`, and `ngxtension` (alongside Angular and RxJS as required peer dependencies).
 
 :::note[Which Angular Three version should I use?]
 Angular Three 5 requires Angular 22.3.2 or later in the Angular 22 line. If your app uses Angular 20, 21, or an earlier version of Angular 22, stay on Angular Three 4.3.0. Keep Core, the plugin, and any companion packages on the same Angular Three major.
@@ -151,7 +151,7 @@ return {
 
 ## Auxiliary packages
 
-Once you have `angular-three-plugin` installed, you can invoke the [`angular-three-plugin:aux`](/reference/plugin/aux) generator to add the auxiliary packages.
+Once you have `angular-three` and `angular-three-plugin` installed (for new projects, run `angular-three-plugin:init` first), you can invoke the [`angular-three-plugin:aux`](/reference/plugin/aux) generator to add companion packages. Starting in 5.2.0, the generator also supports `angular-three-ecctrl` and installs required sibling packages automatically (`angular-three-rapier` for `angular-three-ecctrl` and `angular-three-soba` for `angular-three-theatre`).
 
 ```bash
 npx ng g angular-three-plugin:aux
@@ -178,3 +178,7 @@ Three.js releases frequently, and following true semver would exhaust major vers
 ### Core Compatibility
 
 <AllPeerDeps />
+
+:::note
+Starting in Angular Three 5.2.0, `angular-three` also declares `rxjs` (`>=7.4.0 <8.0.0`) as a peer dependency (not shown in the table above) and no longer declares `@angular/common`, `@angular/platform-browser`, or `@angular/router` as package peer dependencies.
+:::

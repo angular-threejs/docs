@@ -14,12 +14,12 @@ import PeerDeps from '@ui/peer-deps.astro';
 ## Installation
 
 ```bash
-npm install angular-three-tweakpane tweakpane
-# yarn add angular-three-tweakpane tweakpane
-# pnpm add angular-three-tweakpane tweakpane
+npm install angular-three-tweakpane tweakpane @tweakpane/core
+# yarn add angular-three-tweakpane tweakpane @tweakpane/core
+# pnpm add angular-three-tweakpane tweakpane @tweakpane/core
 ```
 
-> Make sure to already have `angular-three` installed
+> Starting in 5.2.0, `angular-three-tweakpane` requires `@angular/core` (`>=22.3.2 <23.0.0`), `ngxtension` (`>=3.0.0`), `rxjs` (`>=7.4.0 <8.0.0`), `tweakpane` (`^4.0.0`), and `@tweakpane/core` (`^2.0.0`) as peer dependencies. It does **not** require `angular-three` or `three` as package peer dependencies (though `tweakpaneAnchor` is typically used on `<ngt-canvas>` in Angular Three scenes).
 
 ## Setup
 

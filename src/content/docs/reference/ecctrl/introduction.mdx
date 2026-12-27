@@ -14,12 +14,14 @@ import PeerDeps from '@ui/peer-deps.astro';
 ## Installation
 
 ```bash
-npm install angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat
-# yarn add angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat
-# pnpm add angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat
+npm install angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat three-stdlib
+# yarn add angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat three-stdlib
+# pnpm add angular-three-ecctrl angular-three-rapier @dimforge/rapier3d-compat three-stdlib
 ```
 
-> Make sure you already have `angular-three` installed.
+> Starting in 5.2.0, required peer dependencies are `@angular/core` (`>=22.3.2 <23.0.0`), `angular-three` (`>=5.0.0 <6.0.0`), `angular-three-rapier` (`>=5.0.0 <6.0.0`), `ngxtension` (`>=3.0.0`), `three` (`>=0.157.0 <0.188.0`), and `@dimforge/rapier3d-compat` (`>=0.14.0 <0.22.0`).
+
+Starting in 5.2.0, you can also install via [`angular-three-plugin:aux`](/reference/plugin/aux), which automatically adds `angular-three-rapier` and its peer dependencies (`@dimforge/rapier3d-compat`, `three-stdlib`).
 
 `angular-three-soba` is an optional peer only for the [`/camera`](/reference/ecctrl/camera) integration.
 
