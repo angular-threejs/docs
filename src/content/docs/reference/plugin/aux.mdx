@@ -3,7 +3,29 @@ title: aux
 description: angular-three-plugin:aux API
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 `angular-three-plugin:aux` is a generator/schematic that allows you to add `angular-three` auxiliary packages like `angular-three-soba` with their respective peer dependencies.
+
+> Make sure `angular-three` is already listed in `dependencies` or `devDependencies` in `package.json` before running `aux` (for new projects, run `angular-three-plugin:init` first).
+
+<Tabs>
+	<TabItem label="ng">
+
+```shell
+ng generate angular-three-plugin:aux
+```
+
+    </TabItem>
+    <TabItem label="nx">
+
+```shell
+nx generate angular-three-plugin:aux
+```
+
+    </TabItem>
+
+</Tabs>
 
 ```bash
 npx ng g angular-three-plugin:aux
@@ -11,8 +33,18 @@ npx ng g angular-three-plugin:aux
 ? Which packages to add? …
 ✔ angular-three-soba
 ✔ angular-three-rapier
+✔ angular-three-ecctrl
 ✔ angular-three-postprocessing
 ✔ angular-three-cannon
 ✔ angular-three-tweakpane
 ✔ angular-three-theatre
 ```
+
+## Automatic Sibling Dependencies
+
+Starting in 5.2.0, `angular-three-plugin:aux` includes `angular-three-ecctrl` and automatically installs required sibling Angular Three packages and their peer dependencies:
+
+- Selecting `angular-three-ecctrl` automatically adds `angular-three-rapier` along with its peer dependencies (`@dimforge/rapier3d-compat`, `three-stdlib`).
+- Selecting `angular-three-theatre` automatically adds `angular-three-soba` and its peer dependencies; when `angular-three-soba` is newly added and a `.vscode` directory exists, it also registers `./node_modules/angular-three-soba/metadata.json` in `.vscode/settings.json` (creating the file if needed).
+
+Already-installed packages and peer dependencies in `package.json` are preserved and never overwritten. If an already-installed sibling package has a different version than `angular-three`, the generator logs a warning so you can verify major-version compatibility.

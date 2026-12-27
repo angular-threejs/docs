@@ -12,8 +12,21 @@ Check out the [Soba Storybook](https://soba.angularthree.org) for interactive ex
 ## Installation
 
 <Tabs>
-	<TabItem label="ng">```shell ng generate angular-three-plugin:aux ```</TabItem>
-	<TabItem label="nx">```shell nx generate angular-three-plugin:aux ```</TabItem>
+	<TabItem label="ng">
+
+```shell
+ng generate angular-three-plugin:aux
+```
+
+    </TabItem>
+    <TabItem label="nx">
+
+```shell
+nx generate angular-three-plugin:aux
+```
+
+    </TabItem>
+
 </Tabs>
 
 then select `angular-three-soba` from the list.
@@ -22,6 +35,6 @@ then select `angular-three-soba` from the list.
 
 import PeerDeps from '@ui/peer-deps.astro';
 
-`angular-three-soba` is comprised of many entry points and each entry point has different peer dependencies; some of them might share peer dependencies as well.
+`angular-three-soba` is comprised of many entry points and each entry point has different peer dependencies; some of them might share peer dependencies as well. Starting in 5.2.0, required peer dependencies are `@angular/core` (`>=22.3.2 <23.0.0`), `@angular/common` (`>=22.3.2 <23.0.0`), `angular-three` (`>=5.0.0 <6.0.0`), `ngxtension` (`>=3.0.0`), `three` (`>=0.157.0 <0.188.0`), and `three-stdlib` (`^2.0.0`), while entry-point packages (such as `camera-controls` `>=2.8.0 <4.0.0` for v2/v3, `troika-three-text`, `three-mesh-bvh`, etc.) are optional peers needed only for the components that use them (unused `hls.js` and `meshline` optional peers were removed in 5.2.0).
 
 <PeerDeps package="angular-three-soba" />

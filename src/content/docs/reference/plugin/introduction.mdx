@@ -3,4 +3,47 @@ title: Introduction
 description: angular-three-plugin introduction
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 `angular-three-plugin` is a development dependency that provides various schematics/generators to streamline the development process.
+
+## Installation
+
+<Tabs>
+	<TabItem icon="seti:npm" label="npm">
+
+```shell
+npm install --save-dev angular-three-plugin
+```
+
+    </TabItem>
+    <TabItem icon="seti:yarn" label="yarn">
+
+```shell
+yarn add --save-dev angular-three-plugin
+```
+
+    </TabItem>
+    <TabItem icon="pnpm" label="pnpm">
+
+```shell
+pnpm add --dev angular-three-plugin
+```
+
+    </TabItem>
+
+</Tabs>
+
+## Peer Dependencies
+
+Starting in 5.2.0, `angular-three-plugin` requires `nx` (`>=23 <=25`) as a peer dependency, aligned with Nx 24 (`@nx/devkit ^24.1.1`).
+
+## Available Generators
+
+- `init` — initializes `angular-three`, `three`, `@types/three`, and `ngxtension`, enables `skipLibCheck`, and configures `provideNgtRenderer()`.
+- [`aux`](/reference/plugin/aux) — adds auxiliary packages along with their required peer and sibling dependencies.
+- [`gltf`](/reference/plugin/gltf) — generates Angular components from GLTF/GLB models.
+
+## Migrations
+
+Starting in 5.2.0, `angular-three-plugin` defines `nx-migrations` and `ng-update` package groups covering `angular-three`, `angular-three-plugin`, and all companion packages (`angular-three-soba`, `angular-three-postprocessing`, `angular-three-cannon`, `angular-three-rapier`, `angular-three-ecctrl`, `angular-three-tweakpane`, and `angular-three-theatre`) so upgrades stay aligned.

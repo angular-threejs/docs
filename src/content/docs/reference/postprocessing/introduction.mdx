@@ -13,6 +13,8 @@ import PeerDeps from '@ui/peer-deps.astro';
 
 ## Installation
 
+> Starting in 5.2.0, required peer dependencies include `@angular/core` (`>=22.3.2 <23.0.0`), `angular-three` (`>=5.0.0 <6.0.0`), `ngxtension` (`>=3.0.0`), `three` (`>=0.157.0 <0.188.0`), `postprocessing` (`^6.0.0`), `three-stdlib` (`^2.0.0`), and `maath` (`>=0.10.0 <0.11.0`).
+
 ```bash
 npm install angular-three-postprocessing postprocessing three-stdlib maath
 # yarn add angular-three-postprocessing postprocessing three-stdlib maath
@@ -99,7 +101,7 @@ The `NgtpEffectComposer` accepts the following options:
 
 ## N8AO (Ambient Occlusion)
 
-For ambient occlusion, install the additional dependency:
+For ambient occlusion, install the additional dependency (starting in `angular-three-postprocessing` 5.2.0, both `n8ao` v1 and v2, `>=1.9.4 <3.0.0`, are supported; earlier 5.x releases require `n8ao` v1):
 
 ```bash
 npm install n8ao
