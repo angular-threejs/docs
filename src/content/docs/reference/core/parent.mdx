@@ -9,38 +9,43 @@ This is most common when working with [**portals**](/learn/advanced/portals) whe
 ## Usage
 
 ```angular-ts
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { NgtParent } from 'angular-three';
+import { NgtsText } from 'angular-three-soba/abstractions';
+import { map } from 'rxjs';
 
 @Component({
-    template: `
-        @for (name of names; track name) {
-            <ngt-mesh [name]="name" (click)="router.navigate([name])">
-                <!-- ... -->
-            </ngt-mesh>
-        }
+	template: `
+		@for (name of names; track name) {
+			<ngt-mesh [name]="name" (click)="router.navigate([name])">
+				<!-- ... -->
+			</ngt-mesh>
+		}
 
-        <router-outlet />
-    `,
-    imports: [RouterOutlet]
+		<router-outlet />
+	`,
+	imports: [RouterOutlet],
 })
 export class MyCmp {
-    names = ['a', 'b', 'c']
+	protected router = inject(Router);
+	names = ['a', 'b', 'c'];
 }
 
 @Component({
-    template: `
-        <ngt-group *parent="parent">
-            <ngts-text [text]="parent()" />
-        </ngt-group>
-    `,
-    imports: [NgtParent, NgtsText]
+	template: `
+		<ngt-group *parent="parent">
+			<ngts-text [text]="parent()" />
+		</ngt-group>
+	`,
+	imports: [NgtParent, NgtsText],
 })
 export class MyText {
-    private route = inject(ActivatedRoute);
-    protected parent = toSignal(
-        this.route.params.map(params => params.get('name')),
-        { initialValue: '' }
-    );
+	private route = inject(ActivatedRoute);
+	protected parent = toSignal(this.route.paramMap.pipe(map((params) => params.get('name') ?? '')), {
+		initialValue: '',
+	});
 }
 ```
 
@@ -56,3 +61,25 @@ export class MyText {
 - or a `Signal` of all of these above
 
 For the example above, when `NgtParent` resolves the `parent` Signal, it resolves via the `name` of the `THREE.Mesh` and will attach the `THREE.Group` as a child to that `THREE.Mesh`
+
+## Composing with `*args`
+
+Because Angular allows only one structural directive per element, wrap the target element in an `<ng-container>` when combining `*parent` with [`*args`](/reference/core/args/). Both nesting orders are supported:
+
+```angular-html
+<!-- *parent outer, *args inner -->
+<ng-container *parent="target()">
+	<ngt-mesh *args="[geometry(), material]" />
+</ng-container>
+
+<!-- *args outer, *parent inner -->
+<ng-container *args="[obj]">
+	<ngt-primitive *parent="target()" />
+</ng-container>
+```
+
+When `*parent` and `*args` are nested this way, the inner directive claims the outer host directive so both remain active across updates:
+
+- **Signal updates:** Changing `*args` reconstructs the THREE.js object and keeps it attached to the resolved `*parent` target automatically. Changing `*parent` recreates the embedded view under the new parent—so ordinary mesh object identity is not guaranteed to be preserved across reparenting—while `*args` remains active and re-instantiates cleanly under the new parent.
+- **`@if` toggles:** Toggling an `@if` block around the inner directive releases and re-claims the outer host cleanly when shown again.
+- **Sibling and descendant isolation:** The outer directive never leaks into grandchildren (separated by an intervening parent element) or unrelated sibling slots. When multiple siblings sit inside `*parent`, only the eligible host claims it cleanly.

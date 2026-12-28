@@ -11,18 +11,18 @@ description: angular-three NgtPortal API
 
 ```angular-ts
 export interface NgtPortalState extends Omit<NgtState, 'events'> {
-    events: {
-        enabled?: boolean;
-        priority?: number;
-        compute?: NgtComputeFunction;
-        connected?: any;
-    };
+	events: {
+		enabled?: boolean;
+		priority?: number;
+		compute?: NgtComputeFunction;
+		connected?: any;
+	};
 }
 ```
 
 :::note
 
-Check out [`Store section`](./store) for details on `NgtState`.
+Check out [`Store section`](/reference/core/store/) for details on `NgtState`.
 
 :::
 
@@ -30,14 +30,14 @@ Check out [`Store section`](./store) for details on `NgtState`.
 import { NgtPortal } from 'angular-three';
 
 @Component({
-    template: `
-        <ngt-portal [container]="container">
-            <ng-template portalContent>
-                <!-- things to render in the portal -->
-            </ng-template>
-        </ngt-portal>
-    `,
-    imports: [NgtPortal]
+	template: `
+		<ngt-portal [container]="container">
+			<ng-template portalContent>
+				<!-- things to render in the portal -->
+			</ng-template>
+		</ngt-portal>
+	`,
+	imports: [NgtPortal],
 })
 export class MyCmp {}
 ```
@@ -52,14 +52,14 @@ To automatically render the portal content, you can use `NgtPortalAutoRender` di
 import { NgtPortal, NgtPortalAutoRender } from 'angular-three';
 
 @Component({
-    template: `
-        <ngt-portal [container]="container" autoRender>
-            <ng-template portalContent>
-                <!-- things to render automatically in the portal -->
-            </ng-template>
-        </ngt-portal>
-    `,
-    imports: [NgtPortal, NgtPortalAutoRender]
+	template: `
+		<ngt-portal [container]="container" autoRender>
+			<ng-template portalContent>
+				<!-- things to render automatically in the portal -->
+			</ng-template>
+		</ngt-portal>
+	`,
+	imports: [NgtPortal, NgtPortalAutoRender],
 })
 export class MyCmp {}
 ```
@@ -82,5 +82,66 @@ export class MyCmp {}
 This ensures that components within the portal operate independently from the main scene while maintaining access to the **store** with the correct context (root or portal) when use `injectStore`. This allows you to reuse the component under different contexts whether it's in the main scene graph or in the secondary scene graphs.
 
 For many cases, the portal content is rendered to a [`THREE.WebGLRenderTarget`](https://threejs.org/docs/index.html#api/en/renderers/WebGLRenderTarget) and `NgtPortal` leaves that to you to render that target anywhere you want.
+
+### Container Store Ownership
+
+How `NgtPortal` associates its layered store with `[container]` depends on whether the container is standalone or already owned by an ancestor scene:
+
+- **Standalone virtual containers** (such as a newly created `new THREE.Scene()` or an unparented `new THREE.Group()`): `NgtPortal` claims the container with the portal's layered store so pointer events, raycasting, and `injectStore` work seamlessly inside the portal. If multiple portals target the same standalone container, ownership claims stack and restore cleanly to the previous portal (or baseline store) when a portal switches containers or is destroyed.
+- **Parent-owned containers** (such as the root `store.scene()`, an ancestor portal's scene, or a declarative `<ngt-group>` already mounted in the parent scene): the container keeps its owner store rather than being hijacked by the portal. Children rendered inside `ng-template[portalContent]` still attach into the container while using the portal's layered store.
+- **Dynamic `@for` insertions inside `portalContent`:** Control-flow insertions—including prepends inside `@for`—stay scoped to the portal container without leaking the portal store onto root siblings outside `<ngt-portal>`.
+
+```angular-ts
+import {
+	ChangeDetectionStrategy,
+	Component,
+	CUSTOM_ELEMENTS_SCHEMA,
+	ElementRef,
+	signal,
+	viewChild,
+} from '@angular/core';
+import { NgtPortal } from 'angular-three';
+import * as THREE from 'three';
+
+@Component({
+	template: `
+		<!-- standalone virtual scene claims the portal store -->
+		<ngt-portal [container]="virtualScene">
+			<ng-template portalContent>
+				@for (item of items(); track item.id) {
+					<ngt-mesh [position.x]="item.x">
+						<ngt-box-geometry />
+						<ngt-mesh-standard-material />
+					</ngt-mesh>
+				}
+			</ng-template>
+		</ngt-portal>
+
+		<!-- parent-owned group keeps the root scene store -->
+		<ngt-group #mountedGroup />
+		@if (mountedGroupRef()?.nativeElement; as mountedGroup) {
+			<ngt-portal [container]="mountedGroup">
+				<ng-template portalContent>
+					<ngt-mesh>
+						<ngt-sphere-geometry />
+						<ngt-mesh-standard-material />
+					</ngt-mesh>
+				</ng-template>
+			</ngt-portal>
+		}
+	`,
+	imports: [NgtPortal],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PortalOwnershipExample {
+	protected virtualScene = new THREE.Scene();
+	protected mountedGroupRef = viewChild<ElementRef<THREE.Group>>('mountedGroup');
+	protected items = signal([
+		{ id: 1, x: -1.5 },
+		{ id: 2, x: 1.5 },
+	]);
+}
+```
 
 For practical examples, check out the [Portals guide](/learn/advanced/portals)

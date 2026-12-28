@@ -19,7 +19,7 @@ import { NgtrPhysics, NgtrInstancedRigidBodies } from 'angular-three-rapier';
 		<ngtr-physics>
 			<ng-template>
 				<ngt-object3D [instancedRigidBodies]="instances">
-					<ngt-instanced-mesh [count]="instances.length" castShadow receiveShadow>
+					<ngt-instanced-mesh *args="[undefined, undefined, instances.length]" castShadow receiveShadow>
 						<ngt-sphere-geometry *args="[0.5]" />
 						<ngt-mesh-standard-material color="orange" />
 					</ngt-instanced-mesh>
@@ -37,6 +37,10 @@ export class SpheresExample {
 	}));
 }
 ```
+
+:::note
+Pass the instance capacity via `*args="[undefined, undefined, instances.length]"` (and include `NgtArgs` in your component `imports`) rather than `[count]` alone so Three.js allocates `instanceMatrix` with the required capacity when constructing the `InstancedMesh`.
+:::
 
 ## Instance Configuration
 
@@ -70,10 +74,11 @@ interface NgtrInstancedRigidBodyOptions {
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { NgtArgs } from 'angular-three';
 import {
-	NgtrPhysics,
 	NgtrInstancedRigidBodies,
+	NgtrPhysics,
 	NgtrRigidBody,
-	NgtrInstancedRigidBodyOptions,
+	rigidBodyDefaultOptions,
+	type NgtrInstancedRigidBodyOptions,
 } from 'angular-three-rapier';
 
 @Component({
@@ -90,7 +95,7 @@ import {
 
 				<!-- Falling cubes -->
 				<ngt-object3D [instancedRigidBodies]="cubes">
-					<ngt-instanced-mesh [count]="cubes.length" castShadow>
+					<ngt-instanced-mesh *args="[undefined, undefined, cubes.length]" castShadow>
 						<ngt-box-geometry />
 						<ngt-mesh-standard-material color="hotpink" />
 					</ngt-instanced-mesh>
@@ -98,7 +103,7 @@ import {
 
 				<!-- Falling spheres with custom options -->
 				<ngt-object3D [instancedRigidBodies]="spheres" [options]="{ colliders: 'ball' }">
-					<ngt-instanced-mesh [count]="spheres.length" castShadow>
+					<ngt-instanced-mesh *args="[undefined, undefined, spheres.length]" castShadow>
 						<ngt-sphere-geometry *args="[0.5]" />
 						<ngt-mesh-standard-material color="cyan" />
 					</ngt-instanced-mesh>
@@ -124,6 +129,7 @@ export class InstancedExample {
 		key: `sphere-${i}`,
 		position: [Math.random() * 10 - 5, Math.random() * 20 + 30, Math.random() * 10 - 5] as [number, number, number],
 		options: {
+			...rigidBodyDefaultOptions,
 			restitution: 0.8, // Bouncy spheres
 		},
 	}));
@@ -186,7 +192,7 @@ Add custom colliders using the `data-colliders` attribute:
 	<!-- Custom collider applied to each instance -->
 	<ngt-object3D [ballCollider]="[0.5]" data-colliders />
 
-	<ngt-instanced-mesh [count]="instances.length">
+	<ngt-instanced-mesh *args="[undefined, undefined, instances.length]">
 		<ngt-sphere-geometry *args="[0.5]" />
 		<ngt-mesh-standard-material />
 	</ngt-instanced-mesh>

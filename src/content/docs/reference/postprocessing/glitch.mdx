@@ -26,38 +26,60 @@ The glitch effect creates digital distortion artifacts, simulating video signal 
 ## Usage
 
 ```angular-ts
+import { Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpGlitch } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-glitch [options]="{ delay: [1.5, 3.5], duration: [0.6, 1.0] }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpGlitch],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-glitch [options]="{ delay: [1.5, 3.5], duration: [0.6, 1.0] }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGlitch],
 })
 export class SceneGraph {}
 ```
 
 ## Options
 
-| Property   | Type               | Default      | Description                              |
-| ---------- | ------------------ | ------------ | ---------------------------------------- |
-| `delay`    | `[number, number]` | `[1.5, 3.5]` | Min/max delay between glitches (seconds) |
-| `duration` | `[number, number]` | `[0.6, 1.0]` | Min/max duration of glitches (seconds)   |
-| `strength` | `[number, number]` | `[0.3, 1.0]` | Min/max strength of the effect           |
-| `active`   | `boolean`          | `true`       | Whether the effect is active             |
-| `ratio`    | `number`           | `0.85`       | Ratio of glitch occurrence               |
+| Property                    | Type         | Default               | Description                                                                                     |
+| --------------------------- | ------------ | --------------------- | ----------------------------------------------------------------------------------------------- |
+| `mode`                      | `GlitchMode` | `GlitchMode.SPORADIC` | Glitch mode (`SPORADIC`, `CONSTANT_MILD`, `CONSTANT_WILD`, `DISABLED`)                          |
+| `active`                    | `boolean`    | `true`                | Whether the effect is active. Setting `active: false` forces `GlitchMode.DISABLED` over `mode`. |
+| `delay`                     | `NgtVector2` | `[1.5, 3.5]`          | Min/max delay between glitches (seconds)                                                        |
+| `duration`                  | `NgtVector2` | `[0.6, 1.0]`          | Min/max duration of glitches (seconds)                                                          |
+| `strength`                  | `NgtVector2` | `[0.3, 1.0]`          | Min/max strength of weak and strong glitches                                                    |
+| `chromaticAberrationOffset` | `NgtVector2` | `undefined`           | Chromatic aberration offset influenced by the glitch effect                                     |
+| `ratio`                     | `number`     | `0.85`                | Threshold ratio for strong glitches                                                             |
+| `columns`                   | `number`     | `0.05`                | Scale of the blocky glitch columns                                                              |
 
-## Example: Intense Glitch
+## Example: Constant Glitch Mode
 
-```angular-html
-<ngtp-effect-composer>
-  <ngtp-glitch [options]="{
-    delay: [0.5, 1.0],
-    duration: [0.2, 0.5],
-    strength: [0.5, 1.0],
-    ratio: 0.9
-  }" />
-</ngtp-effect-composer>
+```angular-ts
+import { Component, signal } from '@angular/core';
+import { NgtpEffectComposer, NgtpGlitch } from 'angular-three-postprocessing';
+import { GlitchMode } from 'postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-glitch
+				[options]="{
+					mode: GlitchMode.CONSTANT_MILD,
+					active: active(),
+					delay: [0.5, 1.0],
+					duration: [0.2, 0.5],
+					strength: [0.5, 1.0],
+					chromaticAberrationOffset: [0.002, 0.002],
+					ratio: 0.9,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGlitch],
+})
+export class SceneGraph {
+	protected readonly GlitchMode = GlitchMode;
+	active = signal(true);
+}
 ```

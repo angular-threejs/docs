@@ -1,0 +1,11 @@
+---
+title: NgtsTrail
+description: angular-three-soba/staging NgtsTrail API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Trail, { content, sceneGraphContent } from '@soba/staging/trail/trail?includeContent';
+
+<ReferenceWrapper path="soba/staging/trail" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Trail client:only />
+</ReferenceWrapper>

@@ -299,6 +299,14 @@ export function ngtSidebar() {
 								slug: 'reference/soba/abstractions/edges',
 							},
 							{
+								label: 'NgtsOutlines',
+								slug: 'reference/soba/abstractions/outlines',
+							},
+							{
+								label: 'NgtsSpriteAnimator',
+								slug: 'reference/soba/abstractions/sprite-animator',
+							},
+							{
 								label: 'NgtsPrismGeometry',
 								slug: 'reference/soba/abstractions/prism-geometry',
 							},
@@ -326,6 +334,10 @@ export function ngtSidebar() {
 							{
 								label: 'NgtsCubeCamera',
 								slug: 'reference/soba/cameras/cube-camera',
+							},
+							{
+								label: 'NgtsFisheye',
+								slug: 'reference/soba/cameras/fisheye',
 							},
 						],
 					},
@@ -426,6 +438,10 @@ export function ngtSidebar() {
 							{
 								label: 'NgtsCustomShaderMaterial',
 								slug: 'reference/soba/materials/custom-shader-material',
+							},
+							{
+								label: 'NgtsMeshDiscardMaterial',
+								slug: 'reference/soba/materials/mesh-discard-material',
 							},
 							{
 								label: 'NgtsMeshDistortMaterial',
@@ -544,6 +560,19 @@ export function ngtSidebar() {
 						],
 					},
 					{
+						label: 'angular-three-soba/shaders',
+						items: [
+							{
+								label: 'Introduction',
+								slug: 'reference/soba/shaders/introduction',
+							},
+							{
+								label: 'shaderMaterial',
+								slug: 'reference/soba/shaders/shader-material',
+							},
+						],
+					},
+					{
 						label: 'angular-three-soba/staging',
 						items: [
 							{
@@ -611,6 +640,14 @@ export function ngtSidebar() {
 								slug: 'reference/soba/staging/sparkles',
 							},
 							{
+								label: 'NgtsStars',
+								slug: 'reference/soba/staging/stars',
+							},
+							{
+								label: 'NgtsTrail',
+								slug: 'reference/soba/staging/trail',
+							},
+							{
 								label: 'NgtsSky',
 								slug: 'reference/soba/staging/sky',
 							},
@@ -645,6 +682,10 @@ export function ngtSidebar() {
 							{
 								label: 'Introduction',
 								slug: 'reference/postprocessing/introduction',
+							},
+							{
+								label: 'NgtpEffectGroup',
+								slug: 'reference/postprocessing/effect-group',
 							},
 							{
 								label: 'NgtpASCII',

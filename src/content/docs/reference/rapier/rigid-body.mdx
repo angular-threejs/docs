@@ -90,6 +90,14 @@ Configure rigid body behavior via the `options` input:
 | `contactSkin`                | `number`                                             | `0`         | Contact skin width                            |
 | `includeInvisible`           | `boolean`                                            | `false`     | Include invisible meshes in collider creation |
 
+### Reactive Updates & Sleep Preservation
+
+Most rigid body inputs and options update the underlying Rapier `RigidBody` **in place** without recreating it:
+
+- **Non-destructive option updates:** Changing `linearVelocity`, `angularVelocity`, `linearDamping`, `angularDamping`, `gravityScale`, `dominanceGroup`, `ccd`, `softCcdPrediction`, `additionalSolverIterations`, `lockRotations`, `lockTranslations`, `enabledRotations`, `enabledTranslations`, or the `rigidBody` body type applies directly through Rapier setters without recreating the body or discarding its existing simulation state. Options that do not alter motion or constraints (such as `gravityScale`, damping, `dominanceGroup`, `ccd`, `softCcdPrediction`, and `additionalSolverIterations`) preserve the body's current velocity and sleep state.
+- **`canSleep` recreates the body:** Changing `canSleep` recreates the underlying Rapier `RigidBody` (because Rapier configures `canSleep` on `RigidBodyDesc` at creation time).
+- **Reactive transform updates wake sleeping bodies:** Updating `[position]`, `[rotation]`, or `[quaternion]` after initial creation applies the new pose via `setTranslation` / `setRotation` and wakes the rigid body if it is currently sleeping.
+
 ## Events
 
 Listen to physics events on rigid bodies:

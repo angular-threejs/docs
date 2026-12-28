@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef,
 import { beforeRender, loaderResource, NgtArgs } from 'angular-three';
 import { NgtpEffectComposer, NgtpLUT } from 'angular-three-postprocessing';
 import * as THREE from 'three';
-import { LUTCubeLoader } from 'three-stdlib';
+import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
 
-import cubicleCube from '@common-assets/cubicle-99.CUBE' with { loader: 'file' };
+import cubicleCube from '@common-assets/cubicle-99.CUBE';
 
 @Component({
 	selector: 'app-scene-graph',
 	template: `
-		<!-- Colorful scene to demonstrate LUT color grading -->
+		<!-- colorful scene to demonstrate LUT color grading -->
 		<ngt-mesh #mesh1 [position]="[-1.2, 0.5, 0]">
 			<ngt-sphere-geometry *args="[0.5, 32, 32]" />
 			<ngt-mesh-standard-material color="#ff6b6b" [metalness]="0.3" [roughness]="0.4" />
@@ -25,15 +25,15 @@ import cubicleCube from '@common-assets/cubicle-99.CUBE' with { loader: 'file' }
 			<ngt-mesh-standard-material color="#ffe66d" [metalness]="0.3" [roughness]="0.4" />
 		</ngt-mesh>
 
-		<!-- Ground plane -->
-		<ngt-mesh [rotation]="[-Math.PI / 2, 0, 0]" [position]="[0, -1.2, 0]">
+		<!-- ground plane -->
+		<ngt-mesh [rotation.x]="-Math.PI / 2" [position.y]="-1.2">
 			<ngt-plane-geometry *args="[8, 8]" />
 			<ngt-mesh-standard-material color="#e0e0e0" [metalness]="0.1" [roughness]="0.8" />
 		</ngt-mesh>
 
 		<ngtp-effect-composer>
 			@if (lutResult.value(); as lut) {
-				<ngtp-lut [options]="{ lut, tetrahedralInterpolation: true }" />
+				<ngtp-lut [options]="{ lut: lut.texture3D, tetrahedralInterpolation: true }" />
 			}
 		</ngtp-effect-composer>
 	`,
@@ -44,7 +44,7 @@ import cubicleCube from '@common-assets/cubicle-99.CUBE' with { loader: 'file' }
 export class SceneGraph {
 	protected readonly Math = Math;
 
-	// Load the LUT cube file
+	// load the LUT cube file
 	protected lutResult = loaderResource(
 		() => LUTCubeLoader,
 		() => cubicleCube,

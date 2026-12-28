@@ -3,4 +3,23 @@ title: Introduction
 description: angular-three-soba/cameras introduction
 ---
 
-`angular-three-soba/cameras` contains abstractions for THREE.js cameras
+`angular-three-soba/cameras` contains abstractions for THREE.js cameras and lens effects.
+
+## Peer Dependencies
+
+| Package           | Required By   |
+| ----------------- | ------------- |
+| `@pmndrs/vanilla` | `NgtsFisheye` |
+
+```bash
+npm install @pmndrs/vanilla
+# yarn add @pmndrs/vanilla
+# pnpm add @pmndrs/vanilla
+```
+
+## Available Cameras
+
+- [NgtsPerspectiveCamera](/reference/soba/cameras/perspective-camera/) - Responsive perspective camera with optional default camera takeover and FBO rendering
+- [NgtsOrthographicCamera](/reference/soba/cameras/orthographic-camera/) - Responsive orthographic camera with optional default camera takeover and FBO rendering
+- [NgtsCubeCamera](/reference/soba/cameras/cube-camera/) - Dynamic cube environment reflections captured from a 3D position
+- [NgtsFisheye](/reference/soba/cameras/fisheye/) - Fisheye lens projection with remapped pointer raycasting

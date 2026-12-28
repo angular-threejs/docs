@@ -26,52 +26,69 @@ The depth of field effect simulates camera focus, blurring objects that are not 
 ## Usage
 
 ```angular-ts
+import { Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpDepthOfField } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-depth-of-field [options]="{
-        focusDistance: 0.01,
-        focalLength: 0.02,
-        bokehScale: 2
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpDepthOfField],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-depth-of-field
+				[options]="{
+					focusDistance: 5,
+					focusRange: 2,
+					bokehScale: 2,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpDepthOfField],
 })
 export class SceneGraph {}
 ```
 
 ## Options
 
-| Property        | Type      | Default     | Description                              |
-| --------------- | --------- | ----------- | ---------------------------------------- |
-| `focusDistance` | `number`  | `0`         | Distance to focus point (normalized 0-1) |
-| `focalLength`   | `number`  | `0.05`      | Focal length of the camera               |
-| `bokehScale`    | `number`  | `2`         | Scale of the bokeh blur                  |
-| `target`        | `Vector3` | `undefined` | Target position to focus on              |
+| Property        | Type                                                                | Default     | Description                                                                                                                 |
+| --------------- | ------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `focusDistance` | `number`                                                            | `3`         | Focus distance in world units                                                                                               |
+| `focusRange`    | `number`                                                            | `2`         | Depth-of-field range in world units                                                                                         |
+| `focalLength`   | `number`                                                            | `undefined` | Deprecated alias for `focusRange`                                                                                           |
+| `bokehScale`    | `number`                                                            | `1`         | Scale of the bokeh blur                                                                                                     |
+| `target`        | `NgtVector3`                                                        | `undefined` | World-space target position to autofocus on. Clearing `target` resets `effect.target` and restores initial `focusDistance`. |
+| `depthTexture`  | `{ texture: THREE.Texture; packing: THREE.DepthPackingStrategies }` | `undefined` | Custom depth texture and packing strategy. Clearing `depthTexture` restores the composer's original depth texture.          |
+
+### Default `maskFunction`
+
+`NgtpDepthOfField` sets `effect.maskFunction = MaskFunction.MULTIPLY_RGB_SET_ALPHA` on the underlying `DepthOfFieldEffect` instance to prevent in-focus shapes from leaking through the blur.
 
 ## Example: Focus on Object
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh #target [position]="[0, 0, -5]">
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material />
-    </ngt-mesh>
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtpEffectComposer, NgtpDepthOfField } from 'angular-three-postprocessing';
+import * as THREE from 'three';
 
-    <ngtp-effect-composer>
-      <ngtp-depth-of-field [options]="{
-        target: targetPosition,
-        focalLength: 0.02,
-        bokehScale: 3
-      }" />
-    </ngtp-effect-composer>
-  `,
+@Component({
+	template: `
+		<ngt-mesh [position.z]="-5">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-depth-of-field
+				[options]="{
+					target: targetPosition,
+					focusRange: 2,
+					bokehScale: 3,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpDepthOfField],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {
-  targetPosition = new THREE.Vector3(0, 0, -5);
+	targetPosition = new THREE.Vector3(0, 0, -5);
 }
 ```

@@ -30,54 +30,72 @@ use this technique to _reuse_ templates.
 // scene-graph.ts
 
 @Component({
-    selector: "app-scene-graph",
-    template: `
-        <ngts-perspective-camera [options]="{ makeDefault: true, position: [10, 10, 10], fov: 30 }" />
-        <ngts-orbit-controls [options]="{ enableZoom: false, maxPolarAngle: 85 * DEG2RAD, minPolarAngle: 20 * DEG2RAD, maxAzimuthAngle: 45 * DEG2RAD, minAzimuthAngle: -45 * DEG2RAD }" />
-        <ngts-grid [options]="{ planeArgs: [10.5, 10.5], position: [0, -0.01, 0], cellSize: 0.6, cellThickness: 1, cellColor: '#6f6f6f', sectionSize: 3.3, sectionThickness: 1.5, sectionColor: '#9d4b4b', fadeDistance: 25, fadeStrength: 1, followCamera: false, infiniteGrid: true }" />
+	selector: 'app-scene-graph',
+	template: `
+		<ngts-perspective-camera [options]="{ makeDefault: true, position: [10, 10, 10], fov: 30 }" />
+		<ngts-orbit-controls
+			[options]="{
+				enableZoom: false,
+				maxPolarAngle: 85 * DEG2RAD,
+				minPolarAngle: 20 * DEG2RAD,
+				maxAzimuthAngle: 45 * DEG2RAD,
+				minAzimuthAngle: -45 * DEG2RAD,
+			}"
+		/>
+		<ngts-grid
+			[options]="{
+				planeArgs: [10.5, 10.5],
+				position: [0, -0.01, 0],
+				cellSize: 0.6,
+				cellThickness: 1,
+				cellColor: '#6f6f6f',
+				sectionSize: 3.3,
+				sectionThickness: 1.5,
+				sectionColor: '#9d4b4b',
+				fadeDistance: 25,
+				fadeStrength: 1,
+				followCamera: false,
+				infiniteGrid: true,
+			}"
+		/>
 
-        <ngt-directional-light [position]="[5, 10, 3]" />
+		<ngt-directional-light [position]="[5, 10, 3]" />
 
-        <ngt-object3D #trail [position]="[0, 0.5, 0]">
-            <ng-container [ngTemplateOutlet]="forTrail" />
-        </ngt-object3D>
+		<ngt-object3D #trail [position]="[0, 0.5, 0]">
+			<ng-container [ngTemplateOutlet]="forTrail" />
+		</ngt-object3D>
 
-        <ng-template #forTrail>
-            <ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#fe3d00' }" />
-            <ngt-group [position]="[0, 1, 0]">
-                <ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#2f7dc6' }" />
-            </ngt-group>
-        </ng-template>
+		<ng-template #forTrail>
+			<ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#fe3d00' }" />
+			<ngt-group [position]="[0, 1, 0]">
+				<ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#2f7dc6' }" />
+			</ngt-group>
+		</ng-template>
 
-        <ng-template #mesh let-color="color">
-            <ngt-mesh>
-                <ngt-box-geometry />
-                <ngt-mesh-standard-material [color]="color" />
-            </ngt-mesh>
-        </ng-template>
-    `,
-    schemas: [CUSTOM_ELEMENTS_SCHEMA],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NgtsOrbitControls,
-        NgtsPerspectiveCamera,
-        NgtsGrid,
-        NgTemplateOutlet,
-    ],
+		<ng-template #mesh let-color="color">
+			<ngt-mesh>
+				<ngt-box-geometry />
+				<ngt-mesh-standard-material [color]="color" />
+			</ngt-mesh>
+		</ng-template>
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [NgtsOrbitControls, NgtsPerspectiveCamera, NgtsGrid, NgTemplateOutlet],
 })
 export class SceneGraph {
-    protected readonly DEG2RAD = THREE.MathUtils.DEG2RAD;
+	protected readonly DEG2RAD = THREE.MathUtils.DEG2RAD;
 
-    private trailRef = viewChild.required<ElementRef<THREE.Object3D>>("trail");
+	private trailRef = viewChild.required<ElementRef<THREE.Object3D>>('trail');
 
-    constructor() {
-        extend(THREE);
+	constructor() {
+		extend(THREE);
 
-        beforeRender(() => {
-            const obj = this.trailRef().nativeElement;
-            obj.position.x = Math.sin(Date.now() / 1000) * 4;
-        });
-    }
+		beforeRender(() => {
+			const obj = this.trailRef().nativeElement;
+			obj.position.x = Math.sin(Date.now() / 1000) * 4;
+		});
+	}
 }
 ```
 
@@ -99,21 +117,21 @@ The main takeaway here is that this `Mesh` is being _reused_ and has different c
 
 ```angular-html
 <ngt-object3D>
-    <ng-container [ngTemplateOutlet]="forObject3D" />
+	<ng-container [ngTemplateOutlet]="forObject3D" />
 </ngt-object3D>
 
 <ng-template #forObject3D>
-    <ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#fe3d00' }" />
-    <ngt-group [position]="[0, 1, 0]">
-        <ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#2f7dc6' }" />
-    </ngt-group>
+	<ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#fe3d00' }" />
+	<ngt-group [position]="[0, 1, 0]">
+		<ng-container [ngTemplateOutlet]="mesh" [ngTemplateOutletContext]="{ color: '#2f7dc6' }" />
+	</ngt-group>
 </ng-template>
 
 <ng-template #mesh let-color="color">
-    <ngt-mesh>
-        <ngt-box-geometry />
-        <ngt-mesh-standard-material [color]="color" />
-    </ngt-mesh>
+	<ngt-mesh>
+		<ngt-box-geometry />
+		<ngt-mesh-standard-material [color]="color" />
+	</ngt-mesh>
 </ng-template>
 ```
 
@@ -130,6 +148,20 @@ For example, routed components via [`router-outlet`](https://angular.dev/api/rou
 - or a `Signal` of all of these above
 
 Attaching `*parent` on an element will _portal_ that element as a child to the `parent` input.
+
+You can also compose `*parent` with [`*args`](/reference/core/args) by wrapping the element in an `<ng-container>` in either nesting order. Both directives preserve each other across signal updates and `@if` toggles without leaking to siblings or grandchildren:
+
+```angular-html
+<!-- reconstruct the mesh when geometry() changes while staying attached to target() -->
+<ng-container *parent="target()">
+	<ngt-mesh *args="[geometry(), material]" />
+</ng-container>
+
+<!-- or wrap *parent inside *args for external objects -->
+<ng-container *args="[obj]">
+	<ngt-primitive *parent="target()" />
+</ng-container>
+```
 
 :::note
 
@@ -155,24 +187,24 @@ access the state of the `NgtPortal` and not the root **store**.
 
 ```angular-ts
 @Component({
-    template: `
-        <ngt-mesh>
-            <ngt-torus-geometry />
-        </ngt-mesh>
+	template: `
+		<ngt-mesh>
+			<ngt-torus-geometry />
+		</ngt-mesh>
 
-        <ngt-portal [container]="secondaryScene">
-            <ng-template portalContent>
-                <ngts-perspective-camera [options]="{ makeDefault: true }" />
-                <ngt-mesh>
-                    <ngt-box-geometry />
-                </ngt-mesh>
-            </ng-template>
-        </ngt-portal>
-    `,
-    imports: [NgtPortal, NgtsPerspectiveCamera],
+		<ngt-portal [container]="secondaryScene">
+			<ng-template portalContent>
+				<ngts-perspective-camera [options]="{ makeDefault: true }" />
+				<ngt-mesh>
+					<ngt-box-geometry />
+				</ngt-mesh>
+			</ng-template>
+		</ngt-portal>
+	`,
+	imports: [NgtPortal, NgtsPerspectiveCamera],
 })
 export class HUD {
-    secondaryScene = new Scene();
+	secondaryScene = new Scene();
 }
 ```
 
@@ -184,6 +216,15 @@ The [`NgtsPerspectiveCamera`](/reference/soba/cameras/perspective-camera) in the
 over `THREE.PerspectiveCamera` that has the ability to make itself the default camera for the closest **store**
 
 :::
+
+### Choosing a Portal Container
+
+`NgtPortal` handles store ownership differently depending on what you pass to `[container]`:
+
+- **Standalone virtual containers** (like `new THREE.Scene()` above or an unparented `new THREE.Group()`): the portal claims the container with its layered store so pointer events, raycasting, and `injectStore` work seamlessly inside the portal. If multiple portals target the same standalone container, their claims stack and restore cleanly on destroy.
+- **Parent-owned containers** (like the root `store.scene()` or a declarative `<ngt-group>` already mounted in your scene): the container keeps its owner store instead of being hijacked by the portal, while children inside `ng-template[portalContent]`—including dynamic `@for` lists—stay scoped to the portal container.
+
+See [`NgtPortal`](/reference/core/portal) for full container store ownership details.
 
 <FloatingCodeBlock
 	class="h-[600px] max-h-[600px] w-full"

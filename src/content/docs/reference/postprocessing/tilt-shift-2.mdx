@@ -21,61 +21,70 @@ import TiltShift2, { content, sceneGraphContent } from '@postprocessing/tilt-shi
 	</TabItem>
 </Tabs>
 
-TiltShift2 is an alternative tilt-shift implementation that provides more control over the focus area using start and end points in screen space.
+TiltShift2 is an alternative tilt-shift implementation that provides more control over the focus area using `start` and `end` points in UV space — the sharp focus band runs **along** the line from `start` to `end`, and blur increases perpendicular to that line.
 
 ## Usage
 
 ```angular-ts
+import { Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpTiltShift2 } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-tilt-shift-2 [options]="{
-        blur: 0.15,
-        taper: 0.5
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpTiltShift2],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-tilt-shift2
+				[options]="{
+					blur: 0.15,
+					taper: 0.5,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpTiltShift2],
 })
 export class SceneGraph {}
 ```
 
 ## Options
 
-| Property    | Type     | Default      | Description                       |
-| ----------- | -------- | ------------ | --------------------------------- |
-| `blur`      | `number` | `0.15`       | Blur intensity                    |
-| `taper`     | `number` | `0.5`        | Taper factor for blur falloff     |
-| `start`     | `[x, y]` | `[0.5, 0.0]` | Start point in screen space (0-1) |
-| `end`       | `[x, y]` | `[0.5, 1.0]` | End point in screen space (0-1)   |
-| `samples`   | `number` | `10`         | Number of blur samples            |
-| `direction` | `[x, y]` | `[1, 1]`     | Blur direction                    |
+| Property    | Type     | Default      | Description                                     |
+| ----------- | -------- | ------------ | ----------------------------------------------- |
+| `blur`      | `number` | `0.15`       | Blur intensity                                  |
+| `taper`     | `number` | `0.5`        | Taper factor for blur falloff                   |
+| `start`     | `[x, y]` | `[0.5, 0.0]` | Start point of the focus line in UV space (0–1) |
+| `end`       | `[x, y]` | `[0.5, 1.0]` | End point of the focus line in UV space (0–1)   |
+| `samples`   | `number` | `10`         | Number of blur samples                          |
+| `direction` | `[x, y]` | `[1, 1]`     | Blur direction                                  |
 
 ## Example: Diagonal Focus Band
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh [position]="[0, 0, 0]">
-      <ngt-torus-knot-geometry *args="[1, 0.3, 128, 32]" />
-      <ngt-mesh-standard-material color="coral" />
-    </ngt-mesh>
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpTiltShift2 } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <!-- Diagonal focus from bottom-left to top-right -->
-      <ngtp-tilt-shift-2 [options]="{
-        blur: 0.2,
-        taper: 0.6,
-        start: [0.2, 0.8],
-        end: [0.8, 0.2],
-        samples: 15
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpTiltShift2, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh [position]="[0, 0, 0]">
+			<ngt-torus-knot-geometry *args="[1, 0.3, 128, 32]" />
+			<ngt-mesh-standard-material color="coral" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<!-- diagonal focus from top-left to bottom-right -->
+			<ngtp-tilt-shift2
+				[options]="{
+					blur: 0.2,
+					taper: 0.6,
+					start: [0.2, 0.8],
+					end: [0.8, 0.2],
+					samples: 15,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpTiltShift2, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {}
 ```
@@ -83,19 +92,24 @@ export class SceneGraph {}
 ## Example: Horizontal Focus Strip
 
 ```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer, NgtpTiltShift2 } from 'angular-three-postprocessing';
+
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <!-- Horizontal focus band in the middle -->
-      <ngtp-tilt-shift-2 [options]="{
-        blur: 0.25,
-        start: [0, 0.5],
-        end: [1, 0.5],
-        taper: 0.4
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpTiltShift2],
+	template: `
+		<ngtp-effect-composer>
+			<!-- horizontal focus band in the middle -->
+			<ngtp-tilt-shift2
+				[options]="{
+					blur: 0.25,
+					start: [0, 0.5],
+					end: [1, 0.5],
+					taper: 0.4,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpTiltShift2],
 })
 export class SceneGraph {}
 ```
@@ -110,8 +124,8 @@ export class SceneGraph {}
 
 ## Tips
 
-- `start` and `end` define a line in screen space (0-1 coordinates)
-- The focus area is perpendicular to this line
+- `start` and `end` define the focus line in UV space (0–1 coordinates, where `[0, 0]` is bottom-left and `[1, 1]` is top-right)
+- The sharp focus band runs **along** the line from `start` to `end`, and blur increases perpendicular to that line
 - Higher `samples` improves quality but reduces performance
 - `taper` controls how quickly the blur fades from the focus line
 - Use for creative focus effects beyond traditional tilt-shift

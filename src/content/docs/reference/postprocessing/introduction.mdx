@@ -30,19 +30,19 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { NgtpEffectComposer, NgtpBloom, NgtpVignette } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngt-mesh>
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material color="hotpink" />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh>
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="hotpink" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-bloom [options]="{ luminanceThreshold: 0.9, intensity: 0.5 }" />
-      <ngtp-vignette [options]="{ darkness: 0.5 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpBloom, NgtpVignette],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-bloom [options]="{ luminanceThreshold: 0.9, intensity: 0.5 }" />
+			<ngtp-vignette [options]="{ darkness: 0.5 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpBloom, NgtpVignette],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {}
 ```
@@ -51,25 +51,46 @@ export class SceneGraph {}
 
 The `NgtpEffectComposer` accepts the following options:
 
-| Property           | Type              | Default         | Description                                              |
-| ------------------ | ----------------- | --------------- | -------------------------------------------------------- |
-| `enabled`          | `boolean`         | `true`          | Whether the effect composer is enabled                   |
-| `depthBuffer`      | `boolean`         | `undefined`     | Whether to use a depth buffer                            |
-| `stencilBuffer`    | `boolean`         | `undefined`     | Whether to use a stencil buffer                          |
-| `enableNormalPass` | `boolean`         | `undefined`     | Enable normal pass (required for some effects like N8AO) |
-| `autoClear`        | `boolean`         | `true`          | Auto-clear output buffer before rendering                |
-| `resolutionScale`  | `number`          | `undefined`     | Resolution scaling factor                                |
-| `multisampling`    | `number`          | `8`             | MSAA samples (0 to disable)                              |
-| `frameBufferType`  | `TextureDataType` | `HalfFloatType` | Frame buffer data type                                   |
-| `renderPriority`   | `number`          | `1`             | Render priority                                          |
-| `camera`           | `Camera`          | `undefined`     | Custom camera (uses default if not provided)             |
-| `scene`            | `Scene`           | `undefined`     | Custom scene (uses default if not provided)              |
+| Property             | Type                                                 | Default         | Description                                                                                                          |
+| -------------------- | ---------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `enabled`            | `boolean`                                            | `true`          | Whether the effect composer is enabled                                                                               |
+| `depthBuffer`        | `boolean`                                            | `undefined`     | Whether to use a depth buffer                                                                                        |
+| `stencilBuffer`      | `boolean`                                            | `undefined`     | Whether to use a stencil buffer                                                                                      |
+| `enableNormalPass`   | `boolean`                                            | `undefined`     | Enable normal pass (only needed by effects that read composer normals, e.g. SSAO; N8AO manages its own depth/normal) |
+| `autoClear`          | `boolean`                                            | `true`          | Auto-clear output buffer before rendering                                                                            |
+| `resolutionScale`    | `number`                                             | `undefined`     | Resolution scaling factor                                                                                            |
+| `multisampling`      | `number`                                             | `8`             | MSAA samples (0 to disable)                                                                                          |
+| `frameBufferType`    | `TextureDataType`                                    | `HalfFloatType` | Frame buffer data type                                                                                               |
+| `renderPriority`     | `number`                                             | `1`             | Render priority                                                                                                      |
+| `camera`             | `Camera`                                             | `undefined`     | Custom camera (uses default if not provided)                                                                         |
+| `scene`              | `Scene`                                              | `undefined`     | Custom scene (uses default if not provided)                                                                          |
+| `autoRenderToScreen` | `boolean`                                            | `true`          | Whether the last pass automatically renders to screen; set `false` for offscreen targets or manual control           |
+| `mergeMode`          | `'auto' \| 'all' \| 'none'`                          | `'auto'`        | Strategy for merging contiguous effects into `EffectPass` instances                                                  |
+| `renderPass`         | `(scene: THREE.Scene, camera: THREE.Camera) => Pass` | `undefined`     | Custom factory for creating the initial render pass instead of the default `RenderPass`                              |
+
+## Merge Modes & Pass Lifecycle
+
+`NgtpEffectComposer` compiles its projected `Effect` and `Pass` children in exact template order into `postprocessing` passes according to `mergeMode`:
+
+- **`'auto'` (default):** Merges contiguous `Effect` children into shared `EffectPass` instances while automatically starting a new pass at incompatible boundaries — at most one convolution effect (`EffectAttribute.CONVOLUTION`) per pass, and never mixing a convolution effect with an effect whose fragment shader uses `mainUv` (`hasMainUv`).
+- **`'all'`:** Merges all contiguous `Effect` children unconditionally into a single `EffectPass`. Incompatible shader combinations may throw in `postprocessing`.
+- **`'none'`:** Creates a dedicated `EffectPass` for each `Effect` child.
+
+### Disposal, Renderer Guards & Rebuilds
+
+- **Ownership-aware disposal:** Passes created by the composer (`GeneratedEffectPass`) detach effect change listeners before disposing so child `Effect` instances are preserved across pass rebuilds. Borrowed passes (standalone `Pass` children and `NgtpEffectGroup` passes) are removed without being disposed by the composer, and borrowed `EffectPass` instances holding the composer's depth texture have that depth texture detached first.
+- **Ref-counted renderer guards:** While at least one composer is enabled, `NgtpEffectComposer` sets `gl.toneMapping = THREE.NoToneMapping` and `gl.autoClear = false` via ref-counted per-renderer guards. On final release, the original values are restored only if they have not been changed externally.
+- **Manual rebuilds (`requestRebuild()`):** Call `composer.requestRebuild()` to schedule pass list reconciliation on the next effect flush (and regenerate any `NgtpEffectGroup` passes evicted after an initialization error).
+
+## Grouping Effects (`NgtpEffectGroup`)
+
+Wrap one or more effects in `<ngtp-effect-group [enabled]="...">` to toggle their passes at runtime without rebuilding composer passes or recompiling shaders. When a group is the terminal pass and `autoRenderToScreen` is `true`, the composer manages a trailing `CopyPass` fallback so disabling the group never blanks the screen. See [NgtpEffectGroup](/reference/postprocessing/effect-group/) for details and a live demo.
 
 ## Available Effects
 
 | Effect                    | Selector                    | Description                           |
 | ------------------------- | --------------------------- | ------------------------------------- |
-| `NgtpAscii`               | `ngtp-ascii`                | ASCII art effect                      |
+| `NgtpASCII`               | `ngtp-ascii`                | ASCII art effect                      |
 | `NgtpBloom`               | `ngtp-bloom`                | Bloom/glow effect                     |
 | `NgtpBrightnessContrast`  | `ngtp-brightness-contrast`  | Brightness and contrast adjustment    |
 | `NgtpChromaticAberration` | `ngtp-chromatic-aberration` | Chromatic aberration effect           |
@@ -94,7 +115,7 @@ The `NgtpEffectComposer` accepts the following options:
 | `NgtpShockWave`           | `ngtp-shock-wave`           | Shock wave distortion                 |
 | `NgtpSMAA`                | `ngtp-smaa`                 | Subpixel morphological anti-aliasing  |
 | `NgtpTiltShift`           | `ngtp-tilt-shift`           | Tilt-shift blur                       |
-| `NgtpTiltShift2`          | `ngtp-tilt-shift-2`         | Alternative tilt-shift implementation |
+| `NgtpTiltShift2`          | `ngtp-tilt-shift2`          | Alternative tilt-shift implementation |
 | `NgtpToneMapping`         | `ngtp-tone-mapping`         | Tone mapping                          |
 | `NgtpVignette`            | `ngtp-vignette`             | Vignette darkening                    |
 | `NgtpWater`               | `ngtp-water`                | Water effect                          |
@@ -108,15 +129,17 @@ npm install n8ao
 ```
 
 ```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer } from 'angular-three-postprocessing';
 import { NgtpN8AO } from 'angular-three-postprocessing/n8ao';
 
 @Component({
-  template: `
-    <ngtp-effect-composer [options]="{ enableNormalPass: true }">
-      <ngtp-n8ao [options]="{ aoRadius: 0.5, intensity: 1 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpN8AO],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-n8ao [options]="{ aoRadius: 0.5, intensity: 1 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpN8AO],
 })
 export class SceneGraph {}
 ```
@@ -125,19 +148,38 @@ export class SceneGraph {}
 
 Effects are applied in the order they appear. You can combine multiple effects:
 
-```angular-html
-<ngtp-effect-composer>
-  <!-- Anti-aliasing first -->
-  <ngtp-smaa />
+```angular-ts
+import { Component } from '@angular/core';
+import {
+	NgtpBloom,
+	NgtpChromaticAberration,
+	NgtpEffectComposer,
+	NgtpNoise,
+	NgtpSMAA,
+	NgtpVignette,
+} from 'angular-three-postprocessing';
+import * as THREE from 'three';
 
-  <!-- Then visual effects -->
-  <ngtp-bloom [options]="{ intensity: 0.5 }" />
-  <ngtp-chromatic-aberration [options]="{ offset: [0.002, 0.002] }" />
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<!-- anti-aliasing first -->
+			<ngtp-smaa />
 
-  <!-- Color grading last -->
-  <ngtp-vignette [options]="{ darkness: 0.5 }" />
-  <ngtp-noise [options]="{ opacity: 0.02 }" />
-</ngtp-effect-composer>
+			<!-- then visual effects -->
+			<ngtp-bloom [options]="{ intensity: 0.5 }" />
+			<ngtp-chromatic-aberration [options]="{ offset }" />
+
+			<!-- color grading last -->
+			<ngtp-vignette [options]="{ darkness: 0.5 }" />
+			<ngtp-noise [opacity]="0.02" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSMAA, NgtpBloom, NgtpChromaticAberration, NgtpVignette, NgtpNoise],
+})
+export class SceneGraph {
+	protected offset = new THREE.Vector2(0.002, 0.002);
+}
 ```
 
 ## Performance Tips

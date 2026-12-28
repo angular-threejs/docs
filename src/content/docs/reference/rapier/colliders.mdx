@@ -185,7 +185,7 @@ Rounded variants provide smoother collision response:
 #### NgtrRoundConvexHullCollider
 
 ```html
-<ngt-object3D [roundConvexHullCollider]="[vertices, indices, borderRadius]" />
+<ngt-object3D [roundConvexHullCollider]="[vertices, borderRadius]" />
 ```
 
 #### NgtrRoundConvexMeshCollider
@@ -217,12 +217,18 @@ Generate colliders from mesh geometry when you need different collider types for
 
 Mesh collider types:
 
-| Type        | Description                 |
-| ----------- | --------------------------- |
-| `'cuboid'`  | Box from bounding box       |
-| `'ball'`    | Sphere from bounding sphere |
-| `'hull'`    | Convex hull from vertices   |
-| `'trimesh'` | Exact triangle mesh         |
+| Type        | Description                              |
+| ----------- | ---------------------------------------- |
+| `'cuboid'`  | Box from bounding box                    |
+| `'ball'`    | Sphere from bounding sphere              |
+| `'hull'`    | Convex hull from vertices                |
+| `'trimesh'` | Exact triangle mesh                      |
+| `false`     | Disables auto-colliders for this subtree |
+
+### Nested Boundaries & Option Inheritance
+
+- **Nested `meshCollider` boundaries:** Each `NgtrMeshCollider` acts as a boundary for automatic collider traversal. An outer `NgtrRigidBody` or outer `NgtrMeshCollider` skips meshes inside a nested `meshCollider` subtree, so you can mix collider types (or set `[meshCollider]="false"` to opt a subtree out of auto-colliders) without creating duplicate colliders.
+- **Parent option inheritance:** Auto-generated colliders inside `NgtrMeshCollider` inherit collider defaults from the parent `NgtrRigidBody` (such as `friction`, `restitution`, `sensor`, `collisionGroups`, `solverGroups`, `activeCollisionTypes`, `contactSkin`, `density`, and `massProperties`), while stripping the parent's `mass` option so each generated shape does not duplicate the rigid body's explicit mass.
 
 ## Collider Options
 
@@ -256,6 +262,22 @@ All colliders accept an `options` input for physics properties:
 | `solverGroups`           | `InteractionGroups`      | `undefined` | Solver group bitmask                           |
 | `activeCollisionTypes`   | `ActiveCollisionTypes`   | `undefined` | Active collision types                         |
 | `contactSkin`            | `number`                 | `0`         | Contact skin width                             |
+
+### Option Inheritance & Mass Properties
+
+Child colliders (both explicit and auto-generated) inherit collider options (`friction`, `frictionCombineRule`, `restitution`, `restitutionCombineRule`, `sensor`, `collisionGroups`, `solverGroups`, `activeCollisionTypes`, and `contactSkin`) from their parent `NgtrRigidBody` unless overridden locally on the collider's `options`.
+
+Mass-family options (`density`, `mass`, and `massProperties`) are **mutually exclusive** on a single collider—setting more than one together throws an error:
+
+- If a child collider specifies any local mass-family property (`density`, `mass`, or `massProperties`), its local mass-family setting takes precedence over the parent rigid body's mass-family options rather than merging with them.
+- Otherwise, the collider inherits the parent rigid body's mass-family setting (`density`, `mass`, or `massProperties`). For auto-generated colliders (from `NgtrRigidBody` or `NgtrMeshCollider`), parent `mass` is stripped so individual auto-generated shapes do not each receive the full body mass.
+
+## Scaling
+
+All 15 collider shapes respect the object's world scale (including inherited scale from parent objects and parent `NgtrRigidBody` instances, non-uniform scaling, and negative/mirrored scales, with triangle winding flipped automatically for reflected mesh shapes).
+
+- **Attached colliders** compute their translation and rotation relative to the parent rigid body's unscaled pose.
+- **Standalone colliders** (not inside an `NgtrRigidBody`) apply their world translation and rotation directly without double-scaling local offsets.
 
 ## Sensors
 

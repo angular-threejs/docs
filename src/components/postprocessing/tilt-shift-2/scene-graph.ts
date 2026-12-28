@@ -5,13 +5,13 @@ import { NgtpEffectComposer, NgtpTiltShift2 } from 'angular-three-postprocessing
 @Component({
 	selector: 'app-scene-graph',
 	template: `
-		<!-- Ground plane -->
-		<ngt-mesh [rotation]="[-Math.PI / 2, 0, 0]" [position]="[0, -0.5, 0]">
+		<!-- ground plane -->
+		<ngt-mesh [rotation.x]="-Math.PI / 2" [position.y]="-0.5">
 			<ngt-plane-geometry *args="[20, 20]" />
 			<ngt-mesh-standard-material color="#444444" />
 		</ngt-mesh>
 
-		<!-- City-like buildings -->
+		<!-- city-like buildings -->
 		@for (building of buildings; track building.id) {
 			<ngt-mesh [position]="building.position">
 				<ngt-box-geometry *args="[building.width, building.height, building.depth]" />
@@ -20,8 +20,8 @@ import { NgtpEffectComposer, NgtpTiltShift2 } from 'angular-three-postprocessing
 		}
 
 		<ngtp-effect-composer>
-			<!-- TiltShift2 with start/end points for more control -->
-			<ngtp-tilt-shift-2
+			<!-- tilt-shift2 with start/end points for more control -->
+			<ngtp-tilt-shift2
 				[options]="{
 					blur: 0.2,
 					taper: 0.5,

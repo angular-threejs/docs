@@ -26,23 +26,34 @@ The shock wave effect creates an expanding ring of distortion, simulating the vi
 ## Usage
 
 ```angular-ts
+import { Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpShockWave } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-shock-wave [options]="{
-        speed: 2,
-        maxRadius: 1,
-        waveSize: 0.2,
-        amplitude: 0.05
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpShockWave],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-shock-wave
+				[position]="[0, 0, 0]"
+				[options]="{
+					speed: 2,
+					maxRadius: 1,
+					waveSize: 0.2,
+					amplitude: 0.05,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpShockWave],
 })
 export class SceneGraph {}
 ```
+
+## Inputs
+
+| Input      | Type                                            | Default     | Description                                 |
+| ---------- | ----------------------------------------------- | ----------- | ------------------------------------------- |
+| `position` | `NgtVector3`                                    | `[0, 0, 0]` | World-space origin of the shock wave        |
+| `options`  | `Omit<ShockWaveEffectOptions, 'blendFunction'>` | `{}`        | Configuration options for `ShockWaveEffect` |
 
 ## Options
 
@@ -56,73 +67,85 @@ export class SceneGraph {}
 ## Example: Explosion Effect
 
 ```angular-ts
-import { viewChild, ElementRef } from '@angular/core';
-import { ShockWaveEffect } from 'postprocessing';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, viewChild } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpShockWave } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngt-mesh (click)="triggerShockwave()" [position]="[0, 0, 0]">
-      <ngt-sphere-geometry *args="[0.5, 32, 32]" />
-      <ngt-mesh-standard-material color="orange" />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh (click)="triggerShockwave()" [position]="[0, 0, 0]">
+			<ngt-sphere-geometry *args="[0.5, 32, 32]" />
+			<ngt-mesh-standard-material color="orange" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-shock-wave
-        #shockwave
-        [options]="{
-          speed: 3,
-          maxRadius: 2,
-          waveSize: 0.3,
-          amplitude: 0.1
-        }"
-      />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpShockWave, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-shock-wave
+				[options]="{
+					speed: 3,
+					maxRadius: 2,
+					waveSize: 0.3,
+					amplitude: 0.1,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpShockWave, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {
-  shockwave = viewChild<ElementRef<ShockWaveEffect>>('shockwave');
+	private shockwave = viewChild.required(NgtpShockWave);
 
-  triggerShockwave() {
-    const effect = this.shockwave()?.nativeElement;
-    if (effect) {
-      // Reset the effect to trigger a new wave
-      effect.explode();
-    }
-  }
+	triggerShockwave() {
+		this.shockwave().effectRef()?.nativeElement.explode();
+	}
 }
 ```
 
 ## Example: Continuous Waves
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh>
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material color="steelblue" />
-    </ngt-mesh>
+import { afterNextRender, Component, CUSTOM_ELEMENTS_SCHEMA, DestroyRef, inject, viewChild } from '@angular/core';
+import { NgtpEffectComposer, NgtpShockWave } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <!-- Slow, subtle continuous wave -->
-      <ngtp-shock-wave [options]="{
-        speed: 0.5,
-        maxRadius: 3,
-        waveSize: 0.5,
-        amplitude: 0.02
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpShockWave],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh>
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="steelblue" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-shock-wave
+				[options]="{
+					speed: 0.5,
+					maxRadius: 3,
+					waveSize: 0.5,
+					amplitude: 0.02,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpShockWave],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class SceneGraph {}
+export class SceneGraph {
+	private shockwave = viewChild.required(NgtpShockWave);
+	private destroyRef = inject(DestroyRef);
+
+	constructor() {
+		afterNextRender(() => {
+			const id = setInterval(() => {
+				this.shockwave().effectRef()?.nativeElement.explode();
+			}, 3000);
+			this.destroyRef.onDestroy(() => clearInterval(id));
+		});
+	}
+}
 ```
 
 ## Tips
 
-- Call `effect.explode()` to trigger a new shock wave
+- Query `viewChild.required(NgtpShockWave)` and call `this.shockwave().effectRef()?.nativeElement.explode()` to trigger a new shock wave
 - The wave automatically resets when it reaches `maxRadius`
 - Higher `amplitude` creates more visible distortion
 - Smaller `waveSize` creates a sharper, more defined ring

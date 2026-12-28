@@ -1,0 +1,18 @@
+---
+title: NgtsMeshDiscardMaterial
+description: angular-three-soba/materials NgtsMeshDiscardMaterial API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import MeshDiscardMaterial, {
+	content,
+	sceneGraphContent,
+} from '@soba/materials/mesh-discard-material/mesh-discard-material?includeContent';
+
+<ReferenceWrapper
+	path="soba/materials/mesh-discard-material"
+	demoContent={content}
+	demoSceneGraphContent={sceneGraphContent}
+>
+	<MeshDiscardMaterial client:only />
+</ReferenceWrapper>

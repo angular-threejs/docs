@@ -50,13 +50,13 @@ Objects within range experience the same force magnitude.
 
 ### Linear
 
-Force scales linearly with distance (closer = stronger):
+Force scales linearly with distance from the attractor within `range`, computed as `strength * (distance / range)`:
 
 ```html
 <ngt-object3D [attractor]="{ strength: 10, range: 20, type: 'linear' }" />
 ```
 
-Force increases as objects approach the attractor.
+Force approaches `0` near the attractor center and increases linearly up to `strength` near the edge of `range`.
 
 ### Newtonian
 
@@ -88,17 +88,24 @@ Use negative strength to push objects away:
 Limit the attractor's effect to specific collision groups:
 
 ```ts
-import { interactionGroups, NgtrAttractor } from 'angular-three-rapier';
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { interactionGroups, NgtrInteractionGroups } from 'angular-three-rapier';
 import { NgtrAttractor } from 'angular-three-rapier/addons';
 
 @Component({
 	template: `
-		<!-- Only affects objects in group 1 -->
+		<!-- only affects objects in group 1 via the directive -->
 		<ngt-object3D [attractor]="{ strength: 10 }" [interactionGroups]="[[0], [1]]" />
+
+		<!-- or pass a bitmask directly via collisionGroups -->
+		<ngt-object3D [attractor]="{ strength: 10, collisionGroups: attractorGroups }" />
 	`,
 	imports: [NgtrAttractor, NgtrInteractionGroups],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class MyComponent {}
+export class MyComponent {
+	attractorGroups = interactionGroups([0], [1]);
+}
 ```
 
 ## Complete Example

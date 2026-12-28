@@ -1,0 +1,11 @@
+---
+title: NgtsStars
+description: angular-three-soba/staging NgtsStars API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Stars, { content, sceneGraphContent } from '@soba/staging/stars/stars?includeContent';
+
+<ReferenceWrapper path="soba/staging/stars" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Stars client:only />
+</ReferenceWrapper>

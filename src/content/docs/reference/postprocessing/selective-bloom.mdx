@@ -29,98 +29,149 @@ The selective bloom effect applies bloom only to specific objects in your scene,
 ## Usage
 
 ```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
 import { NgtpEffectComposer, NgtpSelectiveBloom } from 'angular-three-postprocessing';
+import * as THREE from 'three';
 
 @Component({
-  template: `
-    <ngt-point-light #light [position]="[0, 5, 0]" />
+	template: `
+		<ngt-point-light #light [position.y]="5" />
 
-    <ngt-mesh #glowingMesh>
-      <ngt-sphere-geometry />
-      <ngt-mesh-standard-material color="hotpink" />
-    </ngt-mesh>
+		<ngt-mesh #glowingMesh>
+			<ngt-sphere-geometry />
+			<ngt-mesh-standard-material color="hotpink" emissive="hotpink" [emissiveIntensity]="0.5" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-selective-bloom
-        [lights]="[light]"
-        [options]="{
-          selection: [glowingMesh],
-          intensity: 2
-        }"
-      />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpSelectiveBloom],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-selective-bloom
+				[lights]="[lightRef()]"
+				[selection]="[glowingMeshRef()]"
+				[options]="{ intensity: 2 }"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSelectiveBloom],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class SceneGraph {}
+export class SceneGraph {
+	lightRef = viewChild.required<ElementRef<THREE.PointLight>>('light');
+	glowingMeshRef = viewChild.required<ElementRef<THREE.Mesh>>('glowingMesh');
+}
 ```
 
 ## Inputs
 
-| Input    | Type                         | Description              |
-| -------- | ---------------------------- | ------------------------ |
-| `lights` | `Object3D[] \| ElementRef[]` | Light sources (required) |
+| Input       | Type                                                                                                                         | Default          | Description                                                                                                                                |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lights`    | `THREE.Object3D[] \| ElementRef<THREE.Object3D \| undefined>[]`                                                              | `[]`             | Optional light sources to enable on `selectionLayer`. Managed with ref-counted layer tracking so shared lights restore cleanly on cleanup. |
+| `selection` | `THREE.Object3D \| THREE.Object3D[] \| ElementRef<THREE.Object3D \| undefined> \| ElementRef<THREE.Object3D \| undefined>[]` | `[]`             | Objects to apply bloom to. Ignored when `NgtSelectionApi` is provided in the injector tree.                                                |
+| `options`   | `Partial<SelectiveBloomOptions>`                                                                                             | `defaultOptions` | Configuration options passed to `SelectiveBloomEffect` (defaults `blendFunction` to `BlendFunction.ADD`).                                  |
 
 ## Options
 
-| Property             | Type                                     | Default | Description                              |
-| -------------------- | ---------------------------------------- | ------- | ---------------------------------------- |
-| `selection`          | `Object3D \| Object3D[] \| ElementRef[]` | `[]`    | Objects to apply bloom to                |
-| `selectionLayer`     | `number`                                 | `10`    | Layer for selected objects               |
-| `inverted`           | `boolean`                                | `false` | Invert selection (bloom on non-selected) |
-| `ignoreBackground`   | `boolean`                                | `false` | Ignore background in bloom               |
-| `intensity`          | `number`                                 | `1`     | Bloom intensity                          |
-| `luminanceThreshold` | `number`                                 | `0.9`   | Luminance threshold                      |
-| `luminanceSmoothing` | `number`                                 | `0.025` | Luminance smoothing                      |
+| Property             | Type      | Default | Description                              |
+| -------------------- | --------- | ------- | ---------------------------------------- |
+| `selectionLayer`     | `number`  | `10`    | Layer for selected objects               |
+| `inverted`           | `boolean` | `false` | Invert selection (bloom on non-selected) |
+| `ignoreBackground`   | `boolean` | `false` | Ignore background in bloom               |
+| `intensity`          | `number`  | `1`     | Bloom intensity                          |
+| `luminanceThreshold` | `number`  | `1`     | Luminance threshold                      |
+| `luminanceSmoothing` | `number`  | `0.03`  | Luminance smoothing                      |
+
+## Declarative Selection (`NgtSelection` / `NgtSelectionApi`)
+
+Instead of passing `[selection]` manually, attach `NgtSelectionApi` as a `hostDirectives` entry (or wrapper directive) and mark meshes with `[select]`. `NgtpSelectiveBloom` automatically injects `NgtSelectionApi` when available and blooms whatever is currently selected:
+
+```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, signal, viewChild } from '@angular/core';
+import { NgtArgs, NgtSelection, NgtSelectionApi } from 'angular-three';
+import { NgtpEffectComposer, NgtpSelectiveBloom } from 'angular-three-postprocessing';
+import * as THREE from 'three';
+
+@Component({
+	template: `
+		<ngt-ambient-light #ambientLight [intensity]="0.3" />
+		<ngt-point-light #pointLight [position]="[5, 5, 5]" [intensity]="1" />
+
+		<ngt-mesh [select]="selected() === 'orb'" (pointerover)="selected.set('orb')" (pointerout)="selected.set(null)">
+			<ngt-sphere-geometry *args="[0.5, 32, 32]" />
+			<ngt-mesh-standard-material color="#ff00ff" emissive="#ff00ff" [emissiveIntensity]="0.5" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-selective-bloom
+				[lights]="[ambientLightRef(), pointLightRef()]"
+				[options]="{ intensity: 2, luminanceThreshold: 0.2 }"
+			/>
+		</ngtp-effect-composer>
+	`,
+	hostDirectives: [NgtSelectionApi],
+	imports: [NgtArgs, NgtpEffectComposer, NgtpSelectiveBloom, NgtSelection],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class SceneGraph {
+	ambientLightRef = viewChild.required<ElementRef<THREE.AmbientLight>>('ambientLight');
+	pointLightRef = viewChild.required<ElementRef<THREE.PointLight>>('pointLight');
+	selected = signal<string | null>(null);
+}
+```
 
 ## Example: Glowing Orbs
 
 ```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpSelectiveBloom } from 'angular-three-postprocessing';
+import * as THREE from 'three';
+
 @Component({
-  template: `
-    <ngt-ambient-light [intensity]="0.5" />
-    <ngt-point-light #light [position]="[10, 10, 10]" />
+	template: `
+		<ngt-ambient-light [intensity]="0.5" />
+		<ngt-point-light #light [position]="[10, 10, 10]" />
 
-    <!-- Non-glowing objects -->
-    <ngt-mesh [position]="[-2, 0, 0]">
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material color="gray" />
-    </ngt-mesh>
+		<!-- non-glowing objects -->
+		<ngt-mesh [position.x]="-2">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="gray" />
+		</ngt-mesh>
 
-    <!-- Glowing orb -->
-    <ngt-mesh #orb1 [position]="[0, 0, 0]">
-      <ngt-sphere-geometry *args="[0.5, 32, 32]" />
-      <ngt-mesh-standard-material color="#ff00ff" [emissive]="'#ff00ff'" [emissiveIntensity]="0.5" />
-    </ngt-mesh>
+		<!-- glowing orb -->
+		<ngt-mesh #orb1>
+			<ngt-sphere-geometry *args="[0.5, 32, 32]" />
+			<ngt-mesh-standard-material color="#ff00ff" emissive="#ff00ff" [emissiveIntensity]="0.5" />
+		</ngt-mesh>
 
-    <!-- Another glowing orb -->
-    <ngt-mesh #orb2 [position]="[2, 0, 0]">
-      <ngt-sphere-geometry *args="[0.5, 32, 32]" />
-      <ngt-mesh-standard-material color="#00ffff" [emissive]="'#00ffff'" [emissiveIntensity]="0.5" />
-    </ngt-mesh>
+		<!-- another glowing orb -->
+		<ngt-mesh #orb2 [position.x]="2">
+			<ngt-sphere-geometry *args="[0.5, 32, 32]" />
+			<ngt-mesh-standard-material color="#00ffff" emissive="#00ffff" [emissiveIntensity]="0.5" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-selective-bloom
-        [lights]="[light]"
-        [options]="{
-          selection: [orb1, orb2],
-          intensity: 1.5,
-          luminanceThreshold: 0.5
-        }"
-      />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpSelectiveBloom, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-selective-bloom
+				[lights]="[lightRef()]"
+				[selection]="[orb1Ref(), orb2Ref()]"
+				[options]="{
+					intensity: 1.5,
+					luminanceThreshold: 0.5,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSelectiveBloom, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class SceneGraph {}
+export class SceneGraph {
+	lightRef = viewChild.required<ElementRef<THREE.PointLight>>('light');
+	orb1Ref = viewChild.required<ElementRef<THREE.Mesh>>('orb1');
+	orb2Ref = viewChild.required<ElementRef<THREE.Mesh>>('orb2');
+}
 ```
 
 ## Tips
 
-- Always provide `lights` input - it's required for proper rendering
-- Use emissive materials on selected objects for best results
+- `[lights]` is optional (defaults to `[]`); pass scene lights when selected non-emissive materials need illumination during the selection pass
+- Light layers added via `[lights]` are ref-counted per light and restored on cleanup if the light did not originally have `selectionLayer` enabled
+- Use `NgtSelectionApi` + `[select]` for reactive selection state instead of managing `[selection]` arrays manually
 - The `selectionLayer` should not conflict with other layers in your scene
 - Set `inverted: true` to bloom everything except selected objects
-- Combine with regular bloom for layered glow effects

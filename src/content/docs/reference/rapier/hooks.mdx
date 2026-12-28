@@ -7,62 +7,62 @@ Angular Three Rapier provides several hooks and utilities for advanced physics c
 
 ## beforePhysicsStep
 
-Registers a callback executed before each physics simulation step. Use for applying forces, updating kinematic bodies, or pre-step logic.
+Registers a callback executed before each internal physics simulation step. Use for applying forces, updating kinematic bodies, or pre-step logic.
 
 ```ts
 import { beforePhysicsStep } from 'angular-three-rapier';
 
 @Component({...})
 export class MyComponent {
-  constructor() {
-    beforePhysicsStep((world) => {
-      // Apply custom forces
-      world.bodies.forEach((body) => {
-        if (body.isDynamic()) {
-          body.applyImpulse({ x: 0, y: 0.1, z: 0 }, true);
-        }
-      });
-    });
-  }
+    constructor() {
+        beforePhysicsStep((world, delta) => {
+            // apply custom forces; `delta` is this step's timestep in seconds
+            world.bodies.forEach((body) => {
+                if (body.isDynamic()) {
+                    body.applyImpulse({ x: 0, y: 0.1, z: 0 }, true);
+                }
+            });
+        });
+    }
 }
 ```
 
 ### Parameters
 
-| Parameter  | Type                     | Description                      |
-| ---------- | ------------------------ | -------------------------------- |
-| `callback` | `(world: World) => void` | Function called before each step |
-| `injector` | `Injector`               | Optional injector for DI context |
+| Parameter  | Type                                     | Description                                                                                     |
+| ---------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `callback` | `(world: World, delta?: number) => void` | Function called before each internal physics step, receiving the world and that step's timestep |
+| `injector` | `Injector`                               | Optional injector for DI context                                                                |
 
 The callback is automatically unregistered when the component is destroyed.
 
 ## afterPhysicsStep
 
-Registers a callback executed after each physics simulation step. Use for reading physics state, updating visuals, or post-step logic.
+Registers a callback executed after each internal physics simulation step. Use for reading physics state, updating visuals, or post-step logic.
 
 ```ts
 import { afterPhysicsStep } from 'angular-three-rapier';
 
 @Component({...})
 export class MyComponent {
-  constructor() {
-    afterPhysicsStep((world) => {
-      // Read physics state
-      world.bodies.forEach((body) => {
-        const position = body.translation();
-        console.log('Body position:', position);
-      });
-    });
-  }
+    constructor() {
+        afterPhysicsStep((world, delta) => {
+            // read physics state; `delta` is this step's timestep in seconds
+            world.bodies.forEach((body) => {
+                const position = body.translation();
+                console.log('Body position:', position);
+            });
+        });
+    }
 }
 ```
 
 ### Parameters
 
-| Parameter  | Type                     | Description                      |
-| ---------- | ------------------------ | -------------------------------- |
-| `callback` | `(world: World) => void` | Function called after each step  |
-| `injector` | `Injector`               | Optional injector for DI context |
+| Parameter  | Type                                     | Description                                                                                    |
+| ---------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `callback` | `(world: World, delta?: number) => void` | Function called after each internal physics step, receiving the world and that step's timestep |
+| `injector` | `Injector`                               | Optional injector for DI context                                                               |
 
 ## filterContactPair
 
@@ -203,58 +203,55 @@ Alternatively, use the directive for declarative collision group setup:
 ## Complete Example
 
 ```ts
-import { Component, viewChild, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, viewChild } from '@angular/core';
 import { NgtArgs } from 'angular-three';
 import {
-	NgtrPhysics,
-	NgtrRigidBody,
-	beforePhysicsStep,
 	afterPhysicsStep,
+	beforePhysicsStep,
 	filterContactPair,
 	interactionGroups,
+	NgtrPhysics,
+	NgtrRigidBody,
 } from 'angular-three-rapier';
-import { SolverFlags } from '@dimforge/rapier3d-compat';
 
 @Component({
+	selector: 'app-physics-scene',
 	template: `
-		<ngtr-physics>
-			<ng-template>
-				<!-- Player (group 0) -->
-				<ngt-object3D
-					rigidBody
-					#player="rigidBody"
-					[options]="{ collisionGroups: playerGroups }"
-					[position]="[0, 5, 0]"
-				>
-					<ngt-mesh>
-						<ngt-sphere-geometry />
-						<ngt-mesh-standard-material color="blue" />
-					</ngt-mesh>
-				</ngt-object3D>
+		<!-- Player (group 0) -->
+		<ngt-object3D
+			rigidBody
+			#player="rigidBody"
+			[options]="{ collisionGroups: playerGroups }"
+			[position]="[0, 5, 0]"
+		>
+			<ngt-mesh>
+				<ngt-sphere-geometry />
+				<ngt-mesh-standard-material color="blue" />
+			</ngt-mesh>
+		</ngt-object3D>
 
-				<!-- Enemies (group 1) -->
-				<ngt-object3D rigidBody [options]="{ collisionGroups: enemyGroups }" [position]="[2, 5, 0]">
-					<ngt-mesh>
-						<ngt-box-geometry />
-						<ngt-mesh-standard-material color="red" />
-					</ngt-mesh>
-				</ngt-object3D>
+		<!-- Enemies (group 1) -->
+		<ngt-object3D rigidBody [options]="{ collisionGroups: enemyGroups }" [position]="[2, 5, 0]">
+			<ngt-mesh>
+				<ngt-box-geometry />
+				<ngt-mesh-standard-material color="red" />
+			</ngt-mesh>
+		</ngt-object3D>
 
-				<!-- Platforms (group 2) -->
-				<ngt-object3D rigidBody="fixed" [options]="{ collisionGroups: platformGroups }" [position]="[0, -1, 0]">
-					<ngt-mesh>
-						<ngt-box-geometry *args="[20, 1, 20]" />
-						<ngt-mesh-standard-material color="gray" />
-					</ngt-mesh>
-				</ngt-object3D>
-			</ng-template>
-		</ngtr-physics>
+		<!-- Platforms (group 2) -->
+		<ngt-object3D rigidBody="fixed" [options]="{ collisionGroups: platformGroups }" [position]="[0, -1, 0]">
+			<ngt-mesh>
+				<ngt-box-geometry *args="[20, 1, 20]" />
+				<ngt-mesh-standard-material color="gray" />
+			</ngt-mesh>
+		</ngt-object3D>
 	`,
-	imports: [NgtrPhysics, NgtrRigidBody, NgtArgs],
+	imports: [NgtrRigidBody, NgtArgs],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GameExample {
-	player = viewChild.required<NgtrRigidBody>('player');
+export class PhysicsScene {
+	player = viewChild<NgtrRigidBody>('player');
 
 	// Player collides with enemies and platforms
 	playerGroups = interactionGroups([0], [1, 2]);
@@ -266,17 +263,17 @@ export class GameExample {
 	platformGroups = interactionGroups([2], [0, 1, 2]);
 
 	constructor() {
-		// Apply upward force to player every frame
-		beforePhysicsStep((world) => {
+		// apply upward force to player on each physics step
+		beforePhysicsStep((world, delta) => {
 			const playerBody = this.player()?.rigidBody();
 			if (playerBody && playerBody.isDynamic()) {
-				// Counteract some gravity
+				// counteract some gravity
 				playerBody.applyImpulse({ x: 0, y: 0.05, z: 0 }, true);
 			}
 		});
 
-		// Log player position after physics step
-		afterPhysicsStep((world) => {
+		// log player position after physics step
+		afterPhysicsStep((world, delta) => {
 			const playerBody = this.player()?.rigidBody();
 			if (playerBody) {
 				const pos = playerBody.translation();
@@ -294,6 +291,20 @@ export class GameExample {
 		});
 	}
 }
+
+@Component({
+	template: `
+		<ngtr-physics>
+			<ng-template>
+				<app-physics-scene />
+			</ng-template>
+		</ngtr-physics>
+	`,
+	imports: [NgtrPhysics, PhysicsScene],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SceneGraph {}
 ```
 
 ## Kinematic Body Control

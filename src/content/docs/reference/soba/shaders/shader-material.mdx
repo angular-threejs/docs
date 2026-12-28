@@ -1,0 +1,14 @@
+---
+title: shaderMaterial
+description: angular-three-soba/shaders shaderMaterial API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import ShaderMaterial, {
+	content,
+	sceneGraphContent,
+} from '@soba/shaders/shader-material/shader-material?includeContent';
+
+<ReferenceWrapper path="soba/shaders/shader-material" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<ShaderMaterial client:only />
+</ReferenceWrapper>

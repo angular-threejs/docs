@@ -1,0 +1,11 @@
+---
+title: NgtsFisheye
+description: angular-three-soba/cameras NgtsFisheye API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Fisheye, { content, sceneGraphContent } from '@soba/cameras/fisheye/fisheye?includeContent';
+
+<ReferenceWrapper path="soba/cameras/fisheye" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Fisheye client:only />
+</ReferenceWrapper>

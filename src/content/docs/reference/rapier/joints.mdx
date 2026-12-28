@@ -96,6 +96,10 @@ hingeJoint = revoluteJoint(
 | `axis`        | `[x, y, z]`  | Rotation axis                       |
 | `limits`      | `[min, max]` | Optional rotation limits in radians |
 
+:::note
+When `limits` is provided, `revoluteJoint` also applies `joint.setLimits(min, max)` after joint creation so rotational limits work consistently on Rapier `0.21`.
+:::
+
 ## prismaticJoint
 
 Creates a slider joint that allows translation along one axis only. Use for pistons, sliding doors, etc.
@@ -210,79 +214,82 @@ spring = springJoint(
 
 ## Options
 
-All joint functions accept an options object with:
+All joint functions share the same signature:
 
-| Option     | Type          | Description                      |
-| ---------- | ------------- | -------------------------------- |
-| `data`     | `JointParams` | Joint-specific configuration     |
-| `injector` | `Injector`    | Optional injector for DI context |
+```ts
+jointFn(bodyA, bodyB, { data, injector? }): Signal<TJoint | null>
+```
+
+| Parameter          | Type                                                                                                    | Description                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `bodyA`, `bodyB`   | `ElementRef<RigidBody> \| RigidBody \| (() => ElementRef<RigidBody> \| RigidBody \| undefined \| null)` | Rigid bodies to connect; getters/signals may return `null` or `undefined` until the bodies are created                                    |
+| `options.data`     | `TJointParams \| (() => TJointParams)`                                                                  | Non-nullable joint configuration or lazy factory, evaluated once inside `untracked` when Rapier initializes (not reactive after creation) |
+| `options.injector` | `Injector`                                                                                              | Optional injector for DI context                                                                                                          |
 
 ## Accessing the Joint
 
-Joint functions return a signal containing the created joint:
+Joint functions return a `Signal<TJoint | null>` (for example, `Signal<SphericalImpulseJoint | null>` or `Signal<RevoluteImpulseJoint | null>`) that resolves once Rapier and both rigid bodies are ready, and automatically removes the joint from the world on cleanup:
 
 ```ts
-joint = sphericalJoint(...);
+joint = revoluteJoint(...);
 
 applyMotor() {
-  const j = this.joint();
-  if (j) {
-    // Access Rapier joint API
-    j.configureMotorModel(...);
-    j.configureMotorVelocity(...);
-  }
+    const j = this.joint();
+    if (j) {
+        // access Rapier joint API
+        j.configureMotorModel(...);
+        j.configureMotorVelocity(...);
+    }
 }
 ```
 
 ## Complete Example
 
 ```ts
-import { Component, viewChild, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, viewChild } from '@angular/core';
 import { NgtArgs } from 'angular-three';
 import { NgtrPhysics, NgtrRigidBody, sphericalJoint, springJoint } from 'angular-three-rapier';
 
 @Component({
+	selector: 'app-joints-scene',
 	template: `
-		<ngtr-physics>
-			<ng-template>
-				<!-- Fixed anchor point -->
-				<ngt-object3D rigidBody="fixed" #anchor="rigidBody" [position]="[0, 5, 0]">
-					<ngt-mesh>
-						<ngt-sphere-geometry *args="[0.2]" />
-						<ngt-mesh-standard-material color="red" />
-					</ngt-mesh>
-				</ngt-object3D>
+		<!-- Fixed anchor point -->
+		<ngt-object3D rigidBody="fixed" #anchor="rigidBody" [position]="[0, 5, 0]">
+			<ngt-mesh>
+				<ngt-sphere-geometry *args="[0.2]" />
+				<ngt-mesh-standard-material color="red" />
+			</ngt-mesh>
+		</ngt-object3D>
 
-				<!-- Pendulum bob -->
-				<ngt-object3D rigidBody #bob="rigidBody" [position]="[2, 5, 0]">
-					<ngt-mesh>
-						<ngt-sphere-geometry *args="[0.5]" />
-						<ngt-mesh-standard-material color="blue" />
-					</ngt-mesh>
-				</ngt-object3D>
+		<!-- Pendulum bob -->
+		<ngt-object3D rigidBody #bob="rigidBody" [position]="[2, 5, 0]">
+			<ngt-mesh>
+				<ngt-sphere-geometry *args="[0.5]" />
+				<ngt-mesh-standard-material color="blue" />
+			</ngt-mesh>
+		</ngt-object3D>
 
-				<!-- Spring-connected box -->
-				<ngt-object3D rigidBody #box="rigidBody" [position]="[-2, 3, 0]">
-					<ngt-mesh>
-						<ngt-box-geometry />
-						<ngt-mesh-standard-material color="green" />
-					</ngt-mesh>
-				</ngt-object3D>
-			</ng-template>
-		</ngtr-physics>
+		<!-- Spring-connected box -->
+		<ngt-object3D rigidBody #box="rigidBody" [position]="[-2, 3, 0]">
+			<ngt-mesh>
+				<ngt-box-geometry />
+				<ngt-mesh-standard-material color="green" />
+			</ngt-mesh>
+		</ngt-object3D>
 	`,
-	imports: [NgtrPhysics, NgtrRigidBody, NgtArgs],
+	imports: [NgtrRigidBody, NgtArgs],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class JointsExample {
-	anchor = viewChild.required<NgtrRigidBody>('anchor');
-	bob = viewChild.required<NgtrRigidBody>('bob');
-	box = viewChild.required<NgtrRigidBody>('box');
+export class JointsScene {
+	anchor = viewChild<NgtrRigidBody>('anchor');
+	bob = viewChild<NgtrRigidBody>('bob');
+	box = viewChild<NgtrRigidBody>('box');
 
 	// Pendulum joint
 	pendulumJoint = sphericalJoint(
-		() => this.anchor().rigidBody(),
-		() => this.bob().rigidBody(),
+		() => this.anchor()?.rigidBody(),
+		() => this.bob()?.rigidBody(),
 		{
 			data: {
 				body1Anchor: [0, 0, 0],
@@ -293,8 +300,8 @@ export class JointsExample {
 
 	// Spring connection
 	springConnection = springJoint(
-		() => this.anchor().rigidBody(),
-		() => this.box().rigidBody(),
+		() => this.anchor()?.rigidBody(),
+		() => this.box()?.rigidBody(),
 		{
 			data: {
 				body1Anchor: [0, 0, 0],
@@ -306,6 +313,20 @@ export class JointsExample {
 		},
 	);
 }
+
+@Component({
+	template: `
+		<ngtr-physics>
+			<ng-template>
+				<app-joints-scene />
+			</ng-template>
+		</ngtr-physics>
+	`,
+	imports: [NgtrPhysics, JointsScene],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class JointsExample {}
 ```
 
 ## Chain Example
@@ -313,29 +334,60 @@ export class JointsExample {
 Create a chain of connected bodies:
 
 ```ts
-@Component({...})
-export class ChainExample {
-  links = viewChildren(NgtrRigidBody);
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, viewChildren } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtrPhysics, NgtrRigidBody, sphericalJoint } from 'angular-three-rapier';
 
-  constructor() {
-    // Create joints between consecutive links
-    effect(() => {
-      const links = this.links();
-      for (let i = 0; i < links.length - 1; i++) {
-        sphericalJoint(
-          () => links[i].rigidBody(),
-          () => links[i + 1].rigidBody(),
-          {
-            data: {
-              body1Anchor: [0, -0.5, 0],
-              body2Anchor: [0, 0.5, 0],
-            },
-          },
-        );
-      }
-    });
-  }
+@Component({
+	selector: 'app-chain-scene',
+	template: `
+		@for (i of linkIndices; track i) {
+			<ngt-object3D [rigidBody]="i === 0 ? 'fixed' : 'dynamic'" [position.y]="5 - i">
+				<ngt-mesh>
+					<ngt-sphere-geometry *args="[0.4]" />
+					<ngt-mesh-standard-material />
+				</ngt-mesh>
+			</ngt-object3D>
+		}
+	`,
+	imports: [NgtrRigidBody, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ChainScene {
+	protected linkIndices = [0, 1, 2, 3, 4];
+	links = viewChildren(NgtrRigidBody);
+
+	constructor() {
+		// create joints between consecutive links using lazy body getters
+		for (let i = 0; i < this.linkIndices.length - 1; i++) {
+			sphericalJoint(
+				() => this.links()[i]?.rigidBody(),
+				() => this.links()[i + 1]?.rigidBody(),
+				{
+					data: {
+						body1Anchor: [0, -0.5, 0],
+						body2Anchor: [0, 0.5, 0],
+					},
+				},
+			);
+		}
+	}
 }
+
+@Component({
+	template: `
+		<ngtr-physics>
+			<ng-template>
+				<app-chain-scene />
+			</ng-template>
+		</ngtr-physics>
+	`,
+	imports: [NgtrPhysics, ChainScene],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ChainExample {}
 ```
 
 ## Deprecated APIs

@@ -7,15 +7,16 @@ description: angular-three-soba/abstractions introduction
 
 ## Peer Dependencies
 
-| Package             | Required By      |
-| ------------------- | ---------------- |
-| `troika-three-text` | `NgtsText`       |
-| `three-mesh-bvh`    | Shader utilities |
+| Package             | Required By                          |
+| ------------------- | ------------------------------------ |
+| `@pmndrs/vanilla`   | `NgtsOutlines`, `NgtsSpriteAnimator` |
+| `troika-three-text` | `NgtsText`                           |
+| `three-mesh-bvh`    | Shader utilities                     |
 
 ```bash
-npm install troika-three-text three-mesh-bvh
-# yarn add troika-three-text three-mesh-bvh
-# pnpm add troika-three-text three-mesh-bvh
+npm install @pmndrs/vanilla troika-three-text three-mesh-bvh
+# yarn add @pmndrs/vanilla troika-three-text three-mesh-bvh
+# pnpm add @pmndrs/vanilla troika-three-text three-mesh-bvh
 ```
 
 ## Shapes & Geometry
@@ -23,6 +24,7 @@ npm install troika-three-text three-mesh-bvh
 - [NgtsBillboard](./billboard) - Rotate contents to always face the camera
 - [NgtsRoundedBox](./rounded-box) - Box with rounded edges
 - [NgtsPrismGeometry](./prism-geometry) - Prism geometry using ExtrudeGeometry
+- [NgtsOutlines](/reference/soba/abstractions/outlines/) - Inverted-hull outlines for meshes, skinned meshes, and instanced meshes
 
 ## Grid
 
@@ -44,6 +46,7 @@ npm install troika-three-text three-mesh-bvh
 ## Textures
 
 - [NgtsGradientTexture](./gradient-texture) - Declarative gradient texture
+- [NgtsSpriteAnimator](/reference/soba/abstractions/sprite-animator/) - Animated 2D sprite sheets as camera-facing sprites or planes
 
 ## Helpers
 

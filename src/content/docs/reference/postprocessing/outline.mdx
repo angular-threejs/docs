@@ -23,68 +23,133 @@ import Outline, { content, sceneGraphContent } from '@postprocessing/outline/out
 
 The outline effect draws an outline around selected objects, useful for highlighting or selection feedback.
 
+> `NgtpOutline` requires `[options]="{ autoClear: false }"` on the parent `<ngtp-effect-composer>` for proper rendering. In development mode, `NgtpOutline` logs a console warning if `autoClear` is not `false`.
+
 ## Usage
 
 ```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
 import { NgtpEffectComposer, NgtpOutline } from 'angular-three-postprocessing';
+import * as THREE from 'three';
 
 @Component({
-  template: `
-    <ngt-mesh #mesh>
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh #mesh>
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-outline [options]="{
-        selection: [meshRef],
-        edgeStrength: 3,
-        visibleEdgeColor: 0xffffff
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpOutline],
+		<ngtp-effect-composer [options]="{ autoClear: false }">
+			<ngtp-outline
+				[options]="{
+					selection: meshRef() ? [meshRef()!] : [],
+					edgeStrength: 3,
+					visibleEdgeColor,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpOutline],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {
-  meshRef = viewChild<ElementRef<THREE.Mesh>>('mesh');
+	protected visibleEdgeColor = 0xffffff;
+	meshRef = viewChild<ElementRef<THREE.Mesh>>('mesh');
 }
 ```
 
 ## Options
 
-| Property           | Type         | Default    | Description                             |
-| ------------------ | ------------ | ---------- | --------------------------------------- |
-| `selection`        | `Object3D[]` | `[]`       | Objects to outline                      |
-| `edgeStrength`     | `number`     | `1`        | Strength of the outline                 |
-| `pulseSpeed`       | `number`     | `0`        | Speed of pulse animation (0 = no pulse) |
-| `visibleEdgeColor` | `number`     | `0xffffff` | Color of visible edges                  |
-| `hiddenEdgeColor`  | `number`     | `0x22090a` | Color of hidden edges                   |
-| `blur`             | `boolean`    | `false`    | Apply blur to outline                   |
-| `xRay`             | `boolean`    | `true`     | Show outline through objects            |
+| Property           | Type                                                  | Default     | Description                                                                      |
+| ------------------ | ----------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
+| `selection`        | `Array<THREE.Object3D \| ElementRef<THREE.Object3D>>` | `undefined` | Objects to outline. Required unless using `NgtSelectionApi` (throws if omitted). |
+| `selectionLayer`   | `number`                                              | `10`        | Layer used for selection rendering                                               |
+| `edgeStrength`     | `number`                                              | `1`         | Strength of the outline                                                          |
+| `pulseSpeed`       | `number`                                              | `0`         | Speed of pulse animation (`0` = no pulse)                                        |
+| `visibleEdgeColor` | `number`                                              | `0xffffff`  | Color of visible edges                                                           |
+| `hiddenEdgeColor`  | `number`                                              | `0x22090a`  | Color of hidden edges                                                            |
+| `blur`             | `boolean`                                             | `false`     | Apply blur to outline                                                            |
+| `xRay`             | `boolean`                                             | `true`      | Show outline through objects                                                     |
+
+## Declarative Selection (`NgtSelection` / `NgtSelectionApi`)
+
+When `NgtSelectionApi` is provided in the injector tree (for example via `hostDirectives: [NgtSelectionApi]`), `NgtpOutline` automatically outlines objects marked with `[select]` and you do not need to pass `selection` in `[options]`:
+
+```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import { NgtSelection, NgtSelectionApi } from 'angular-three';
+import { NgtpEffectComposer, NgtpOutline } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngt-mesh [select]="hovered()" (pointerenter)="hovered.set(true)" (pointerleave)="hovered.set(false)">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
+
+		<ngtp-effect-composer [options]="{ autoClear: false }">
+			<ngtp-outline [options]="{ edgeStrength: 3, blur: true }" />
+		</ngtp-effect-composer>
+	`,
+	hostDirectives: [NgtSelectionApi],
+	imports: [NgtpEffectComposer, NgtpOutline, NgtSelection],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class SceneGraph {
+	hovered = signal(false);
+}
+```
 
 ## Example: Selection Highlight
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh #mesh (click)="selected.set(mesh)">
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material />
-    </ngt-mesh>
+import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, signal, viewChild } from '@angular/core';
+import { NgtpEffectComposer, NgtpOutline } from 'angular-three-postprocessing';
+import * as THREE from 'three';
 
-    <ngtp-effect-composer>
-      @if (selected()) {
-        <ngtp-outline [options]="{
-          selection: [selected()],
-          edgeStrength: 5,
-          visibleEdgeColor: 0x00ff00,
-          pulseSpeed: 0.5
-        }" />
-      }
-    </ngtp-effect-composer>
-  `,
+@Component({
+	template: `
+		<ngt-mesh
+			#box
+			[position.x]="-1.5"
+			(pointerover)="selected.set(boxRef() ?? null)"
+			(pointerout)="selected.set(null)"
+		>
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
+
+		<ngt-mesh
+			#sphere
+			[position.x]="1.5"
+			(pointerover)="selected.set(sphereRef() ?? null)"
+			(pointerout)="selected.set(null)"
+		>
+			<ngt-sphere-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
+
+		<ngtp-effect-composer [options]="{ autoClear: false }">
+			<ngtp-outline
+				[options]="{
+					selection: selected() ? [selected()!] : [],
+					edgeStrength: 5,
+					visibleEdgeColor: highlightColor,
+					hiddenEdgeColor,
+					pulseSpeed: 0.5,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpOutline],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SceneGraph {
-  selected = signal<THREE.Mesh | null>(null);
+	protected highlightColor = 0x00ff00;
+	protected hiddenEdgeColor = 0x22090a;
+
+	boxRef = viewChild<ElementRef<THREE.Mesh>>('box');
+	sphereRef = viewChild<ElementRef<THREE.Mesh>>('sphere');
+	selected = signal<ElementRef<THREE.Mesh> | null>(null);
 }
 ```

@@ -173,6 +173,10 @@ Synchronize physics with actual frame delta times:
 <ngtr-physics [options]="{ timeStep: 'vary' }">...</ngtr-physics>
 ```
 
+:::note
+Non-positive or non-finite numeric `timeStep` values (such as `0`, negative values, `NaN`, or `Infinity`) are ignored without advancing the simulation. Incoming step deltas are clamped to `[0, 0.5]` seconds to prevent large simulation spikes.
+:::
+
 ## Exposed Properties
 
 `NgtrPhysics` exposes several useful properties:
@@ -195,10 +199,16 @@ You can manually step the physics simulation:
 ```ts
 @Component({...})
 export class MyComponent {
-  physics = inject(NgtrPhysics);
+    physics = inject(NgtrPhysics);
 
-  manualStep() {
-    this.physics.step(1 / 60); // Step by 1/60 seconds
-  }
+    manualStep() {
+        this.physics.step(1 / 60); // step by 1/60 seconds
+    }
 }
 ```
+
+`step(delta)` ignores non-finite or non-positive deltas (returning early when `!Number.isFinite(delta) || delta <= 0`) and clamps positive deltas to `[0, 0.5]` seconds before stepping the world.
+
+## Cleanup
+
+When `NgtrPhysics` is destroyed, it automatically frees its allocated Rapier `EventQueue` and `World` (if initialized) and resets the world singleton so WASM memory is released cleanly.

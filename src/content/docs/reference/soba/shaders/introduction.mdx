@@ -1,0 +1,33 @@
+---
+title: Introduction
+description: angular-three-soba/shaders introduction
+---
+
+`angular-three-soba/shaders` provides the `shaderMaterial` factory for custom typed GLSL materials along with low-level shader material classes used across `angular-three-soba`.
+
+## Peer Dependencies
+
+| Package           | Required By                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------------- |
+| `@pmndrs/vanilla` | `shaderMaterial`                                                                               |
+| `three-mesh-bvh`  | `MeshRefractionMaterial` (statically imported by the `angular-three-soba/shaders` entry point) |
+
+While `shaderMaterial` only uses `@pmndrs/vanilla` at runtime, the published `angular-three-soba/shaders` entry point statically imports `three-mesh-bvh` (via `MeshRefractionMaterial`), so bundlers resolving the entry point require both `@pmndrs/vanilla` and `three-mesh-bvh` to be installed.
+
+```bash
+npm install @pmndrs/vanilla three-mesh-bvh
+# yarn add @pmndrs/vanilla three-mesh-bvh
+# pnpm add @pmndrs/vanilla three-mesh-bvh
+```
+
+## Shader Factory
+
+- [shaderMaterial](/reference/soba/shaders/shader-material/) - Factory for creating custom `THREE.ShaderMaterial` subclasses with typed uniform getters/setters and Angular Three template element typing
+
+## Low-Level Shader Materials
+
+These shader material classes are exported for direct use with `extend(...)` when you prefer raw Three.js materials over the higher-level `angular-three-soba/materials` and `angular-three-soba/abstractions` components:
+
+- `GridMaterial` - Infinite shader-based grid material with customizable cells, sections, and distance fading
+- `MeshRefractionMaterial` - BVH-accelerated refraction material with chromatic aberration and Fresnel reflections (requires `three-mesh-bvh`)
+- `PointMaterial` - Anti-aliased circular point material extending `THREE.PointsMaterial`
