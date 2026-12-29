@@ -57,11 +57,11 @@ export class SceneGraph {}
 
 `NgtSelectionApi` (`[selection]`) manages the selection context for its descendant tree:
 
-| Member     | Type                                                                        | Default | Description                                                                                                           |
-| ---------- | --------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| `enabled`  | `InputSignalWithTransform<boolean, BooleanInput>` (`[selection]` / `input`) | `true`  | Enables or disables the selection context. When `false`, `selected()` returns a frozen empty array (`[]`).            |
-| `selected` | `Signal<readonly THREE.Object3D[]>`                                         | `[]`    | Readonly deduplicated list of currently selected `THREE.Object3D` instances (or a frozen empty array when disabled).  |
-| `update`   | `(updater: (prev: THREE.Object3D[]) => THREE.Object3D[]) => void`           | —       | Programmatically updates the underlying selection list (useful alongside or independently of declarative `[select]`). |
+| Member     | Type                                                                                                                                      | Default | Description                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `enabled`  | `InputSignalWithTransform<boolean, unknown>` (alias `selection`)                                                                          | `true`  | Enables or disables the selection context. When `false`, `selected()` returns a frozen empty array (`[]`).            |
+| `selected` | `Signal<Array<THREE.Object3D \| ElementRef<THREE.Object3D>>>`                                                                             | `[]`    | Readonly deduplicated list of currently selected `THREE.Object3D` instances (or a frozen empty array when disabled).  |
+| `update`   | `(updateFn: (value: Array<THREE.Object3D \| ElementRef<THREE.Object3D>>) => Array<THREE.Object3D \| ElementRef<THREE.Object3D>>) => void` | —       | Programmatically updates the underlying selection list (useful alongside or independently of declarative `[select]`). |
 
 Disabling a context (`[selection]="false"`) hides `selected()` (returning a frozen empty array) while `NgtSelect` continues syncing and releasing claims on toggle or destroy. When `[selection]` is re-enabled, `selected()` immediately reflects only the currently active claims.
 

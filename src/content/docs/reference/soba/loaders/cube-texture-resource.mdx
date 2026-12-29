@@ -29,15 +29,14 @@ The six face URLs must follow Three.js cubemap face order: `[px, nx, py, ny, pz,
 
 ```ts
 import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { NgtArgs } from 'angular-three';
 import { cubeTextureResource } from 'angular-three-soba/loaders';
 
 @Component({
 	selector: 'app-skybox',
 	template: `
 		@if (skybox.value(); as envMap) {
-			<ngt-primitive *args="[envMap]" attach="background" />
-			<ngt-primitive *args="[envMap]" attach="environment" />
+			<ngt-value [rawValue]="envMap" attach="background" />
+			<ngt-value [rawValue]="envMap" attach="environment" />
 		}
 
 		<ngt-mesh>
@@ -45,7 +44,6 @@ import { cubeTextureResource } from 'angular-three-soba/loaders';
 			<ngt-mesh-standard-material [metalness]="1" [roughness]="0.08" />
 		</ngt-mesh>
 	`,
-	imports: [NgtArgs],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -51,16 +51,16 @@ export class SceneGraph {}
 
 `NgtpASCII` hosts the `NgtpEffect` directive (`[blendFunction]` and `[opacity]`). Live-mutable options (`cellSize`, `color`, `invert`, `blendFunction`, `opacity`) update the existing `ASCIIEffect` in place, whereas structural options (`font`, `characters`, `fontSize`) reconstruct `ASCIIEffect`.
 
-| Input / Option  | Type            | Default             | Update Mode | Description                                   |
-| --------------- | --------------- | ------------------- | ----------- | --------------------------------------------- |
-| `blendFunction` | `BlendFunction` | `BlendFunction.SRC` | Live        | Direct `NgtpEffect` input (`[blendFunction]`) |
-| `opacity`       | `number`        | `undefined`         | Live        | Direct `NgtpEffect` input (`[opacity]`)       |
-| `cellSize`      | `number`        | `16`                | Live        | Size of each ASCII cell                       |
-| `color`         | `string`        | `'#ffffff'`         | Live        | Color of ASCII characters                     |
-| `invert`        | `boolean`       | `false`             | Live        | Invert brightness mapping                     |
-| `font`          | `string`        | `'arial'`           | Structural  | Font family for ASCII characters              |
-| `characters`    | `string`        | `''`                | Structural  | Characters used for brightness mapping        |
-| `fontSize`      | `number`        | `54`                | Structural  | Font size in pixels                           |
+| Input / Option  | Type                        | Default                   | Update Mode | Description                                                                                                 |
+| --------------- | --------------------------- | ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `blendFunction` | `BlendFunction`             | `BlendFunction.NORMAL`    | Live        | `ASCIIEffectOptions` default; can be overridden via the `NgtpEffect` host-directive `[blendFunction]` input |
+| `opacity`       | `number`                    | `1`                       | Live        | `ASCIIEffectOptions` default; can be overridden via the `NgtpEffect` host-directive `[opacity]` input       |
+| `cellSize`      | `number`                    | `16`                      | Live        | Size of each ASCII cell                                                                                     |
+| `color`         | `THREE.ColorRepresentation` | `'#ffffff'`               | Live        | Color of ASCII characters                                                                                   |
+| `invert`        | `boolean`                   | `false`                   | Live        | Invert brightness mapping                                                                                   |
+| `font`          | `string`                    | `'arial'`                 | Structural  | Font family for ASCII characters                                                                            |
+| `characters`    | `string`                    | `" .:,'-^=*+?!\|0#X%WM@"` | Structural  | Characters used for brightness mapping                                                                      |
+| `fontSize`      | `number`                    | `54`                      | Structural  | Font size in pixels                                                                                         |
 
 ## Custom Effect Accessors (`ASCIIEffect`)
 

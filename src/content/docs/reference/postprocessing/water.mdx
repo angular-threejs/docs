@@ -60,7 +60,7 @@ import { NgtpEffectComposer, NgtpWater } from 'angular-three-postprocessing';
 
 @Component({
 	template: `
-		<ngt-mesh [position]="[0, 0, -5]">
+		<ngt-mesh [position.z]="-5">
 			<ngt-plane-geometry *args="[10, 10]" />
 			<ngt-mesh-standard-material color="orange" />
 		</ngt-mesh>

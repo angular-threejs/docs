@@ -74,7 +74,7 @@ import {
 		<ngtp-effect-composer>
 			<!-- Combine effects for authentic CRT look -->
 			<ngtp-scanline [options]="{ density: 1.5, scrollSpeed: 0.05 }" />
-			<ngtp-noise [options]="{ opacity: 0.1 }" />
+			<ngtp-noise [opacity]="0.1" />
 			<ngtp-vignette [options]="{ darkness: 0.6 }" />
 			<ngtp-chromatic-aberration [options]="{ offset: [0.001, 0.001] }" />
 		</ngtp-effect-composer>

@@ -93,7 +93,7 @@ Pass a pre-parsed `SVGResult` from [`svgResource`](/reference/soba/loaders/svg-r
 	(pointerover)="hovered.set(true)"
 	(pointerout)="hovered.set(false)"
 >
-	<ngt-point-light [position]="[0, 0, 2]" [intensity]="1.5" />
+	<ngt-point-light [position.z]="2" [intensity]="1.5" />
 </ngts-svg>
 ```
 

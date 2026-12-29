@@ -68,7 +68,7 @@ import { NgtpEffectComposer, NgtpNoise, NgtpSepia, NgtpVignette } from 'angular-
 		<ngtp-effect-composer>
 			<ngtp-sepia [options]="{ intensity: 0.8 }" />
 			<ngtp-vignette [options]="{ darkness: 0.5 }" />
-			<ngtp-noise [options]="{ opacity: 0.05 }" />
+			<ngtp-noise [opacity]="0.05" />
 		</ngtp-effect-composer>
 	`,
 	imports: [NgtpEffectComposer, NgtpSepia, NgtpVignette, NgtpNoise, NgtArgs],

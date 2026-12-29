@@ -30,11 +30,16 @@ import { screenVideoTextureResource } from 'angular-three-soba/loaders';
 @Component({
 	selector: 'app-screen-share-monitor',
 	template: `
-		@if (screen.value(); as map) {
-			<ngt-mesh [position.y]="1.5">
-				<ngt-plane-geometry />
-				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
-			</ngt-mesh>
+		@if (screen.hasValue()) {
+			@if (screen.value(); as map) {
+				<ngt-mesh [position.y]="1.5">
+					<ngt-plane-geometry />
+					<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+				</ngt-mesh>
+			}
+		}
+		@if (screen.error(); as err) {
+			<!-- handle permission denial or capture failure -->
 		}
 	`,
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -60,11 +65,11 @@ export class ScreenShareMonitor {
 
 ## Options
 
-Accepts all [`NgtsVideoTextureOptions`](./video-texture-resource#options) plus:
+Accepts all [`NgtsVideoTextureOptions`](/reference/soba/loaders/video-texture-resource/#options) plus:
 
-| Option        | Type                                           | Default | Description                                                                                        |
-| ------------- | ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
-| `constraints` | `() => DisplayMediaStreamOptions \| undefined` | -       | Optional reactive getter returning constraints passed to `navigator.mediaDevices.getDisplayMedia`. |
+| Option        | Type                                           | Default | Description                                                                                                                                                                                                                                                    |
+| ------------- | ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `constraints` | `() => DisplayMediaStreamOptions \| undefined` | -       | Optional getter returning constraints passed to `navigator.mediaDevices.getDisplayMedia`. Evaluated once via `untracked()` when `start()` is called (not live-reactive); changing constraints takes effect after restarting capture (`stop()` then `start()`). |
 
 ## Resource Handle (`NgtsCaptureVideoResource`)
 

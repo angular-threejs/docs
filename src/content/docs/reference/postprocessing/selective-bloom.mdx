@@ -73,7 +73,7 @@ export class SceneGraph {
 
 | Property             | Type            | Default             | Update Mode | Description                                     |
 | -------------------- | --------------- | ------------------- | ----------- | ----------------------------------------------- |
-| `mipmapBlur`         | `boolean`       | `false`             | Structural  | Use mipmap blur (reconstructs effect on change) |
+| `mipmapBlur`         | `boolean`       | `true`              | Structural  | Use mipmap blur (reconstructs effect on change) |
 | `selectionLayer`     | `number`        | `10`                | Live        | Layer for selected objects                      |
 | `inverted`           | `boolean`       | `false`             | Live        | Invert selection (bloom on non-selected)        |
 | `ignoreBackground`   | `boolean`       | `false`             | Live        | Ignore background in bloom                      |
@@ -81,7 +81,7 @@ export class SceneGraph {
 | `luminanceThreshold` | `number`        | `1`                 | Live        | Luminance threshold                             |
 | `luminanceSmoothing` | `number`        | `0.03`              | Live        | Luminance smoothing                             |
 | `radius`             | `number`        | `0.85`              | Live        | Mipmap blur radius                              |
-| `levels`             | `number`        | `undefined`         | Live        | Number of mipmap blur levels                    |
+| `levels`             | `number`        | `8`                 | Live        | Number of mipmap blur levels                    |
 | `kernelSize`         | `KernelSize`    | `KernelSize.LARGE`  | Live        | Blur kernel size                                |
 | `blendFunction`      | `BlendFunction` | `BlendFunction.ADD` | Live        | How the effect blends with the scene            |
 | `opacity`            | `number`        | `undefined`         | Live        | Opacity of the bloom effect                     |

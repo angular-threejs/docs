@@ -54,22 +54,22 @@ export class SceneGraph {}
 
 `NgtpGodRays` defers creating `GodRaysEffect` until `sun` resolves, and only reconstructs the effect when `hasSun` (presence of a resolved `sun`) or `camera` changes. Once created, `sun` (`lightSource`), `samples`, `density`, `decay`, `weight`, `exposure`, `clampMax`, `blur`, `kernelSize`, `blendFunction`, `opacity`, and resolution (`resolutionScale`, `width`, `height`) all update live in place.
 
-| Property          | Type                           | Default                | Description                                                |
-| ----------------- | ------------------------------ | ---------------------- | ---------------------------------------------------------- |
-| `sun`             | `Mesh \| Points \| ElementRef` | **required**           | The light source mesh (`effect.lightSource`, live-mutable) |
-| `density`         | `number`                       | `0.96`                 | Ray density                                                |
-| `decay`           | `number`                       | `0.9`                  | Ray decay factor                                           |
-| `weight`          | `number`                       | `0.4`                  | Ray weight/intensity                                       |
-| `exposure`        | `number`                       | `0.6`                  | Overall exposure                                           |
-| `samples`         | `number`                       | `60`                   | Number of samples (quality vs performance)                 |
-| `clampMax`        | `number`                       | `1.0`                  | Maximum brightness clamp                                   |
-| `blur`            | `boolean`                      | `true`                 | Apply blur to rays                                         |
-| `kernelSize`      | `KernelSize`                   | `KernelSize.SMALL`     | Blur kernel size                                           |
-| `blendFunction`   | `BlendFunction`                | `BlendFunction.SCREEN` | How the effect blends with the scene                       |
-| `opacity`         | `number`                       | `undefined`            | Opacity of the god rays effect                             |
-| `resolutionScale` | `number`                       | `0.5`                  | Resolution scale factor for the god rays pass              |
-| `width`           | `number`                       | `undefined`            | Explicit render width for the god rays pass                |
-| `height`          | `number`                       | `undefined`            | Explicit render height for the god rays pass               |
+| Property          | Type                                                                                                                                                                | Default                | Description                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------- |
+| `sun`             | `THREE.Mesh \| THREE.Points \| ElementRef<THREE.Mesh \| THREE.Points> \| (() => THREE.Mesh \| THREE.Points \| ElementRef<THREE.Mesh \| THREE.Points> \| undefined)` | **required**           | The light source mesh (`effect.lightSource`, live-mutable) |
+| `density`         | `number`                                                                                                                                                            | `0.96`                 | Ray density                                                |
+| `decay`           | `number`                                                                                                                                                            | `0.9`                  | Ray decay factor                                           |
+| `weight`          | `number`                                                                                                                                                            | `0.4`                  | Ray weight/intensity                                       |
+| `exposure`        | `number`                                                                                                                                                            | `0.6`                  | Overall exposure                                           |
+| `samples`         | `number`                                                                                                                                                            | `60`                   | Number of samples (quality vs performance)                 |
+| `clampMax`        | `number`                                                                                                                                                            | `1.0`                  | Maximum brightness clamp                                   |
+| `blur`            | `boolean`                                                                                                                                                           | `true`                 | Apply blur to rays                                         |
+| `kernelSize`      | `KernelSize`                                                                                                                                                        | `KernelSize.SMALL`     | Blur kernel size                                           |
+| `blendFunction`   | `BlendFunction`                                                                                                                                                     | `BlendFunction.SCREEN` | How the effect blends with the scene                       |
+| `opacity`         | `number`                                                                                                                                                            | `undefined`            | Opacity of the god rays effect                             |
+| `resolutionScale` | `number`                                                                                                                                                            | `0.5`                  | Resolution scale factor for the god rays pass              |
+| `width`           | `number`                                                                                                                                                            | `undefined`            | Explicit render width for the god rays pass                |
+| `height`          | `number`                                                                                                                                                            | `undefined`            | Explicit render height for the god rays pass               |
 
 ## Example: Sunset Scene
 

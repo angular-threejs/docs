@@ -30,11 +30,16 @@ import { webcamVideoTextureResource } from 'angular-three-soba/loaders';
 @Component({
 	selector: 'app-webcam-mirror',
 	template: `
-		@if (webcam.value(); as map) {
-			<ngt-mesh [scale.x]="-1">
-				<ngt-plane-geometry />
-				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
-			</ngt-mesh>
+		@if (webcam.hasValue()) {
+			@if (webcam.value(); as map) {
+				<ngt-mesh [scale.x]="-1">
+					<ngt-plane-geometry />
+					<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+				</ngt-mesh>
+			}
+		}
+		@if (webcam.error(); as err) {
+			<!-- handle permission denial or capture failure -->
 		}
 	`,
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -68,11 +73,11 @@ Invoke `webcam.start()` from a user interaction handler (such as a button `(clic
 
 ## Options
 
-Accepts all [`NgtsVideoTextureOptions`](./video-texture-resource#options) plus:
+Accepts all [`NgtsVideoTextureOptions`](/reference/soba/loaders/video-texture-resource/#options) plus:
 
-| Option        | Type                                        | Default                   | Description                                                                                     |
-| ------------- | ------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| `constraints` | `() => MediaStreamConstraints \| undefined` | `() => ({ video: true })` | Optional reactive getter returning constraints passed to `navigator.mediaDevices.getUserMedia`. |
+| Option        | Type                                        | Default                   | Description                                                                                                                                                                                                                                                            |
+| ------------- | ------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `constraints` | `() => MediaStreamConstraints \| undefined` | `() => ({ video: true })` | Optional getter returning constraints passed to `navigator.mediaDevices.getUserMedia`. Evaluated once via `untracked()` when `start()` is called (not live-reactive); changing constraints such as `facingMode` requires restarting capture (`stop()` then `start()`). |
 
 ## Resource Handle (`NgtsCaptureVideoResource`)
 
