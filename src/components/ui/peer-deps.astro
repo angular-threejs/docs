@@ -48,15 +48,23 @@ const entries: PackageEntry[] = await getPackagePeerDeps(packageName);
 <style>
 	.peer-deps-details {
 		margin-bottom: 1rem;
-		border: 1px solid var(--sl-color-gray-5);
-		border-radius: 0.25rem;
+		border: 1px solid var(--ngt-border-strong);
+		border-radius: var(--ngt-radius-stage);
+		background-color: var(--ngt-surface-1);
+		overflow: hidden;
 	}
 	.peer-deps-details summary {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		padding: 0.75rem 1rem;
 		cursor: pointer;
-		background: var(--sl-color-gray-6);
+		background-color: var(--ngt-surface-1);
+		color: var(--sl-color-white);
+		font-size: 0.875rem;
 		font-weight: 500;
 		list-style: none;
+		transition: background-color 150ms ease-out;
 	}
 	.peer-deps-details summary::-webkit-details-marker {
 		display: none;
@@ -64,36 +72,92 @@ const entries: PackageEntry[] = await getPackagePeerDeps(packageName);
 	.peer-deps-details summary::before {
 		content: '›';
 		display: inline-block;
-		margin-right: 0.5rem;
-		transition: transform 0.2s;
+		color: var(--sl-color-gray-3);
+		transition:
+			transform 150ms ease-out,
+			color 150ms ease-out;
 	}
 	.peer-deps-details[open] summary::before {
 		transform: rotate(90deg);
+		color: var(--sl-color-text-accent);
 	}
 	.peer-deps-details summary:hover {
-		background: var(--sl-color-gray-5);
+		background-color: var(--ngt-surface-2);
 	}
 	.peer-deps-details[open] summary {
-		border-bottom: 1px solid var(--sl-color-gray-5);
+		background-color: var(--ngt-surface-2);
+		border-bottom: 1px solid var(--ngt-border-subtle);
+	}
+	.peer-deps-details summary code {
+		display: inline-block;
+		padding: 0.125rem 0.4375rem;
+		border-radius: 0.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: var(--ngt-axis-cyan);
+		background-color: var(--ngt-axis-cyan-soft);
+		border: 1px solid color-mix(in srgb, var(--ngt-axis-cyan) 24%, transparent);
+		font-variant-numeric: tabular-nums;
 	}
 	.peer-deps-content {
-		padding: 1rem;
+		margin-top: 0;
+		padding: 0.375rem 1rem 0.625rem;
 	}
 	.peer-deps-table {
 		width: 100%;
 		border-collapse: collapse;
 		margin: 0;
+		font-size: 0.875rem;
 	}
 	.peer-deps-table th,
 	.peer-deps-table td {
-		border: 1px solid var(--sl-color-gray-5);
-		padding: 0.5rem 0.75rem;
+		border: 0;
+		border-bottom: 1px solid var(--ngt-border-subtle);
+		padding: 0.625rem 0.75rem;
+		text-align: start;
 	}
 	.peer-deps-table th {
-		background: var(--sl-color-gray-6);
-		text-align: left;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+		border-bottom: 1px solid var(--ngt-border-strong);
+		background: transparent;
 	}
-	.peer-deps-table tr:nth-child(even) {
-		background: var(--sl-color-gray-7);
+	.peer-deps-table td {
+		color: var(--sl-color-text);
+		font-variant-numeric: tabular-nums;
+	}
+	.peer-deps-table tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.peer-deps-table tbody tr {
+		transition: background-color 150ms ease-out;
+	}
+	.peer-deps-table tbody tr:hover {
+		background-color: var(--ngt-surface-2);
+	}
+	.peer-deps-table td:first-child code {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--sl-color-white);
+		background: transparent;
+		padding: 0;
+	}
+	.peer-deps-table td:last-child code {
+		display: inline-block;
+		padding: 0.125rem 0.4375rem;
+		border-radius: 0.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.4;
+		color: var(--ngt-axis-cyan);
+		background-color: var(--ngt-axis-cyan-soft);
+		border: 1px solid color-mix(in srgb, var(--ngt-axis-cyan) 24%, transparent);
+		font-variant-numeric: tabular-nums;
 	}
 </style>

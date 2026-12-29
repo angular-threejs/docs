@@ -5,6 +5,7 @@ description: Performance / on-demand rendering in Angular Three
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import ColorGradingDemo from '@scenes/color-grading-demo/color-grading-demo';
 
 Like most THREE.js applications, Angular Three typically operates in a game loop that executes 60 times per second (60fps). This approach works well for scenes with constant animation or movement, like games.
@@ -122,9 +123,9 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
 
 </Tabs>
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<ColorGradingDemo client:only />
-</div>
+</DemoWrapper>
 <Credit link="https://drei.docs.pmnd.rs/portals/color-grading">Credits: R3F Drei's Color Grading</Credit>
 
 ---

@@ -12,11 +12,17 @@ const { demo } = Astro.props;
 ---
 
 {isPage && (
-	<div class="h-96 w-full rounded border border-dashed border-accent-500">
-		{demo === 'hud' ? (
-			<HudScene client:only="@analogjs/astro-angular" />
-		) : (
-			<LightformerDemo client:only="@analogjs/astro-angular" />
-		)}
+	<div class="ngt-stage not-content flex w-full flex-col">
+		<div class="ngt-stage-bar">
+			<span class="ngt-stage-badge">WebGL</span>
+			<span class="ngt-stage-hint">Drag to orbit · Scroll to zoom</span>
+		</div>
+		<div class="relative h-96 w-full">
+			{demo === 'hud' ? (
+				<HudScene client:only="@analogjs/astro-angular" />
+			) : (
+				<LightformerDemo client:only="@analogjs/astro-angular" />
+			)}
+		</div>
 	</div>
 )}

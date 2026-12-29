@@ -1,11 +1,18 @@
 ---
 interface Props {
 	class?: string;
+	height?: 'md' | 'lg';
 }
 
-const className = Astro.props.class || '';
+const { class: className = '', height = 'lg' } = Astro.props;
 ---
 
-<div class:list={['h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200', className]}>
-	<slot />
+<div class:list={['ngt-stage not-content flex w-full flex-col', className]}>
+	<div class="ngt-stage-bar">
+		<span class="ngt-stage-badge">WebGL</span>
+		<span class="ngt-stage-hint">Drag to orbit · Scroll to zoom</span>
+	</div>
+	<div class:list={['relative w-full', height === 'md' ? 'h-[384px]' : 'h-[560px]']}>
+		<slot />
+	</div>
 </div>

@@ -4,6 +4,11 @@ interface Props {
 }
 ---
 
-<a class="mb-4 mt-2 block font-mono text-sm" href={Astro.props.link} target="_blank">
+<a
+	class="not-content mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-[var(--sl-color-gray-3)] no-underline transition-colors hover:text-[var(--sl-color-text-accent)]"
+	href={Astro.props.link}
+	target="_blank"
+	rel="noopener noreferrer"
+>
 	<slot />
 </a>

@@ -1,23 +1,41 @@
 <div class="sl-banner" data-pagefind-ignore>
-	🎉 Angular Three v5 is here!<a href="/blog/v5/">Read the announcement</a>
+	<span class="sl-banner-dot" aria-hidden="true"></span>
+	<span>Angular Three v5 is here</span>
+	<a href="/blog/v5/">Read the announcement →</a>
 </div>
 
 <style>
 	.sl-banner {
-		padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
-		background-color: var(--sl-color-accent-high);
-		color: var(--sl-color-black);
-		line-height: var(--sl-line-height-headings);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0.45rem 1rem;
+		background-color: var(--ngt-surface-1);
+		border-bottom: 1px solid var(--ngt-border-subtle);
+		color: var(--sl-color-text);
+		font-size: 0.8125rem;
+		line-height: 1.4;
 		text-align: center;
-		text-wrap: balance;
-		box-shadow: var(--sl-shadow-sm);
+	}
+	.sl-banner-dot {
+		width: 0.4375rem;
+		height: 0.4375rem;
+		border-radius: 9999px;
+		background-color: var(--ngt-axis-cyan);
+		box-shadow: 0 0 0 3px var(--ngt-axis-cyan-soft);
+		flex-shrink: 0;
 	}
 	.sl-banner a {
-		color: var(--sl-color-black);
+		color: var(--sl-color-text-accent);
 		font-weight: 600;
-		text-decoration: underline;
-	}
-	.sl-banner a:hover {
 		text-decoration: none;
+		transition: color 150ms ease-out;
+	}
+	.sl-banner a:hover,
+	.sl-banner a:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 </style>

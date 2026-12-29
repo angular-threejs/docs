@@ -4,6 +4,7 @@ description: angular-three NgtSelection API
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import SelectionDemo from '@scenes/selection-demo/selection-demo';
 
 `NgtSelection` provides a declarative way to manage selections of objects in your scene graph. It's commonly used with postprocessing effects like `NgtpOutline` and `NgtpSelectiveBloom` to specify which objects should be affected declaratively.
@@ -76,9 +77,9 @@ The `NgtSelect` directive can be used on:
 - `ngt-group`: Selects all mesh children
 - `ngt-mesh`: Selects only the individual mesh
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<SelectionDemo client:only />
-</div>
+</DemoWrapper>
 
 <Tabs>
     <TabItem label="scene-graph.ts">

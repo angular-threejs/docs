@@ -19,16 +19,18 @@ const subtitleId = subtitle?.toLowerCase().replaceAll(' ', '-');
 
 {items.map((item) => (
 	<>
-		<table>
+		<table class="ngt-api-table">
 			<thead>
 				<tr>
-					<th>type</th>
-					<th>description</th>
+					<th>Type</th>
+					<th>Description</th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td>{item.type}</td>
+					<td>
+						<code class="ngt-type-badge">{item.type}</code>
+					</td>
 					<td>{item.description}</td>
 				</tr>
 			</tbody>
@@ -37,19 +39,25 @@ const subtitleId = subtitle?.toLowerCase().replaceAll(' ', '-');
 		{item.properties && typeof item.properties !== 'string' && (
 			<>
 				<h4>Properties</h4>
-				<table>
+				<table class="ngt-api-table">
 					<thead>
 						<tr>
-							<th>name</th>
-							<th>type</th>
-							<th>description</th>
+							<th>Name</th>
+							<th>Type</th>
+							<th>Description</th>
 						</tr>
 					</thead>
 					<tbody>
 						{item.properties.map((prop) => (
 							<tr>
-								<td>{prop.name}</td>
-								<td>{prop.type}</td>
+								<td>
+									<code class="font-mono text-[0.8125rem] font-semibold text-[var(--sl-color-white)]">
+										{prop.name}
+									</code>
+								</td>
+								<td>
+									<code class="ngt-type-badge">{prop.type}</code>
+								</td>
 								<td>{prop.description}</td>
 							</tr>
 						))}

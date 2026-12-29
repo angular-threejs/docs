@@ -3,6 +3,7 @@ title: Using Directives
 description: Using custom directives in Angular Three
 ---
 
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import PointerDemo from '@scenes/pointer-demo/pointer-demo';
 
 Angular Three elements are like any other elements on Angular template except for they are rendered to the canvas. With that in mind, you can extend the functionality of
@@ -123,6 +124,6 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<PointerDemo client:only step={1} />
-</div>
+</DemoWrapper>

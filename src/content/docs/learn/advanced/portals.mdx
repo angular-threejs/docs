@@ -5,6 +5,7 @@ description: Portals in Angular Three
 
 import FloatingCodeBlock from '@ui/floating-code-block.astro';
 import Credit from '@ui/credit.astro';
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import TemplateOutletDemo from '@scenes/template-outlet/template-outlet';
 import HudDemo from '@scenes/hud-demo/hud-demo';
 
@@ -99,9 +100,9 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<TemplateOutletDemo client:only step={1} />
-</div>
+</DemoWrapper>
 <Credit link="https://threlte.xyz/docs/reference/extras/portal#render-to-a-portaltarget">
 	Credits: Threlte's PortalTarget Demo
 </Credit>
@@ -237,7 +238,7 @@ See [`NgtPortal`](/reference/core/portal) for full container store ownership det
 	]}
 />
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<HudDemo client:only step={1} />
-</div>
+</DemoWrapper>
 <Credit link="https://drei.docs.pmnd.rs/portals/hud">Credits: R3F Drei's HUD</Credit>

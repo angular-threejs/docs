@@ -3,6 +3,7 @@ title: Introduction
 description: angular-three/testing introduction
 ---
 
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import SimpleTestingScene from '@scenes/simple-testing-scene/simple-testing-scene';
 
 `angular-three/testing` provides a set of utilities to help you write unit tests for scene graphs built with Angular Three.
@@ -48,9 +49,9 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<SimpleTestingScene client:only />
-</div>
+</DemoWrapper>
 
 The goal is to test the `SceneGraph` component and assert:
 

@@ -14,22 +14,34 @@ const subtitleId = subtitle?.toLowerCase().replaceAll(' ', '-');
 {title ? <h2 id={titleId}>{title}</h2> : null}
 {subtitle ? <h3 id={subtitleId}>{subtitle}</h3> : null}
 
-<table>
+<table class="ngt-api-table">
 	<thead>
 		<tr>
-			<th>name</th>
-			<th>type</th>
-			<th>description</th>
-			{withRequired ? <th>required</th> : null}
+			<th>Name</th>
+			<th>Type</th>
+			<th>Description</th>
+			{withRequired ? <th>Required</th> : null}
 		</tr>
 	</thead>
 	<tbody>
 		{items.map((item) => (
 			<tr>
-				<td>{item.name}</td>
-				<td>{item.type}</td>
+				<td>
+					<code class="font-mono text-[0.8125rem] font-semibold text-[var(--sl-color-white)]">
+						{item.name}
+					</code>
+				</td>
+				<td>
+					<code class="ngt-type-badge">{item.type}</code>
+				</td>
 				<td>{item.description}</td>
-				{withRequired ? <td>{item.required ? 'yes' : 'no'}</td> : null}
+				{withRequired ? (
+					<td>
+						<span class={item.required ? 'ngt-req-badge' : 'ngt-req-badge ngt-req-badge--optional'}>
+							{item.required ? 'required' : 'optional'}
+						</span>
+					</td>
+				) : null}
 			</tr>
 		))}
 	</tbody>

@@ -5,6 +5,7 @@ description: Loading assets in 3D applications
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 import Credit from '@ui/credit.astro';
+import DemoWrapper from '@ui/demo-wrapper.astro';
 import GLTFDemo from '@scenes/gltf-demo/gltf-demo';
 import GLTFDemoAnimation from '@scenes/gltf-demo-animation/gltf-demo-animation';
 import TextureDemo from '@scenes/texture-demo/texture-demo';
@@ -118,9 +119,9 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<GLTFDemo client:only />
-</div>
+</DemoWrapper>
 <Credit link="https://threejs.org/examples/#webgl_animation_keyframes">
 	Credits: THREE.js Animation Keyframes; Model Littlest Tokyo by Glen Fox
 </Credit>
@@ -184,9 +185,9 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<GLTFDemoAnimation client:only />
-</div>
+</DemoWrapper>
 <Credit link="https://threejs.org/examples/#webgl_animation_keyframes">
 	Credits: THREE.js Animation Keyframes; Model Littlest Tokyo by Glen Fox
 </Credit>
@@ -281,9 +282,9 @@ export class SceneGraph {
 }
 ```
 
-<div class="h-[600px] w-full rounded border border-dashed border-accent-600 dark:border-accent-200">
+<DemoWrapper>
 	<TextureDemo client:only />
-</div>
+</DemoWrapper>
 <Credit link="https://franky-arkon-digital.medium.com/make-your-own-earth-in-three-js-8b875e281b1e">
 	Credits: Make your own Earth in Three.js by Franky Hung
 </Credit>
