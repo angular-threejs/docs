@@ -78,7 +78,8 @@ export class HeroLogoSceneGraph {
 	private readonly store = injectStore();
 	private prefersReducedMotion =
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	private hasEmittedRendered = false;
+	private isContextLost = false;
+	private renderedFrames = 0;
 
 	constructor() {
 		extend({ Group, Mesh, LineSegments, AmbientLight, DirectionalLight, PointLight });
@@ -173,21 +174,32 @@ export class HeroLogoSceneGraph {
 
 		const domElement = this.store.snapshot.gl?.domElement;
 		const onContextLost = () => {
-			this.hasEmittedRendered = false;
+			this.isContextLost = true;
+			this.renderedFrames = 0;
 			this.contextLost.emit();
 		};
 		const onContextRestored = () => {
-			this.hasEmittedRendered = false;
+			this.isContextLost = false;
+			this.renderedFrames = 0;
 		};
 		domElement?.addEventListener('webglcontextlost', onContextLost);
 		domElement?.addEventListener('webglcontextrestored', onContextRestored);
 
-		beforeRender(({ clock }) => {
+		beforeRender(({ clock, gl }) => {
 			const group = this.logoGroupRef()?.nativeElement;
 			if (!group) return;
-			if (!this.hasEmittedRendered) {
-				this.hasEmittedRendered = true;
-				this.rendered.emit();
+			if (this.isContextLost || gl.getContext().isContextLost()) {
+				if (this.renderedFrames > 0) {
+					this.renderedFrames = 0;
+					this.contextLost.emit();
+				}
+				return;
+			}
+			if (this.renderedFrames < 2) {
+				this.renderedFrames++;
+				if (this.renderedFrames === 2) {
+					this.rendered.emit();
+				}
 			}
 			if (this.prefersReducedMotion) return;
 			const elapsed = clock.getElapsedTime();
