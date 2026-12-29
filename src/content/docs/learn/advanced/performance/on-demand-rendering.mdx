@@ -17,23 +17,50 @@ Angular Three allows you to opt-in to on-demand rendering, which triggers render
 <Tabs>
     <TabItem label="canvas.ts">
     ```angular-ts
-    import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from "@angular/core";
-    import { NgtCanvas, } from "angular-three/dom";
+    import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, ViewEncapsulation } from "@angular/core";
+    import { NgtCanvas } from "angular-three/dom";
     import { NgtsStats } from "angular-three-soba/stats";
     import { SceneGraph } from "./scene-graph";
 
     @Component({
         template: `
-            <ngt-canvas [frameloop]="frameloop()" [camera]="{ position: [0, 0, 3], fov: 45 }">
+            <ngt-canvas
+                [stats]="{ parent: host, domClass: 'stats' }"
+                [frameloop]="frameloop()"
+                [camera]="{ position: [0, 0, 3], fov: 45 }"
+            >
                 <app-scene-graph *canvasContent />
             </ngt-canvas>
-            <button [(toggleButton)]="onDemand" class="absolute top-4 right-4">
-                on-demand renderering
+            <button type="button" (click)="onDemand.set(!onDemand())" class="absolute top-4 right-4">
+                on-demand rendering
             </button>
         `,
-        imports: [NgtCanvas, SceneGraph, ToggleButton],
+        imports: [NgtCanvas, SceneGraph, NgtsStats],
+        changeDetection: ChangeDetectionStrategy.OnPush,
+        host: { class: "color-grading-demo relative block h-full" },
+        encapsulation: ViewEncapsulation.None,
+        styles: `
+            .color-grading-demo > .stats {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                z-index: 10 !important;
+
+                & canvas {
+                    margin-top: 0 !important;
+                }
+            }
+
+            @media (max-width: 520px) {
+                .color-grading-demo > .stats {
+                    top: auto !important;
+                    bottom: 48px !important;
+                }
+            }
+        `,
     })
     export default class ColorGradingDemo {
+        protected host = inject(ElementRef);
         protected onDemand = signal(true);
         protected frameloop = computed(() => (this.onDemand() ? "demand" : "always"));
     }
@@ -144,27 +171,28 @@ When using `frameloop="demand"`, a key consideration is that Angular cannot auto
 In these scenarios, you can use Angular Three's `invalidate()` function, available through the **store**, to manually request new frames
 
 ```angular-ts
-import { OrbitControls } from 'three-stdlib;'
-import { NgtArgs, injectStore } from 'angular-three';
+import { Component } from '@angular/core';
+import { extend, injectStore, NgtArgs } from 'angular-three';
+import { OrbitControls } from 'three-stdlib';
 
 @Component({
-    template: `
-        <ngt-orbit-controls *args="[store.camera(), store.gl.domElement()]" (change)="onChange()" />
-    `,
-    imports: [NgtArgs]
+	template: `
+		<ngt-orbit-controls *args="[store.camera(), store.gl.domElement()]" (change)="onChange()" />
+	`,
+	imports: [NgtArgs],
 })
 export class MyCmp {
-    protected store = injectStore();
+	protected store = injectStore();
 
-    constructor() {
-        // if you were to implement OrbitControls without angular-three-soba
-        extend({ OrbitControls })
-    }
+	constructor() {
+		// if you were to implement OrbitControls without angular-three-soba
+		extend({ OrbitControls });
+	}
 
-    onChange() {
-        // manual invalidate frames on camera change
-        this.store.snapshot.invalidate();
-    }
+	onChange() {
+		// manual invalidate frames on camera change
+		this.store.snapshot.invalidate();
+	}
 }
 ```
 

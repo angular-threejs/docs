@@ -14,24 +14,24 @@ There are 2 ways to use Object Events API.
 This is a more direct way to use the API. It is useful for cases where you control the events you want to forward to the underlying THREE.js object, like in [using directives guide](/learn/advanced/using-directives).
 
 ```angular-ts
-@Directive({ selector: "ngt-mesh[cursor]" })
+@Directive({ selector: 'ngt-mesh[cursor]' })
 export class Cursor {
-    constructor() {
-        const document = inject(DOCUMENT);
-        const elementRef = inject<ElementRef<THREE.Mesh>>(ElementRef);
-        const nativeElement = elementRef.nativeElement;
+	constructor() {
+		const document = inject(DOCUMENT);
+		const elementRef = inject<ElementRef<THREE.Mesh>>(ElementRef);
+		const nativeElement = elementRef.nativeElement;
 
-        if (nativeElement.isMesh) {
-            objectEvents(() => nativeElement, {
-                pointerover: () => {
-                    document.body.style.cursor = "pointer";
-                },
-                pointerout: () => {
-                    document.body.style.cursor = "default";
-                },
-            });
-        }
-    }
+		if (nativeElement.isMesh) {
+			objectEvents(() => nativeElement, {
+				pointerover: () => {
+					document.body.style.cursor = 'pointer';
+				},
+				pointerout: () => {
+					document.body.style.cursor = 'default';
+				},
+			});
+		}
+	}
 }
 ```
 
@@ -43,33 +43,35 @@ This is intended to be used as a [`hostDirectives`](https://angular.dev/guide/di
 
 ```angular-ts
 @Component({
-    selector: 'app-my-mesh',
-    template: `
-        <ngt-mesh #mesh>
-            <!-- mesh contents -->
-        </ngt-mesh>
-    `,
-    hostDirectives: [{
-        directive: NgtObjectEvents,
-        outputs: [
-            'click',
-            'pointerover',
-            'pointerout',
-            // ... other events you want to expose
-        ]
-    }]
+	selector: 'app-my-mesh',
+	template: `
+		<ngt-mesh #mesh>
+			<!-- mesh contents -->
+		</ngt-mesh>
+	`,
+	hostDirectives: [
+		{
+			directive: NgtObjectEvents,
+			outputs: [
+				'click',
+				'pointerover',
+				'pointerout',
+				// ... other events you want to expose
+			],
+		},
+	],
 })
 export class MyMesh {
-    private meshRef = viewChild.required<ElementRef<THREE.Mesh>>('mesh');
+	private meshRef = viewChild.required<ElementRef<THREE.Mesh>>('mesh');
 
-    constructor() {
-        const objectEvents = inject(NgtObjectEvents, { host: true });
-        objectEvents.ngtObjectEvents.set(this.meshRef);
-    }
+	constructor() {
+		const objectEvents = inject(NgtObjectEvents, { host: true });
+		objectEvents.events.set(this.meshRef);
+	}
 }
 ```
 
-`ngtObjectEvents` is a [Model Input](https://angular.dev/guide/components/inputs#model-inputs) that can accept:
+`events` (aliased as `objectEvents`) is a [Model Input](https://angular.dev/guide/components/inputs#model-inputs) that can accept:
 
 - an `ElementRef<THREE.Object3D>`
 - a `THREE.Object3D`
@@ -88,43 +90,42 @@ When using `objectEvents`:
 
 ```angular-ts
 @Component({
-    selector: 'app-astronaut',
-    template: `
-        @if (gltf.value(); as gltf) {
-            <ngt-group #model [parameters]="options()">
-                <ngt-mesh
-                    receiveShadow
-                    castShadow
-                    [geometry]="gltf.nodes.Astronaut_mesh.geometry"
-                    [material]="gltf.materials.Astronaut_mat"
-                />
-            </ngt-group>
-        }
-    `,
-    hostDirectives: [{
-        directive: NgtObjectEvents,
-        outputs: ['click', 'pointerover', 'pointerout']
-    }]
+	selector: 'app-astronaut',
+	template: `
+		@if (gltf.value(); as gltf) {
+			<ngt-group #model [parameters]="options()">
+				<ngt-mesh
+					receiveShadow
+					castShadow
+					[geometry]="gltf.nodes.Astronaut_mesh.geometry"
+					[material]="gltf.materials.Astronaut_mat"
+				/>
+			</ngt-group>
+		}
+	`,
+	hostDirectives: [
+		{
+			directive: NgtObjectEvents,
+			outputs: ['click', 'pointerover', 'pointerout'],
+		},
+	],
 })
 export class Astronaut {
-    modelRef = viewChild<ElementRef<Group>>('model');
+	modelRef = viewChild<ElementRef<Group>>('model');
 
-    constructor() {
-        const objectEvents = inject(NgtObjectEvents, { host: true });
-        effect(() => {
-            const model = this.modelRef()?.nativeElement;
-            if (!model) return;
-            objectEvents.ngtObjectEvents.set(model);
-        });
-    }
+	constructor() {
+		const objectEvents = inject(NgtObjectEvents, { host: true });
+		effect(() => {
+			const model = this.modelRef()?.nativeElement;
+			if (!model) return;
+			objectEvents.events.set(model);
+		});
+	}
 }
 ```
 
 Now consumers can use the `Astronaut` component with event handling
 
 ```angular-html
-<app-astronaut
-    (click)="onAstronautClick($event)"
-    (pointerover)="onAstronautHover($event)"
-/>
+<app-astronaut (click)="onAstronautClick($event)" (pointerover)="onAstronautHover($event)" />
 ```

@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	ElementRef,
+	inject,
+	signal,
+	ViewEncapsulation,
+} from '@angular/core';
 import { NgtsStats } from 'angular-three-soba/stats';
 import { TweakpaneCheckbox, TweakpanePane } from 'angular-three-tweakpane';
 import { NgtCanvas, provideNgtRenderer } from 'angular-three/dom';
@@ -23,14 +31,23 @@ import { SceneGraph } from './scene-graph';
 	imports: [NgtCanvas, SceneGraph, NgtsStats, TweakpanePane, TweakpaneCheckbox],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: { class: 'color-grading-demo relative block h-full' },
+	encapsulation: ViewEncapsulation.None,
 	styles: `
-		:host {
-			& .stats {
-				position: static !important;
+		.color-grading-demo > .stats {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			z-index: 10 !important;
 
-				& canvas {
-					margin-top: 0 !important;
-				}
+			& canvas {
+				margin-top: 0 !important;
+			}
+		}
+
+		@media (max-width: 520px) {
+			.color-grading-demo > .stats {
+				top: auto !important;
+				bottom: 48px !important;
 			}
 		}
 	`,

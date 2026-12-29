@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, ViewEncapsulation } from '@angular/core';
 import { NgtsLoader } from 'angular-three-soba/loaders';
 import { NgtsStats } from 'angular-three-soba/stats';
 import { NgtCanvas, provideNgtRenderer } from 'angular-three/dom';
@@ -17,14 +17,16 @@ import { SceneGraph } from './scene-graph';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgtCanvas, NgtsLoader, NgtsStats, SceneGraph],
 	host: { class: 'lod-demo relative block h-full' },
+	encapsulation: ViewEncapsulation.None,
 	styles: `
-		:host {
-			& .stats {
-				position: static !important;
+		.lod-demo > .stats {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			z-index: 10 !important;
 
-				& canvas {
-					margin-top: 0 !important;
-				}
+			& canvas {
+				margin-top: 0 !important;
 			}
 		}
 	`,

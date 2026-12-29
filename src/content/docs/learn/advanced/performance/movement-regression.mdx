@@ -81,7 +81,7 @@ Play with the example below to see the effect of this technique.
         template: `
             <ngt-group #group [position]="position()" [dispose]="null">
                 @if (gltf.value(); as gltf) {
-                    <ngt-mesh castShadow receiveShadow [geometry]="gltf.nodes.Alpha_Surface.geometry">
+                    <ngt-mesh castShadow receiveShadow [geometry]="gltf.meshes.Alpha_Surface.geometry">
                         <ngt-mesh-standard-material
                             [metalness]="0.4"
                             [roughness]="0.2"
@@ -92,7 +92,7 @@ Play with the example below to see the effect of this technique.
                             <ngt-vector2 *args="[35, 35]" attach="normalMap.repeat" />
                         </ngt-mesh-standard-material>
                     </ngt-mesh>
-                    <ngt-mesh castShadow [geometry]="gltf.nodes.Alpha_Joints.geometry">
+                    <ngt-mesh castShadow [geometry]="gltf.meshes.Alpha_Joints.geometry">
                         <ngt-mesh-standard-material [metalness]="1" [roughness]="0.1" [color]="gltf.materials.Alpha_Joints_MAT.color" />
                     </ngt-mesh>
                 }
@@ -213,16 +213,16 @@ Call `regress()` when you want to temporarily reduce quality. Common triggers in
 
 ```angular-ts
 @Component({
-  template: `
-    <ngt-orbit-controls (change)="onControlsChange()" />
-  `
+	template: `
+		<ngt-orbit-controls (change)="onControlsChange()" />
+	`,
 })
 export class SceneComponent {
-  private store = injectStore();
+	private store = injectStore();
 
-  onControlsChange() {
-    this.store.snapshot.performance.regress();
-  }
+	onControlsChange() {
+		this.store.snapshot.performance.regress();
+	}
 }
 ```
 
@@ -242,12 +242,12 @@ Here's a directive that adapts pixel ratio based on performance:
 
 @Directive({ selector: 'adaptive-pixel-ratio' })
 export class AdaptivePixelRatio {
-  constructor() {
-    const store = injectStore();
-    effect(() => {
-      store.snapshot.setDpr(window.devicePixelRatio * store.performance.current());
-    });
-  }
+	constructor() {
+		const store = injectStore();
+		effect(() => {
+			store.snapshot.setDpr(window.devicePixelRatio * store.performance.current());
+		});
+	}
 }
 ```
 
