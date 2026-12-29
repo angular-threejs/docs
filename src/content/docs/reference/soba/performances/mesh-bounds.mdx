@@ -1,0 +1,11 @@
+---
+title: meshBounds
+description: angular-three-soba/performances meshBounds API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import MeshBounds, { content, sceneGraphContent } from '@soba/performances/mesh-bounds/mesh-bounds?includeContent';
+
+<ReferenceWrapper path="soba/performances/mesh-bounds" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<MeshBounds client:only />
+</ReferenceWrapper>

@@ -1,0 +1,11 @@
+---
+title: cursor
+description: angular-three-soba/misc cursor API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Cursor, { content, sceneGraphContent } from '@soba/misc/cursor/cursor?includeContent';
+
+<ReferenceWrapper path="soba/misc/cursor" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Cursor client:only />
+</ReferenceWrapper>

@@ -1,0 +1,11 @@
+---
+title: NgtsResize
+description: angular-three-soba/staging NgtsResize API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Resize, { content, sceneGraphContent } from '@soba/staging/resize/resize?includeContent';
+
+<ReferenceWrapper path="soba/staging/resize" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Resize client:only />
+</ReferenceWrapper>

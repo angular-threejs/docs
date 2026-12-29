@@ -307,6 +307,10 @@ Colliders can emit physics events:
 />
 ```
 
+:::note
+Starting in `5.4.0`, contact pairs emit only `collisionExit` and sensor intersections emit only `intersectionExit` (on both collider and rigid-body listeners), with unmatched exits ignored.
+:::
+
 ## Accessing the Collider
 
 Export the directive to access the underlying Rapier collider:

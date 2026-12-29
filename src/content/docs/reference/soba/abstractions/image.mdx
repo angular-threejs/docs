@@ -1,0 +1,11 @@
+---
+title: NgtsImage
+description: angular-three-soba/abstractions NgtsImage API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Image, { content, sceneGraphContent } from '@soba/abstractions/image/image?includeContent';
+
+<ReferenceWrapper path="soba/abstractions/image" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Image client:only />
+</ReferenceWrapper>

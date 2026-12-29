@@ -1,0 +1,11 @@
+---
+title: NgtsScreenSpace
+description: angular-three-soba/abstractions NgtsScreenSpace API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import ScreenSpace, { content, sceneGraphContent } from '@soba/abstractions/screen-space/screen-space?includeContent';
+
+<ReferenceWrapper path="soba/abstractions/screen-space" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<ScreenSpace client:only />
+</ReferenceWrapper>

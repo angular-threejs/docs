@@ -1,0 +1,62 @@
+---
+title: NgtpKuwahara
+description: Anisotropic generalized Kuwahara painterly filter effect
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import Kuwahara, { content, sceneGraphContent } from '@postprocessing/kuwahara/kuwahara?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<Kuwahara client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpKuwahara` (`ngtp-kuwahara`) applies an anisotropic generalized Kuwahara filter (`KuwaharaEffect`) that turns the rendered scene into edge-preserving oil-paint brushstrokes.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer, NgtpKuwahara } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-kuwahara [options]="{ radius: 4, sectorCount: 8 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpKuwahara],
+})
+export class SceneGraph {}
+```
+
+## Options
+
+`NgtpKuwahara` accepts `[options]` typed as `NgtpKuwaharaOptions`:
+
+| Property      | Type     | Default | Description                                                                                |
+| ------------- | -------- | ------- | ------------------------------------------------------------------------------------------ |
+| `radius`      | `number` | `4`     | Filter radius in pixels (GPU sampling cost grows linearly with radius)                     |
+| `sectorCount` | `number` | `8`     | Number of angular sectors, truncated and clamped to `2..8` (fewer is cheaper but blockier) |
+
+## Pass Merging & Convolution
+
+`KuwaharaEffect` is exported from `angular-three-postprocessing` and declares `EffectAttribute.CONVOLUTION`. Under `NgtpEffectComposer`'s default `mergeMode: 'auto'`, it automatically triggers a pass split when combined with other convolution or `mainUv` effects.
+
+## Blending & Effect Reference
+
+`NgtpKuwahara` hosts the `NgtpEffect` directive and exposes `effectRef`:
+
+- `[blendFunction]` — overrides the effect's `BlendFunction` (defaults to `BlendFunction.NORMAL`)
+- `[opacity]` — adjusts the effect's blend opacity (`0` to `1`)
+- `effectRef` — signal containing `ElementRef<KuwaharaEffect> | undefined`

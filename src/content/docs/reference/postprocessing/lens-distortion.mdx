@@ -1,0 +1,70 @@
+---
+title: NgtpLensDistortion
+description: Barrel and pincushion radial lens distortion effect
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import LensDistortion, {
+	content,
+	sceneGraphContent,
+} from '@postprocessing/lens-distortion/lens-distortion?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<LensDistortion client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpLensDistortion` (`ngtp-lens-distortion`) wraps `postprocessing`'s `LensDistortionEffect` to apply barrel or pincushion radial lens distortion to the scene.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer, NgtpLensDistortion } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-lens-distortion
+				[options]="{
+					distortion: [0.2, 0.2],
+					principalPoint: [0, 0],
+					focalLength: [1, 1],
+					skew: 0,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpLensDistortion],
+})
+export class SceneGraph {}
+```
+
+## Options
+
+`NgtpLensDistortion` accepts `[options]` typed as `NgtpLensDistortionOptions`:
+
+| Property         | Type         | Default  | Description                                                                   |
+| ---------------- | ------------ | -------- | ----------------------------------------------------------------------------- |
+| `distortion`     | `NgtVector2` | `[0, 0]` | Radial distortion coefficients (positive for barrel, negative for pincushion) |
+| `principalPoint` | `NgtVector2` | `[0, 0]` | Center point in normalized coordinates                                        |
+| `focalLength`    | `NgtVector2` | `[1, 1]` | Focal length along each axis                                                  |
+| `skew`           | `number`     | `0`      | Skew factor in radians                                                        |
+
+## Blending & Effect Reference
+
+`NgtpLensDistortion` hosts the `NgtpEffect` directive and exposes `effectRef`:
+
+- `[blendFunction]` — overrides the effect's `BlendFunction`
+- `[opacity]` — adjusts the effect's blend opacity (`0` to `1`)
+- `effectRef` — signal containing `ElementRef<LensDistortionEffect> | undefined`

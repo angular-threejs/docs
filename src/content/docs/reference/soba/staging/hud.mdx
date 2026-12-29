@@ -1,0 +1,11 @@
+---
+title: NgtsHUD
+description: angular-three-soba/staging NgtsHUD API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Hud, { content, sceneGraphContent } from '@soba/staging/hud/hud?includeContent';
+
+<ReferenceWrapper path="soba/staging/hud" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Hud client:only />
+</ReferenceWrapper>

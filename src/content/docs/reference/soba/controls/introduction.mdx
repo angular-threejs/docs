@@ -7,10 +7,10 @@ description: angular-three-soba/controls introduction
 
 ## Peer Dependencies
 
-| Package           | Required By          |
-| ----------------- | -------------------- |
-| `camera-controls` | `NgtsCameraControls` |
-| `maath`           | `NgtsScrollControls` |
+| Package           | Required By                                      |
+| ----------------- | ------------------------------------------------ |
+| `camera-controls` | `NgtsCameraControls`                             |
+| `maath`           | `NgtsScrollControls`, `NgtsPresentationControls` |
 
 Starting in `angular-three-soba` 5.2.0, `NgtsCameraControls` supports both `camera-controls` v2 and v3 (`>=2.8.0 <4.0.0`).
 
@@ -26,5 +26,6 @@ npm install camera-controls maath
 - [NgtsKeyboardControls](/reference/soba/controls/keyboard-controls) - Renderless directive that distributes keyboard input state to descendants
 - [NgtsOrbitControls](/reference/soba/controls/orbit-controls) - Orbit controls for rotating the camera around a target point
 - [NgtsPointerLockControls](/reference/soba/controls/pointer-lock-controls) - First-person style controls by locking the mouse pointer
+- [NgtsPresentationControls](/reference/soba/controls/presentation-controls/) - Interactive drag-to-rotate wrapper for 3D objects with damping, bounds, and optional snap-back
 - [NgtsScrollControls](/reference/soba/controls/scroll-controls) - Scroll-based interactions within a Three.js canvas
 - [NgtsTrackballControls](/reference/soba/controls/trackball-controls) - Trackball-style camera controls with unrestricted rotation

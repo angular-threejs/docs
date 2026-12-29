@@ -1,0 +1,11 @@
+---
+title: NgtsClone
+description: angular-three-soba/abstractions NgtsClone API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Clone, { content, sceneGraphContent } from '@soba/abstractions/clone/clone?includeContent';
+
+<ReferenceWrapper path="soba/abstractions/clone" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Clone client:only />
+</ReferenceWrapper>

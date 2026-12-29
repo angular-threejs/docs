@@ -54,23 +54,24 @@ export class SceneGraph {
 
 ## Supported Children
 
-`NgtpEffectGroup` only supports `Effect` children (subclasses of `postprocessing`'s `Effect`).
+Starting in `5.4.0`, `NgtpEffectGroup` supports both `Effect` children (subclasses of `postprocessing`'s `Effect`) and `DepthCopyPass` children (`NgtpDepthPicking` and `NgtpAutofocus`).
 
-- Nested `<ngtp-effect-group>` components and standalone `Pass` components (such as `<ngtp-n8ao>`) are ignored.
-- In development mode, placing a nested group or standalone `Pass` inside `<ngtp-effect-group>` logs a console warning.
+- Toggling `[enabled]` updates `pass.enabled` on both `EffectPass` and `DepthCopyPass` children in place, and disabling a group containing `NgtpDepthPicking` (directly or via `NgtpAutofocus`) cancels any pending depth readbacks.
+- Other standalone `Pass` components (such as `<ngtp-n8ao>`) and nested `<ngtp-effect-group>` components remain ignored.
+- In development mode, placing a nested group or unsupported standalone `Pass` inside `<ngtp-effect-group>` logs a console warning.
 
 ## Interaction with `mergeMode`
 
-`NgtpEffectGroup` inherits the parent `NgtpEffectComposer`'s `mergeMode` (`'auto'`, `'all'`, or `'none'`) when partitioning its own `Effect` children into passes:
+`NgtpEffectGroup` inherits the parent `NgtpEffectComposer`'s `mergeMode` (`'auto'`, `'all'`, or `'none'`) when partitioning its children into passes:
 
-- Under `'auto'` (the default), contiguous compatible effects inside the group are merged into shared passes, splitting automatically around convolution and `mainUv` boundaries.
-- Under `'all'`, all effects inside the group are merged into a single pass.
-- Under `'none'`, each effect inside the group gets its own pass.
+- Under `'auto'` (the default), contiguous compatible `Effect` children inside the group are merged into shared passes, splitting automatically around convolution, `mainUv`, and `DepthCopyPass` boundaries.
+- Under `'all'`, contiguous `Effect` children inside the group are merged into a shared `EffectPass`, while `DepthCopyPass` children (`NgtpDepthPicking`, `NgtpAutofocus`) remain standalone passes that split surrounding effects.
+- Under `'none'`, each `Effect` and `DepthCopyPass` child inside the group gets its own pass.
 - The group's passes are mounted at the group's exact template position inside `<ngtp-effect-composer>` and are never merged with sibling effects outside the group, so toggling `[enabled]` only affects the group's children.
 
 ## Terminal `CopyPass` Fallback
 
-Each pass created by `NgtpEffectGroup` is registered as a toggleable pass on `NgtpEffectComposer`. When a group's pass is the last pass in the composer and `autoRenderToScreen` is `true`:
+Each `EffectPass` created by `NgtpEffectGroup` is registered as a toggleable pass on `NgtpEffectComposer`. When a group's pass is the last pass in the composer and `autoRenderToScreen` is `true`:
 
-- While `[enabled]` is `true`, the terminal pass renders directly to screen and the composer's trailing `CopyPass` remains disabled.
-- When `[enabled]` is `false`, `NgtpEffectComposer` automatically enables the trailing `CopyPass` so upstream render output still presents to screen instead of rendering a blank frame.
+- If the terminal pass is an `EffectPass`, it renders directly to screen while `[enabled]` is `true` (with the trailing `CopyPass` disabled), and `NgtpEffectComposer` automatically enables the trailing `CopyPass` when `[enabled]` is `false` so upstream render output never blanks.
+- If the terminal pass is a `DepthCopyPass` (such as a trailing `<ngtp-depth-picking />`), the composer keeps the trailing `CopyPass` enabled even while `[enabled]` is `true` because depth copy passes do not present color output directly to screen.

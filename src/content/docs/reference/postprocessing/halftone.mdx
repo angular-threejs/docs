@@ -1,0 +1,85 @@
+---
+title: NgtpHalftone
+description: Stylized rotated RGB halftone print effect
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import Halftone, { content, sceneGraphContent } from '@postprocessing/halftone/halftone?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<Halftone client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpHalftone` (`ngtp-halftone`) renders the scene using a rotated RGB halftone grid (`HalftoneEffect`), producing a comic-book or screen-print aesthetic.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { HalftoneShape, NgtpEffectComposer, NgtpHalftone } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-halftone
+				[options]="{
+					shape: HalftoneShape.Dot,
+					radius: 4,
+					scatter: 0.1,
+					greyscale: false,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpHalftone],
+})
+export class SceneGraph {
+	protected readonly HalftoneShape = HalftoneShape;
+}
+```
+
+## Options
+
+`NgtpHalftone` accepts `[options]` typed as `NgtpHalftoneOptions`:
+
+| Property    | Type            | Default              | Description                                   |
+| ----------- | --------------- | -------------------- | --------------------------------------------- |
+| `shape`     | `HalftoneShape` | `HalftoneShape.Dot`  | Dot shape                                     |
+| `radius`    | `number`        | `4`                  | Dot grid spacing and maximum dot radius in px |
+| `rotateR`   | `number`        | `Math.PI / 12`       | Rotation of the red channel grid in radians   |
+| `rotateG`   | `number`        | `(Math.PI / 12) * 2` | Rotation of the green channel grid in radians |
+| `rotateB`   | `number`        | `(Math.PI / 12) * 3` | Rotation of the blue channel grid in radians  |
+| `scatter`   | `number`        | `0`                  | Random dot offset (`0` to `1`)                |
+| `greyscale` | `boolean`       | `false`              | Renders the halftone pattern in greyscale     |
+
+### `HalftoneShape`
+
+| Member                  | Value |
+| ----------------------- | ----- |
+| `HalftoneShape.Dot`     | `1`   |
+| `HalftoneShape.Ellipse` | `2`   |
+| `HalftoneShape.Line`    | `3`   |
+| `HalftoneShape.Square`  | `4`   |
+
+## Pass Merging & Convolution
+
+`HalftoneEffect` is exported from `angular-three-postprocessing` and declares `EffectAttribute.CONVOLUTION`. Under `NgtpEffectComposer`'s default `mergeMode: 'auto'`, it automatically triggers a pass split when combined with other convolution or `mainUv` effects.
+
+## Blending & Effect Reference
+
+`NgtpHalftone` hosts the `NgtpEffect` directive and exposes `effectRef`:
+
+- `[blendFunction]` — overrides the effect's `BlendFunction` (defaults to `BlendFunction.NORMAL`)
+- `[opacity]` — adjusts the effect's blend opacity (`0` to `1`)
+- `effectRef` — signal containing `ElementRef<HalftoneEffect> | undefined`

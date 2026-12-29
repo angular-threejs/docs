@@ -1,0 +1,67 @@
+---
+title: NgtpLinocut
+description: Stylized monochrome linocut print post-processing effect
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import Linocut, { content, sceneGraphContent } from '@postprocessing/linocut/linocut?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<Linocut client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpLinocut` (`ngtp-linocut`) renders the scene as a stylized monochrome linocut print (`LinocutEffect`) with configurable line scale, swirl center, rotation, and threshold noise.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer, NgtpLinocut } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-linocut
+				[options]="{
+					scale: 0.85,
+					noiseScale: 0.15,
+					center: [0.5, 0.5],
+					rotation: 0.25,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpLinocut],
+})
+export class SceneGraph {}
+```
+
+## Options
+
+`NgtpLinocut` accepts `[options]` typed as `NgtpLinocutOptions`:
+
+| Property     | Type         | Default      | Description                                            |
+| ------------ | ------------ | ------------ | ------------------------------------------------------ |
+| `scale`      | `number`     | `0.85`       | Line width and swirl amount (`0` to `1`)               |
+| `noiseScale` | `number`     | `0`          | Noise added before thresholding (`0` to `1`)           |
+| `center`     | `NgtVector2` | `[0.5, 0.5]` | Center of the line pattern in normalized screen coords |
+| `rotation`   | `number`     | `0`          | Rotation of the line pattern in radians                |
+
+## Blending & Effect Reference
+
+`LinocutEffect` is exported from `angular-three-postprocessing`. `NgtpLinocut` hosts the `NgtpEffect` directive and exposes `effectRef`:
+
+- `[blendFunction]` — overrides the effect's `BlendFunction` (defaults to `BlendFunction.NORMAL`)
+- `[opacity]` — adjusts the effect's blend opacity (`0` to `1`)
+- `effectRef` — signal containing `ElementRef<LinocutEffect> | undefined`

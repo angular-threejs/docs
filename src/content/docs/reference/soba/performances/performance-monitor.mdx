@@ -1,0 +1,18 @@
+---
+title: NgtsPerformanceMonitor
+description: angular-three-soba/performances NgtsPerformanceMonitor API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import PerformanceMonitor, {
+	content,
+	sceneGraphContent,
+} from '@soba/performances/performance-monitor/performance-monitor?includeContent';
+
+<ReferenceWrapper
+	path="soba/performances/performance-monitor"
+	demoContent={content}
+	demoSceneGraphContent={sceneGraphContent}
+>
+	<PerformanceMonitor client:only />
+</ReferenceWrapper>

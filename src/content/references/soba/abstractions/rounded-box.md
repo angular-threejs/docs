@@ -40,6 +40,8 @@ options:
 
 `NgtsRoundedBox` is a port of [Drei's RoundedBox](https://drei.docs.pmnd.rs/shapes/rounded-box) which renders a box with rounded edges. Creates smooth, beveled corners on all edges of the box.
 
+If you only need the standalone geometry (for example, to attach to `<ngt-instanced-mesh>` or a custom mesh), see [`NgtsRoundedBoxGeometry`](/reference/soba/abstractions/rounded-box-geometry/).
+
 ### Usage
 
 ```angular-ts
@@ -48,7 +50,7 @@ import { NgtsRoundedBox } from 'angular-three-soba/abstractions';
 
 ```angular-html
 <ngts-rounded-box [options]="{ width: 2, height: 1, depth: 1, radius: 0.1 }">
-    <ngt-mesh-standard-material color="orange" />
+	<ngt-mesh-standard-material color="orange" />
 </ngts-rounded-box>
 ```
 
@@ -58,6 +60,6 @@ import { NgtsRoundedBox } from 'angular-three-soba/abstractions';
 
 ```angular-html
 <ngts-rounded-box [options]="{ width: 1.5, height: 1.5, depth: 1.5, radius: 0.2, smoothness: 8 }">
-    <ngt-mesh-physical-material [metalness]="0.5" [roughness]="0.3" color="gold" />
+	<ngt-mesh-physical-material [metalness]="0.5" [roughness]="0.3" color="gold" />
 </ngts-rounded-box>
 ```

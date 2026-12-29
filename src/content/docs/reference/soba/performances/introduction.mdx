@@ -4,3 +4,33 @@ description: angular-three-soba/performances introduction
 ---
 
 `angular-three-soba/performances` contains abstractions and utilities for THREE.js performance optimizations.
+
+## Peer Dependencies
+
+| Package          | Required By |
+| ---------------- | ----------- |
+| `three-mesh-bvh` | `NgtsBVH`   |
+
+```bash
+npm install three-mesh-bvh
+# yarn add three-mesh-bvh
+# pnpm add three-mesh-bvh
+```
+
+## Adaptive Performance & Monitoring
+
+- [NgtsPerformanceMonitor](/reference/soba/performances/performance-monitor/) - Monitor rolling frame rates and react to performance incline, decline, and fallback events
+- [NgtsAdaptiveDpr](/reference/soba/performances/adaptive-dpr/) - Dynamically scale device pixel ratio during performance regressions
+- [NgtsAdaptiveEvents](/reference/soba/performances/adaptive-events/) - Temporarily disable pointer events during performance regressions
+
+## Raycasting & Level of Detail
+
+- [NgtsBVH](/reference/soba/performances/bvh/) - Accelerate mesh raycasting using bounding volume hierarchies (`three-mesh-bvh`)
+- [meshBounds](/reference/soba/performances/mesh-bounds/) - Lightweight raycast function testing against a mesh's bounding sphere
+- [NgtsDetailed](/reference/soba/performances/detailed/) - Level-of-detail (LOD) wrapper switching child meshes based on camera distance
+
+## Instancing & Batching
+
+- [NgtsInstances](/reference/soba/performances/instances/) - Declarative instanced meshes using `NgtsInstances` and `NgtsInstance`
+- [NgtsPoints](/reference/soba/performances/points/) - Declarative point clouds using `NgtsPointsInstances`, `NgtsPointsBuffer`, and `NgtsPoint`
+- [NgtsSegments](/reference/soba/performances/segments/) - Declarative batched line segments using `NgtsSegments` and `NgtsSegment`

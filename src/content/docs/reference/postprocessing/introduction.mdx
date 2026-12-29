@@ -14,6 +14,8 @@ import PeerDeps from '@ui/peer-deps.astro';
 ## Installation
 
 > Starting in 5.2.0, required peer dependencies include `@angular/core` (`>=22.3.2 <23.0.0`), `angular-three` (`>=5.0.0 <6.0.0`), `ngxtension` (`>=3.0.0`), `three` (`>=0.157.0 <0.188.0`), `postprocessing` (`^6.0.0`), `three-stdlib` (`^2.0.0`), and `maath` (`>=0.10.0 <0.11.0`).
+>
+> Starting in 5.4.0, `angular-three-postprocessing` requires `postprocessing` `>=6.36.0 <7.0.0`.
 
 ```bash
 npm install angular-three-postprocessing postprocessing three-stdlib maath
@@ -86,39 +88,49 @@ The `NgtpEffectComposer` accepts the following options:
 
 Wrap one or more effects in `<ngtp-effect-group [enabled]="...">` to toggle their passes at runtime without rebuilding composer passes or recompiling shaders. When a group is the terminal pass and `autoRenderToScreen` is `true`, the composer manages a trailing `CopyPass` fallback so disabling the group never blanks the screen. See [NgtpEffectGroup](/reference/postprocessing/effect-group/) for details and a live demo.
 
+## Depth Picking (`NgtpDepthPicking`)
+
+Mount `<ngtp-depth-picking />` inside `<ngtp-effect-composer>` (or `<ngtp-effect-group>`) for GPU depth readback via `readDepth()` and world-space unprojection via `pickWorldPosition()`. See [NgtpDepthPicking](/reference/postprocessing/depth-picking/) for details and a live demo.
+
 ## Available Effects
 
-| Effect                    | Selector                    | Description                           |
-| ------------------------- | --------------------------- | ------------------------------------- |
-| `NgtpASCII`               | `ngtp-ascii`                | ASCII art effect                      |
-| `NgtpBloom`               | `ngtp-bloom`                | Bloom/glow effect                     |
-| `NgtpBrightnessContrast`  | `ngtp-brightness-contrast`  | Brightness and contrast adjustment    |
-| `NgtpChromaticAberration` | `ngtp-chromatic-aberration` | Chromatic aberration effect           |
-| `NgtpColorAverage`        | `ngtp-color-average`        | Color averaging effect                |
-| `NgtpColorDepth`          | `ngtp-color-depth`          | Color depth reduction                 |
-| `NgtpDepth`               | `ngtp-depth`                | Depth visualization                   |
-| `NgtpDepthOfField`        | `ngtp-depth-of-field`       | Depth of field effect                 |
-| `NgtpDotScreen`           | `ngtp-dot-screen`           | Dot screen effect                     |
-| `NgtpFXAA`                | `ngtp-fxaa`                 | Fast approximate anti-aliasing        |
-| `NgtpGlitch`              | `ngtp-glitch`               | Glitch effect                         |
-| `NgtpGodRays`             | `ngtp-god-rays`             | God rays/light shafts                 |
-| `NgtpGrid`                | `ngtp-grid`                 | Grid overlay                          |
-| `NgtpHueSaturation`       | `ngtp-hue-saturation`       | Hue and saturation adjustment         |
-| `NgtpLensFlare`           | `ngtp-lens-flare`           | Lens flare effect                     |
-| `NgtpLUT`                 | `ngtp-lut`                  | LUT color grading                     |
-| `NgtpNoise`               | `ngtp-noise`                | Noise effect                          |
-| `NgtpOutline`             | `ngtp-outline`              | Outline effect                        |
-| `NgtpPixelation`          | `ngtp-pixelation`           | Pixelation effect                     |
-| `NgtpScanline`            | `ngtp-scanline`             | Scanline effect                       |
-| `NgtpSelectiveBloom`      | `ngtp-selective-bloom`      | Selective bloom on specific objects   |
-| `NgtpSepia`               | `ngtp-sepia`                | Sepia tone effect                     |
-| `NgtpShockWave`           | `ngtp-shock-wave`           | Shock wave distortion                 |
-| `NgtpSMAA`                | `ngtp-smaa`                 | Subpixel morphological anti-aliasing  |
-| `NgtpTiltShift`           | `ngtp-tilt-shift`           | Tilt-shift blur                       |
-| `NgtpTiltShift2`          | `ngtp-tilt-shift2`          | Alternative tilt-shift implementation |
-| `NgtpToneMapping`         | `ngtp-tone-mapping`         | Tone mapping                          |
-| `NgtpVignette`            | `ngtp-vignette`             | Vignette darkening                    |
-| `NgtpWater`               | `ngtp-water`                | Water effect                          |
+| Effect                    | Selector                    | Description                                             |
+| ------------------------- | --------------------------- | ------------------------------------------------------- |
+| `NgtpASCII`               | `ngtp-ascii`                | ASCII art effect                                        |
+| `NgtpAutofocus`           | `ngtp-autofocus`            | Automatic depth-of-field focusing via GPU depth picking |
+| `NgtpBloom`               | `ngtp-bloom`                | Bloom/glow effect                                       |
+| `NgtpBrightnessContrast`  | `ngtp-brightness-contrast`  | Brightness and contrast adjustment                      |
+| `NgtpChromaticAberration` | `ngtp-chromatic-aberration` | Chromatic aberration effect                             |
+| `NgtpColorAverage`        | `ngtp-color-average`        | Color averaging effect                                  |
+| `NgtpColorDepth`          | `ngtp-color-depth`          | Color depth reduction                                   |
+| `NgtpDepth`               | `ngtp-depth`                | Depth visualization                                     |
+| `NgtpDepthOfField`        | `ngtp-depth-of-field`       | Depth of field effect                                   |
+| `NgtpDotScreen`           | `ngtp-dot-screen`           | Dot screen effect                                       |
+| `NgtpFXAA`                | `ngtp-fxaa`                 | Fast approximate anti-aliasing                          |
+| `NgtpGlitch`              | `ngtp-glitch`               | Glitch effect                                           |
+| `NgtpGodRays`             | `ngtp-god-rays`             | God rays/light shafts                                   |
+| `NgtpGrid`                | `ngtp-grid`                 | Grid overlay                                            |
+| `NgtpHalftone`            | `ngtp-halftone`             | Stylized RGB halftone print effect                      |
+| `NgtpHueSaturation`       | `ngtp-hue-saturation`       | Hue and saturation adjustment                           |
+| `NgtpKuwahara`            | `ngtp-kuwahara`             | Anisotropic painterly Kuwahara filter                   |
+| `NgtpLensDistortion`      | `ngtp-lens-distortion`      | Radial barrel/pincushion lens distortion                |
+| `NgtpLensFlare`           | `ngtp-lens-flare`           | Lens flare effect                                       |
+| `NgtpLinocut`             | `ngtp-linocut`              | Stylized monochrome linocut print effect                |
+| `NgtpLUT`                 | `ngtp-lut`                  | LUT color grading                                       |
+| `NgtpNoise`               | `ngtp-noise`                | Noise effect                                            |
+| `NgtpOutline`             | `ngtp-outline`              | Outline effect                                          |
+| `NgtpPixelation`          | `ngtp-pixelation`           | Pixelation effect                                       |
+| `NgtpScanline`            | `ngtp-scanline`             | Scanline effect                                         |
+| `NgtpSelectiveBloom`      | `ngtp-selective-bloom`      | Selective bloom on specific objects                     |
+| `NgtpSepia`               | `ngtp-sepia`                | Sepia tone effect                                       |
+| `NgtpSharpness`           | `ngtp-sharpness`            | Laplacian sharpening convolution filter                 |
+| `NgtpShockWave`           | `ngtp-shock-wave`           | Shock wave distortion                                   |
+| `NgtpSMAA`                | `ngtp-smaa`                 | Subpixel morphological anti-aliasing                    |
+| `NgtpTiltShift`           | `ngtp-tilt-shift`           | Tilt-shift blur                                         |
+| `NgtpTiltShift2`          | `ngtp-tilt-shift2`          | Alternative tilt-shift implementation                   |
+| `NgtpToneMapping`         | `ngtp-tone-mapping`         | Tone mapping                                            |
+| `NgtpVignette`            | `ngtp-vignette`             | Vignette darkening                                      |
+| `NgtpWater`               | `ngtp-water`                | Water effect                                            |
 
 ## N8AO (Ambient Occlusion)
 

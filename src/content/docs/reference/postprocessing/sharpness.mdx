@@ -1,0 +1,62 @@
+---
+title: NgtpSharpness
+description: Laplacian sharpening convolution post-processing effect
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import Sharpness, { content, sceneGraphContent } from '@postprocessing/sharpness/sharpness?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<Sharpness client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpSharpness` (`ngtp-sharpness`) applies a Laplacian sharpening convolution filter (`SharpnessEffect`) to enhance edge contrast across the rendered scene.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { NgtpEffectComposer, NgtpSharpness } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-sharpness [options]="{ sharpness: 1, radius: 1 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSharpness],
+})
+export class SceneGraph {}
+```
+
+## Options
+
+`NgtpSharpness` accepts `[options]` typed as `NgtpSharpnessOptions`:
+
+| Property    | Type     | Default | Description                                                                    |
+| ----------- | -------- | ------- | ------------------------------------------------------------------------------ |
+| `sharpness` | `number` | `1`     | Sharpening strength (`0` disables it; `1` applies the classic `5 / -1` kernel) |
+| `radius`    | `number` | `1`     | Distance to the sampled neighboring pixels                                     |
+
+## Pass Merging & Convolution
+
+`SharpnessEffect` is exported from `angular-three-postprocessing` and declares `EffectAttribute.CONVOLUTION`. Under `NgtpEffectComposer`'s default `mergeMode: 'auto'`, it automatically starts a separate `EffectPass` when placed adjacent to another convolution effect or an effect whose shader uses `mainUv`.
+
+## Blending & Effect Reference
+
+`NgtpSharpness` hosts the `NgtpEffect` directive and exposes `effectRef`:
+
+- `[blendFunction]` — overrides the effect's `BlendFunction` (defaults to `BlendFunction.NORMAL`)
+- `[opacity]` — adjusts the effect's blend opacity (`0` to `1`)
+- `effectRef` — signal containing `ElementRef<SharpnessEffect> | undefined`

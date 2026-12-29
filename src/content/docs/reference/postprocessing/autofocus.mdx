@@ -1,0 +1,105 @@
+---
+title: NgtpAutofocus
+description: Automatic depth-of-field focusing using GPU depth picking
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import Autofocus, { content, sceneGraphContent } from '@postprocessing/autofocus/autofocus?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<Autofocus client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpAutofocus` (`ngtp-autofocus`) automatically focuses a `DepthOfFieldEffect` by sampling scene depth through an internal `<ngtp-depth-picking />` pass (or tracking an explicit world-space `target`). It works both directly under `<ngtp-effect-composer>` and inside `<ngtp-effect-group>`.
+
+> `NgtpAutofocus` does **not** host the `NgtpEffect` directive, so it does not expose `[blendFunction]`, `[opacity]`, or `effectRef`. Pass `blendFunction` inside `[options]` (inherited from `DepthOfFieldEffect`) and access the underlying effect through the `dofEffect` signal on `AutofocusApi`.
+
+## Usage
+
+```angular-ts
+import { Component } from '@angular/core';
+import { NgtpAutofocus, NgtpEffectComposer } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-autofocus
+				[options]="{
+					mouse: true,
+					smoothTime: 0.25,
+					focusRange: 2,
+					bokehScale: 5,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpAutofocus],
+})
+export class SceneGraph {}
+```
+
+## Options
+
+`NgtpAutofocus` accepts `[options]` typed as `AutofocusOptions` (`DOFOptions & { target?, mouse?, debug?, manual?, smoothTime? }`):
+
+| Property          | Type            | Default     | Description                                                                                |
+| ----------------- | --------------- | ----------- | ------------------------------------------------------------------------------------------ |
+| `target`          | `NgtVector3`    | `undefined` | Explicit world-space focus target. When provided, bypasses GPU depth picking.              |
+| `mouse`           | `boolean`       | `false`     | When `true`, picks depth at the pointer position instead of screen center `(0, 0)`.        |
+| `debug`           | `number`        | `undefined` | Radius of debug spheres rendered at `hitpoint` and the smoothed DOF `target`.              |
+| `manual`          | `boolean`       | `false`     | Disables automatic per-frame picking and damping; call `update()` manually instead.        |
+| `smoothTime`      | `number`        | `0.25`      | Damping time in seconds for smoothing `dofEffect.target` toward `hitpoint` (`<= 0` snaps). |
+| `focusDistance`   | `number`        | `3`         | Inherited from `DepthOfFieldEffect`: initial focus distance in world units.                |
+| `focusRange`      | `number`        | `2`         | Inherited from `DepthOfFieldEffect`: depth-of-field range in world units.                  |
+| `bokehScale`      | `number`        | `1`         | Inherited from `DepthOfFieldEffect`: scale of the bokeh blur.                              |
+| `blendFunction`   | `BlendFunction` | `undefined` | Inherited from `DepthOfFieldEffect`: blend function for the depth-of-field effect.         |
+| `resolutionScale` | `number`        | `0.5`       | Inherited from `DepthOfFieldEffect`: resolution scaling factor for the bokeh pass.         |
+
+## Imperative API (`AutofocusApi`)
+
+`NgtpAutofocus` implements `AutofocusApi`, which you can query with `viewChild(NgtpAutofocus)` for manual orchestration:
+
+| Member                                           | Type                         | Description                                                                                                                                            |
+| ------------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `hitpoint`                                       | `readonly THREE.Vector3`     | Latest picked (or explicit) world-space focus point.                                                                                                   |
+| `dofEffect`                                      | `Signal<DepthOfFieldEffect>` | Signal containing the underlying `DepthOfFieldEffect` instance.                                                                                        |
+| `update(delta?: number, updateTarget?: boolean)` | `Promise<void>`              | Samples depth (or reads `target`) to refresh `hitpoint` and optionally applies it to `dofEffect.target` (defaults `delta = 0`, `updateTarget = true`). |
+
+### Example: Manual Focus Trigger
+
+```angular-ts
+import { Component, viewChild } from '@angular/core';
+import { NgtpAutofocus, NgtpEffectComposer } from 'angular-three-postprocessing';
+
+@Component({
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-autofocus [options]="{ manual: true, mouse: true, bokehScale: 6 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpAutofocus],
+})
+export class SceneGraph {
+	private autofocusRef = viewChild.required(NgtpAutofocus);
+
+	async focusUnderPointer() {
+		// sample hitpoint and snap dof target immediately
+		await this.autofocusRef().update(0, true);
+	}
+}
+```
+
+## Default `maskFunction` (Blur-Bleed Fix)
+
+Matching `NgtpDepthOfField`, `NgtpAutofocus` sets `dofEffect.maskFunction = MaskFunction.MULTIPLY_RGB_SET_ALPHA` on the underlying `DepthOfFieldEffect` instance to prevent sharp in-focus foreground shapes from bleeding through blurred regions.

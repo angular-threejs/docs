@@ -129,6 +129,10 @@ Listen to physics events on rigid bodies:
 | `sleep`             | `void`                         | Body went to sleep          |
 | `wake`              | `void`                         | Body woke up                |
 
+:::note
+Starting in `5.4.0`, contact pairs emit only `collisionExit` and sensor intersections emit only `intersectionExit` (on both collider and rigid-body listeners), with unmatched exits ignored.
+:::
+
 ### Collision Payload
 
 ```ts

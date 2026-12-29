@@ -1,0 +1,11 @@
+---
+title: NgtsScreenSizer
+description: angular-three-soba/abstractions NgtsScreenSizer API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import ScreenSizer, { content, sceneGraphContent } from '@soba/abstractions/screen-sizer/screen-sizer?includeContent';
+
+<ReferenceWrapper path="soba/abstractions/screen-sizer" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<ScreenSizer client:only />
+</ReferenceWrapper>

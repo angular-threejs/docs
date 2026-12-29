@@ -1,0 +1,18 @@
+---
+title: NgtsPresentationControls
+description: angular-three-soba/controls NgtsPresentationControls API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import PresentationControls, {
+	content,
+	sceneGraphContent,
+} from '@soba/controls/presentation-controls/presentation-controls?includeContent';
+
+<ReferenceWrapper
+	path="soba/controls/presentation-controls"
+	demoContent={content}
+	demoSceneGraphContent={sceneGraphContent}
+>
+	<PresentationControls client:only />
+</ReferenceWrapper>

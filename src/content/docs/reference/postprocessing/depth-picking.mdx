@@ -1,0 +1,100 @@
+---
+title: NgtpDepthPicking
+description: GPU depth readback and world-space unprojection pass
+---
+
+import { Tabs, TabItem, Code } from '@astrojs/starlight/components';
+import DemoWrapper from '@ui/demo-wrapper.astro';
+import DepthPicking, { content, sceneGraphContent } from '@postprocessing/depth-picking/depth-picking?includeContent';
+
+<Tabs>
+	<TabItem label="Preview">
+		<DemoWrapper>
+			<DepthPicking client:only />
+		</DemoWrapper>
+	</TabItem>
+	<TabItem label="canvas.ts">
+		<Code code={content} lang="angular-ts" />
+	</TabItem>
+	<TabItem label="scene-graph.ts">
+		<Code code={sceneGraphContent} lang="angular-ts" />
+	</TabItem>
+</Tabs>
+
+`NgtpDepthPicking` (`ngtp-depth-picking`) mounts a managed `DepthPickingPass` for GPU depth readback and world-space unprojection. It is supported directly under `<ngtp-effect-composer>` as well as inside `<ngtp-effect-group>`.
+
+## Usage
+
+```angular-ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA, viewChild } from '@angular/core';
+import { type NgtThreeEvent } from 'angular-three';
+import { NgtpDepthPicking, NgtpEffectComposer } from 'angular-three-postprocessing';
+import { DepthCopyMode } from 'postprocessing';
+
+@Component({
+	template: `
+		<ngt-mesh (click)="onMeshClick($event)">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="hotpink" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-depth-picking [options]="{ mode: DepthCopyMode.SINGLE }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpDepthPicking],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
+export class SceneGraph {
+	protected readonly DepthCopyMode = DepthCopyMode;
+	private depthPickingRef = viewChild.required(NgtpDepthPicking);
+
+	async onMeshClick(event: NgtThreeEvent<MouseEvent>) {
+		const { x, y } = event.pointer;
+		const depthPicking = this.depthPickingRef();
+		const [depth, worldPosition] = await Promise.all([
+			depthPicking.readDepth([x, y]),
+			depthPicking.pickWorldPosition(x, y),
+		]);
+		console.log({ depth, worldPosition });
+	}
+}
+```
+
+## Options
+
+`NgtpDepthPicking` accepts `[options]` typed as `NgtpDepthPickingOptions`:
+
+| Property       | Type                                                              | Default                  | Description                                                      |
+| -------------- | ----------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------- |
+| `depthPacking` | `typeof THREE.RGBADepthPacking \| typeof THREE.BasicDepthPacking` | `THREE.RGBADepthPacking` | Output depth packing strategy (`NgtpDepthPickingPacking`)        |
+| `mode`         | `DepthCopyMode`                                                   | `DepthCopyMode.SINGLE`   | Depth copy mode (`DepthCopyMode.SINGLE` or `DepthCopyMode.FULL`) |
+
+## Public Methods
+
+| Method                                        | Return Type                       | Description                                                                                                                                              |
+| --------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `readDepth(ndc: NgtVector2 \| THREE.Vector3)` | `Promise<number \| null>`         | Reads the normalized depth value (`[0, 1]`) at the given NDC coordinates on the next rendered frame. Returns `null` if invalid, superseded, or canceled. |
+| `pickWorldPosition(x: number, y: number)`     | `Promise<THREE.Vector3 \| false>` | Reads depth at the given NDC `(x, y)` coordinates and unprojects it into world space. Returns `false` on background/far-plane misses or cancellation.    |
+
+## Background & Far-Plane Misses
+
+`pickWorldPosition(x, y)` assumes standard WebGL `[0, 1]` depth encoding and converts the read depth to `ndcZ = depth * 2 - 1` before unprojecting with the active composer camera:
+
+- When picking empty background at the far plane (`1 - ndcZ <= 1e-7`), `pickWorldPosition()` resolves to `false` rather than returning a point on the far clip plane.
+- `readDepth()` still resolves with the raw normalized depth value (`[0, 1]`) for valid NDC coordinates in `[-1, 1]`, and resolves to `null` for non-finite or out-of-range coordinates.
+
+## Request Queueing & Cancellation
+
+Depth readbacks are scheduled for the next rendered frame and automatically invalidate the frameloop when needed:
+
+- Calling `readDepth()` and/or `pickWorldPosition()` with identical NDC coordinates before the pending frame renders shares the same underlying GPU depth readback.
+- If a newer request arrives for different coordinates while one is in flight, it is queued and supersedes any previously queued request (resolving the superseded promise to `null` / `false`).
+- Pending readbacks are automatically canceled (resolving `readDepth()` to `null` and `pickWorldPosition()` to `false`) whenever:
+    - `<ngtp-effect-composer>` is disabled (`enabled: false`) or rebuilt
+    - A parent `<ngtp-effect-group>` sets `[enabled]="false"`
+    - `NgtpDepthPicking` is destroyed or its pass options change and recreate the underlying pass
+
+## `DepthCopyMode.FULL` Texel Clamping
+
+When `options.mode` is set to `DepthCopyMode.FULL`, the managed pass clamps `texelPosition` to integer pixel coordinates within `[0, width - 1]` and `[0, height - 1]` of the render target before copying, preventing out-of-bounds edge sampling at NDC extremes (`-1` or `1`).

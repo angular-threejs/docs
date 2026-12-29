@@ -9,10 +9,10 @@ description: angular-three-soba/shaders introduction
 
 | Package           | Required By                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------------------- |
-| `@pmndrs/vanilla` | `shaderMaterial`                                                                               |
+| `@pmndrs/vanilla` | `shaderMaterial`, `ImageMaterial`                                                              |
 | `three-mesh-bvh`  | `MeshRefractionMaterial` (statically imported by the `angular-three-soba/shaders` entry point) |
 
-While `shaderMaterial` only uses `@pmndrs/vanilla` at runtime, the published `angular-three-soba/shaders` entry point statically imports `three-mesh-bvh` (via `MeshRefractionMaterial`), so bundlers resolving the entry point require both `@pmndrs/vanilla` and `three-mesh-bvh` to be installed.
+While `shaderMaterial` and `ImageMaterial` only use `@pmndrs/vanilla` at runtime, the published `angular-three-soba/shaders` entry point statically imports `three-mesh-bvh` (via `MeshRefractionMaterial`), so bundlers resolving the entry point require both `@pmndrs/vanilla` and `three-mesh-bvh` to be installed.
 
 ```bash
 npm install @pmndrs/vanilla three-mesh-bvh
@@ -28,6 +28,7 @@ npm install @pmndrs/vanilla three-mesh-bvh
 
 These shader material classes are exported for direct use with `extend(...)` when you prefer raw Three.js materials over the higher-level `angular-three-soba/materials` and `angular-three-soba/abstractions` components:
 
+- [ImageMaterial](/reference/soba/shaders/image-material/) - Cover-fitted image shader material with tinting, zoom, grayscale, opacity, and anti-aliased rounded corners
 - `GridMaterial` - Infinite shader-based grid material with customizable cells, sections, and distance fading
 - `MeshRefractionMaterial` - BVH-accelerated refraction material with chromatic aberration and Fresnel reflections (requires `three-mesh-bvh`)
 - `PointMaterial` - Anti-aliased circular point material extending `THREE.PointsMaterial`

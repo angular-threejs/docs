@@ -1,0 +1,18 @@
+---
+title: NgtsRoundedBoxGeometry
+description: angular-three-soba/abstractions NgtsRoundedBoxGeometry API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import RoundedBoxGeometry, {
+	content,
+	sceneGraphContent,
+} from '@soba/abstractions/rounded-box-geometry/rounded-box-geometry?includeContent';
+
+<ReferenceWrapper
+	path="soba/abstractions/rounded-box-geometry"
+	demoContent={content}
+	demoSceneGraphContent={sceneGraphContent}
+>
+	<RoundedBoxGeometry client:only />
+</ReferenceWrapper>

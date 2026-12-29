@@ -275,6 +275,30 @@ export function ngtSidebar() {
 								slug: 'reference/soba/abstractions/rounded-box',
 							},
 							{
+								label: 'NgtsRoundedBoxGeometry',
+								slug: 'reference/soba/abstractions/rounded-box-geometry',
+							},
+							{
+								label: 'NgtsImage',
+								slug: 'reference/soba/abstractions/image',
+							},
+							{
+								label: 'NgtsClone',
+								slug: 'reference/soba/abstractions/clone',
+							},
+							{
+								label: 'NgtsScreenSpace',
+								slug: 'reference/soba/abstractions/screen-space',
+							},
+							{
+								label: 'NgtsScreenSizer',
+								slug: 'reference/soba/abstractions/screen-sizer',
+							},
+							{
+								label: 'NgtsScreenQuad',
+								slug: 'reference/soba/abstractions/screen-quad',
+							},
+							{
 								label: 'NgtsGrid',
 								slug: 'reference/soba/abstractions/grid',
 							},
@@ -363,6 +387,10 @@ export function ngtSidebar() {
 							{
 								label: 'NgtsPointerLockControls',
 								slug: 'reference/soba/controls/pointer-lock-controls',
+							},
+							{
+								label: 'NgtsPresentationControls',
+								slug: 'reference/soba/controls/presentation-controls',
 							},
 							{
 								label: 'NgtsScrollControls',
@@ -520,6 +548,14 @@ export function ngtSidebar() {
 								label: 'NgtsBakeShadows',
 								slug: 'reference/soba/misc/bake-shadows',
 							},
+							{
+								label: 'aspect',
+								slug: 'reference/soba/misc/aspect',
+							},
+							{
+								label: 'cursor',
+								slug: 'reference/soba/misc/cursor',
+							},
 						],
 					},
 					{
@@ -557,6 +593,14 @@ export function ngtSidebar() {
 								label: 'NgtsPoints',
 								slug: 'reference/soba/performances/points',
 							},
+							{
+								label: 'NgtsPerformanceMonitor',
+								slug: 'reference/soba/performances/performance-monitor',
+							},
+							{
+								label: 'meshBounds',
+								slug: 'reference/soba/performances/mesh-bounds',
+							},
 						],
 					},
 					{
@@ -569,6 +613,10 @@ export function ngtSidebar() {
 							{
 								label: 'shaderMaterial',
 								slug: 'reference/soba/shaders/shader-material',
+							},
+							{
+								label: 'ImageMaterial',
+								slug: 'reference/soba/shaders/image-material',
 							},
 						],
 					},
@@ -667,6 +715,14 @@ export function ngtSidebar() {
 								label: 'NgtsBackdrop',
 								slug: 'reference/soba/staging/backdrop',
 							},
+							{
+								label: 'NgtsHUD',
+								slug: 'reference/soba/staging/hud',
+							},
+							{
+								label: 'NgtsResize',
+								slug: 'reference/soba/staging/resize',
+							},
 						],
 					},
 				],
@@ -688,8 +744,16 @@ export function ngtSidebar() {
 								slug: 'reference/postprocessing/effect-group',
 							},
 							{
+								label: 'NgtpDepthPicking',
+								slug: 'reference/postprocessing/depth-picking',
+							},
+							{
 								label: 'NgtpASCII',
 								slug: 'reference/postprocessing/ascii',
+							},
+							{
+								label: 'NgtpAutofocus',
+								slug: 'reference/postprocessing/autofocus',
 							},
 							{
 								label: 'NgtpBloom',
@@ -740,12 +804,28 @@ export function ngtSidebar() {
 								slug: 'reference/postprocessing/grid',
 							},
 							{
+								label: 'NgtpHalftone',
+								slug: 'reference/postprocessing/halftone',
+							},
+							{
 								label: 'NgtpHueSaturation',
 								slug: 'reference/postprocessing/hue-saturation',
 							},
 							{
+								label: 'NgtpKuwahara',
+								slug: 'reference/postprocessing/kuwahara',
+							},
+							{
+								label: 'NgtpLensDistortion',
+								slug: 'reference/postprocessing/lens-distortion',
+							},
+							{
 								label: 'NgtpLensFlare',
 								slug: 'reference/postprocessing/lens-flare',
+							},
+							{
+								label: 'NgtpLinocut',
+								slug: 'reference/postprocessing/linocut',
 							},
 							{
 								label: 'NgtpLUT',
@@ -774,6 +854,10 @@ export function ngtSidebar() {
 							{
 								label: 'NgtpSepia',
 								slug: 'reference/postprocessing/sepia',
+							},
+							{
+								label: 'NgtpSharpness',
+								slug: 'reference/postprocessing/sharpness',
 							},
 							{
 								label: 'NgtpShockWave',
