@@ -61,7 +61,7 @@ pre,
 /* --------------------------------------------------------------------------
    3. Landing Studio Graphite Backdrop & Header
    -------------------------------------------------------------------------- */
-.header {
+header.header {
 	border-bottom: 1px solid var(--ngt-border-subtle);
 	background-color: var(--ngt-nav-bg-translucent);
 	-webkit-backdrop-filter: blur(12px);
