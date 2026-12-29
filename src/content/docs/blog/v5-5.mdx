@@ -1,6 +1,6 @@
 ---
 title: Angular Three 5.5.0
-excerpt: Everything shipped in Angular Three 5.0 through 5.5 — library builder migration, peer alignment, Core selection parity, Soba wrappers/ergonomics/loaders, Postprocessing hardening and live-mutable props, Rapier fixes, and refreshed docs.
+excerpt: Highlights from Angular Three 5.0 through 5.5 — NgtsSVG & Soba loaders, live-mutable postprocessing & stylized effects, NgtpEffectGroup, GPU depth picking, NgtSelection parity, Soba ergonomics, and more.
 date: 2026-12-29
 authors:
     - chau
@@ -11,152 +11,103 @@ tags:
 featured: true
 ---
 
-Angular Three 5.5.0 is out. Since [Angular Three 5.0 and 5.1](/blog/v5/), we shipped a rapid series of releases (`5.2.0` through `5.5.0`) across Core, Soba, Postprocessing, Rapier, the plugin, and the docs site. Here is the full recap of everything in Angular Three 5 from `5.0.0` through `5.5.0`.
+import BlogDemo from '@ui/blog-demo.astro';
 
-## 5.0.0 to 5.2.0: Foundation & Compatibility
+Angular Three 5.5.0 is out. Since [Angular Three 5.0 and 5.1](/blog/v5/), we shipped four consecutive releases (`5.2.0` through `5.5.0`) across Core, Soba, Postprocessing, Rapier, the plugin, and the docs site. Here are the highlights from `5.0.0` through `5.5.0`—with live previews you can poke at right on the page.
 
-- **Official Angular library builder (`5.0.0`):** All packages moved from `ng-packagr` to `@angular/build:library` with `package.json` exports. Angular Three 5 requires **Angular `>=22.3.2 <23.0.0`** (apps on Angular 20, 21, or earlier Angular 22 versions should stay on `4.3.0`).
-- **Wider Three.js range & projected content fix (`5.1.0` / `5.1.1`):** Supported Three.js revisions widened to `r157–r187`, projected content now survives a receiving `@if` toggle instead of tearing down early, and canvas roots closing before creating a scene skip scene disposal cleanly.
-- **Strict peer dependency alignment (`5.2.0`):** Audited every package for strict `pnpm` installs, widened `n8ao` (`>=1.9.4 <3.0.0`, v1 and v2) and `camera-controls` (`>=2.8.0 <4.0.0`, v2 and v3), aligned `angular-three-plugin` with Nx 24, and added `angular-three-ecctrl` (with automatic sibling installs) to `angular-three-plugin:aux`.
+## `NgtsSVG`, Soba Loaders, and `exportGLTF`
 
-## Core (`5.3.0` & `5.5.0`)
+`angular-three-soba/loaders` picks up seven new asset utilities in `5.5.0`: [`ktx2Resource`](/reference/soba/loaders/ktx2-resource/), [`videoTextureResource`](/reference/soba/loaders/video-texture-resource/) (with `.m3u8` HLS via a consumer-owned `loadHls` loader and optional `hls.js ^1.5.17` peer), [`screenVideoTextureResource`](/reference/soba/loaders/screen-video-texture-resource/), [`webcamVideoTextureResource`](/reference/soba/loaders/webcam-video-texture-resource/), [`cubeTextureResource`](/reference/soba/loaders/cube-texture-resource/), [`svgResource`](/reference/soba/loaders/svg-resource/), and [`exportGLTF`](/reference/soba/loaders/export-gltf/).
 
-### `*parent` + `*args` composition and `NgtPortal` (`5.3.0`)
+On the abstraction side, [`NgtsSVG`](/reference/soba/abstractions/svg/) (`<ngts-svg>`) turns SVG URLs, inline `{ svg: string }` markup, or pre-parsed `SVGResult` data directly into scene meshes with fill/stroke toggles, opacity overrides, and depth controls. Try the live [Soba Loaders & Assets showcase](https://demo.angularthree.org/soba/loaders-and-assets).
 
-- Composing [`*parent`](/reference/core/parent/) with `*args` now preserves both across signal updates and `@if` toggles without leaking directives to siblings or grandchildren.
-- [`NgtPortal`](/reference/core/portal/) preserves parent-owned container stores (such as `store.scene()` and declarative groups) while keeping standalone virtual scenes isolated and stopping `@for` prepends from leaking `portalStore` onto root siblings.
+<BlogDemo demo="svg" hint="Toggle fills, strokes, opacity & depth mode" />
 
-### `NgtSelection` and `[selectExclude]` parity (`5.5.0`)
+```angular-ts
+<ngts-svg [src]="{ svg: emblem }" [options]="{ scale: 0.015, depth: 'offset' }" />
+```
 
-[`NgtSelection`](/reference/core/selection/) (`NgtSelectionApi` + `NgtSelect`) now matches `react-postprocessing`'s selection model:
+## Live-Mutable Postprocessing Props & Stylized Effects
 
-- **Any `Object3D` host:** `[select]` works on `ngt-mesh`, `ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-points`, `ngt-group`, `ngt-primitive`, and custom `extend()`ed classes, collecting any `Mesh`, `Line`, or `Points` (and subclasses) in the subtree.
-- **Subtree opt-out with nested opt-back-in:** Mark an object or group with `selectExclude` to prune it from ancestor `[select]` traversals, and put an explicit `select` on a descendant inside that excluded group to opt it back in.
-- **Ref-counted overlapping claims & disabled-context cleanup:** Overlapping `[select]` directives share ref-counted claims so releasing one never drops another's selection or removes manual `NgtSelectionApi.update()` entries. Toggling `[selection]="false"` hides `selected()` while still cleaning up destroyed or deselected children.
-- **Dev-mode warnings:** Warns once in dev mode when `[select]` / `[selectExclude]` is placed on a non-`Object3D` host or when `[select]` has no ancestor `NgtSelectionApi`.
+Across `5.4.0` and `5.5.0`, `angular-three-postprocessing` added four stylized effects ([`NgtpHalftone`](/reference/postprocessing/halftone/), [`NgtpKuwahara`](/reference/postprocessing/kuwahara/), [`NgtpLinocut`](/reference/postprocessing/linocut/), and [`NgtpSharpness`](/reference/postprocessing/sharpness/)) and made non-structural `[options]` mutate existing `Effect` instances in place—no more recreating effects and rebuilding composer passes every time a slider or signal changes. `NgtpColorAverage` and `NgtpASCII` now host `NgtpEffect`, custom effects expose direct getters/setters (`ASCIIEffect`, `LensFlareEffect`, `RampEffect`, `TiltShift2Effect`, `WaterEffect`), and effects like `FXAA`, `Scanline`, `ToneMapping`, `SMAA`, `LUT`, and `ColorDepth` expose their full live options.
+
+Check out the standalone showcases on `demo.angularthree.org`: [Halftone](https://demo.angularthree.org/postprocessing/halftone), [Kuwahara](https://demo.angularthree.org/postprocessing/kuwahara), [Linocut](https://demo.angularthree.org/postprocessing/linocut), [ShockWave](https://demo.angularthree.org/postprocessing/shockwave), and [Wave 2 Lab](https://demo.angularthree.org/postprocessing/wave-2-lab), or read the [Postprocessing overview](/reference/postprocessing/introduction/).
+
+<BlogDemo demo="halftone" hint="Drag sliders — options mutate the effect in place" />
 
 ```angular-html
-<ngt-group selection>
-	<ngt-group select>
-		<ngt-mesh [position.x]="-1.5">
-			<ngt-box-geometry />
-			<ngt-mesh-standard-material />
-		</ngt-mesh>
+<ngtp-effect-composer>
+	<ngtp-halftone [options]="{ shape: shape(), radius: radius(), scatter: scatter(), greyscale: greyscale() }" />
+</ngtp-effect-composer>
+```
 
-		<ngt-group selectExclude>
-			<ngt-mesh>
-				<ngt-sphere-geometry />
-				<ngt-mesh-standard-material />
-			</ngt-mesh>
+## Runtime Pass Toggling with `NgtpEffectGroup`
 
-			<!-- Opts back in despite the excluded parent group -->
-			<ngt-mesh select [position.x]="1.5">
-				<ngt-torus-knot-geometry />
-				<ngt-mesh-standard-material />
-			</ngt-mesh>
-		</ngt-group>
+In `5.3.0`, we hardened `NgtpEffectComposer` (ownership-aware pass disposal, `mergeMode: 'auto' | 'all' | 'none'`, custom `renderPass` factories, ref-counted renderer guards, `requestRebuild()`) and introduced [`NgtpEffectGroup`](/reference/postprocessing/effect-group/). Wrap one or more effects in `<ngtp-effect-group [enabled]="...">` to toggle entire pass groups at runtime without rebuilding passes or recompiling shaders—with an automatic trailing `CopyPass` fallback when a terminal group is disabled.
+
+Explore it live in [Wave 1 Lab](https://demo.angularthree.org/postprocessing/wave-1-lab), [Tilt-Shift Miniature Town](https://demo.angularthree.org/postprocessing/tilt-shift), and [N8AO Skyline](https://demo.angularthree.org/postprocessing/n8ao).
+
+<BlogDemo demo="effect-group" hint="Toggle Effects Enabled without rebuilding composer passes" />
+
+```angular-html
+<ngtp-effect-composer>
+	<ngtp-effect-group [enabled]="effectsEnabled()">
+		<ngtp-bloom [options]="{ intensity: 1.5, luminanceThreshold: 0.4 }" />
+		<ngtp-vignette [options]="{ darkness: 0.6 }" />
+	</ngtp-effect-group>
+</ngtp-effect-composer>
+```
+
+## GPU Depth Picking & Autofocus
+
+`5.4.0` added [`NgtpDepthPicking`](/reference/postprocessing/depth-picking/) for GPU depth readback (`readDepth()`) and world-space unprojection (`pickWorldPosition()`), and migrated [`NgtpAutofocus`](/reference/postprocessing/autofocus/) onto it with an imperative `AutofocusApi` (`hitpoint`, `dofEffect`, `update()`). See both running together in [Wave 2 Lab](https://demo.angularthree.org/postprocessing/wave-2-lab).
+
+<BlogDemo demo="depth-picking" hint="Hover or click a mesh (click the sky for a miss)" />
+
+```angular-html
+<ngtp-effect-composer>
+	<ngtp-depth-picking #depthPicking />
+	<ngtp-autofocus [options]="{ mouse: true, bokehScale: 4 }" />
+</ngtp-effect-composer>
+```
+
+## `NgtSelection` & `[selectExclude]` Parity
+
+In `5.5.0`, [`NgtSelection`](/reference/core/selection/) (`NgtSelectionApi` + `NgtSelect`) reached parity with `react-postprocessing`. `[select]` now attaches to any Three.js `Object3D` host (`ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-points`, `ngt-primitive`, custom `extend()`ed classes), `[selectExclude]` prunes a subtree from ancestor selections while allowing a nested `[select]` inside it to opt back in, overlapping claims are ref-counted so manual `update()` entries survive, and disabling `[selection]="false"` cleans up cleanly. See the full [Selective Bloom demo](https://demo.angularthree.org/postprocessing/selective-bloom).
+
+<BlogDemo demo="selection-exclude" hint="Toggle selectExclude (sphere) and nested select (torus knot)" />
+
+```angular-html
+<ngt-group select>
+	<ngt-mesh [position.x]="-2"><!-- selected --></ngt-mesh>
+
+	<ngt-group [selectExclude]="excludeSubtree()">
+		<ngt-mesh><!-- excluded when selectExclude is true --></ngt-mesh>
+		<ngt-mesh [select]="optBackIn()" [position.x]="2"><!-- opts back in --></ngt-mesh>
 	</ngt-group>
 </ngt-group>
 ```
 
-## Soba (`5.3.0` to `5.5.0`)
+## Soba Vanilla Wrappers & Core Ergonomics
 
-### Vanilla wrappers & shader helper (`5.3.0`)
+Between `5.3.0` and `5.4.0`, `angular-three-soba` grew by twenty everyday primitives with zero new peer dependencies:
 
-Added wrappers for existing `@pmndrs/vanilla` primitives with zero new peer dependencies:
+- **Vanilla wrappers (`5.3.0`):** [`NgtsStars`](/reference/soba/staging/stars/), [`NgtsTrail`](/reference/soba/staging/trail/), [`NgtsOutlines`](/reference/soba/abstractions/outlines/), [`NgtsSpriteAnimator`](/reference/soba/abstractions/sprite-animator/), [`NgtsMeshDiscardMaterial`](/reference/soba/materials/mesh-discard-material/), [`NgtsFisheye`](/reference/soba/cameras/fisheye/), and the typed [`shaderMaterial`](/reference/soba/shaders/shader-material/) helper — try them in the [Vanilla Wrappers showcase](https://demo.angularthree.org/soba/vanilla-wrappers).
+- **Core ergonomics (`5.4.0`):** [`NgtsImage`](/reference/soba/abstractions/image/) + `ImageMaterial`, [`NgtsClone`](/reference/soba/abstractions/clone/), [`NgtsRoundedBoxGeometry`](/reference/soba/abstractions/rounded-box-geometry/), [`NgtsScreenSpace`](/reference/soba/abstractions/screen-space/), [`NgtsScreenSizer`](/reference/soba/abstractions/screen-sizer/), [`NgtsScreenQuad`](/reference/soba/abstractions/screen-quad/), [`NgtsHUD`](/reference/soba/staging/hud/), [`NgtsResize`](/reference/soba/staging/resize/), [`NgtsPerformanceMonitor`](/reference/soba/performances/performance-monitor/), [`meshBounds`](/reference/soba/performances/mesh-bounds/), [`NgtsPresentationControls`](/reference/soba/controls/presentation-controls/), [`aspect`](/reference/soba/misc/aspect/), and [`cursor`](/reference/soba/misc/cursor/) — try them in the [Core Ergonomics showcase](https://demo.angularthree.org/soba/core-ergonomics).
 
-- [`NgtsStars`](/reference/soba/staging/stars/), [`NgtsTrail`](/reference/soba/staging/trail/), [`NgtsOutlines`](/reference/soba/abstractions/outlines/), [`NgtsSpriteAnimator`](/reference/soba/abstractions/sprite-animator/), [`NgtsMeshDiscardMaterial`](/reference/soba/materials/mesh-discard-material/), and [`NgtsFisheye`](/reference/soba/cameras/fisheye/).
-- [`shaderMaterial`](/reference/soba/shaders/shader-material/) helper in `angular-three-soba/shaders` with inferred Angular Three element and parameter types.
+<BlogDemo demo="image" hint="Drag sliders to tweak zoom, radius, grayscale & aspect ratio" />
 
-### Core ergonomics (`5.4.0`)
-
-Expanded everyday scene-building utilities across abstractions, staging, controls, performances, and misc:
-
-- **Abstractions & shaders:** [`NgtsImage`](/reference/soba/abstractions/image/) + `ImageMaterial`, [`NgtsClone`](/reference/soba/abstractions/clone/), [`NgtsRoundedBoxGeometry`](/reference/soba/abstractions/rounded-box-geometry/), [`NgtsScreenSpace`](/reference/soba/abstractions/screen-space/), [`NgtsScreenSizer`](/reference/soba/abstractions/screen-sizer/), and [`NgtsScreenQuad`](/reference/soba/abstractions/screen-quad/).
-- **Staging & controls:** [`NgtsHUD`](/reference/soba/staging/hud/), [`NgtsResize`](/reference/soba/staging/resize/), and [`NgtsPresentationControls`](/reference/soba/controls/presentation-controls/).
-- **Performance & misc:** [`NgtsPerformanceMonitor`](/reference/soba/performances/performance-monitor/), [`meshBounds`](/reference/soba/performances/mesh-bounds/), [`aspect`](/reference/soba/misc/aspect/), and [`cursor`](/reference/soba/misc/cursor/).
-
-### Loaders, `NgtsSVG`, and `exportGLTF` (`5.5.0`)
-
-`angular-three-soba/loaders` adds seven utilities for compressed textures, video streams, media capture, cubemaps, SVGs, and scene export, paired with `<ngts-svg>` in `angular-three-soba/abstractions`:
-
-- **[`ktx2Resource`](/reference/soba/loaders/ktx2-resource/):** Basis Universal `.ktx2` loader with renderer-scoped `KTX2Loader` caching, idle worker-pool disposal, and `setBasisPath` / `preload` / `clear`.
-- **[`videoTextureResource`](/reference/soba/loaders/video-texture-resource/):** Streams `<video>` URLs and `MediaStream` sources into a `THREE.VideoTexture` with idempotent teardown. For `.m3u8` HLS streams outside native Safari playback, pass a consumer-owned `loadHls` loader backed by the optional `hls.js` (`^1.5.17`) peer dependency.
-- **[`screenVideoTextureResource`](/reference/soba/loaders/screen-video-texture-resource/)** & **[`webcamVideoTextureResource`](/reference/soba/loaders/webcam-video-texture-resource/):** Imperative `start()` / `stop()` / `destroy()` capture resources over `getDisplayMedia` and `getUserMedia` with automatic track-ended cleanup.
-- **[`cubeTextureResource`](/reference/soba/loaders/cube-texture-resource/):** Six-face `THREE.CubeTexture` loader with `path`, `colorSpace`, `reload()`, and static `preload` / `clear`.
-- **[`svgResource`](/reference/soba/loaders/svg-resource/)** & **[`NgtsSVG`](/reference/soba/abstractions/svg/):** Parse SVG URLs (cached) or inline `{ svg: string }` markup and render them declaratively with `<ngts-svg>` (fill/stroke toggles, opacity overrides, `'renderOrder'` or `'offset'` depth modes, and pointer events).
-- **[`exportGLTF`](/reference/soba/loaders/export-gltf/):** Async helper that exports any `THREE.Object3D` (or array of objects) to a binary `.glb` or JSON `.gltf` `File`.
-
-```angular-ts
-import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
-import { NgtsSVG } from 'angular-three-soba/abstractions';
-import { exportGLTF, ktx2Resource, videoTextureResource } from 'angular-three-soba/loaders';
-import * as THREE from 'three';
-
-@Component({
-	template: `
-		<ngt-group #root>
-			<ngts-svg [src]="{ svg: emblem }" [options]="{ scale: 0.02, depth: 'offset' }" />
-
-			@if (texture.value(); as map) {
-				<ngt-mesh [position.x]="2.5">
-					<ngt-plane-geometry />
-					<ngt-mesh-basic-material [map]="map" />
-				</ngt-mesh>
-			}
-		</ngt-group>
-	`,
-	imports: [NgtsSVG],
-	schemas: [CUSTOM_ELEMENTS_SCHEMA],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-})
-export class AssetScene {
-	protected rootRef = viewChild.required<ElementRef<THREE.Group>>('root');
-	protected emblem = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#38bdf8" /></svg>`;
-
-	protected texture = ktx2Resource(() => '/textures/albedo.ktx2');
-	protected stream = videoTextureResource(() => 'https://example.com/live.m3u8', {
-		loadHls: () => import('hls.js'),
-	});
-
-	async saveGlb() {
-		return exportGLTF(this.rootRef().nativeElement, { name: 'asset-scene' });
-	}
-}
+```angular-html
+<ngts-image [texture]="texture" [options]="{ scale: [3.2, 2], radius: 0.18, zoom: 1.1 }" />
 ```
 
-## Postprocessing (`5.3.0` to `5.5.0`)
+## And more...
 
-### Composer lifecycle & `NgtpEffectGroup` (`5.3.0`)
-
-- Hardened `NgtpEffectComposer` with ownership-aware pass disposal, `mergeMode` (`'auto' | 'all' | 'none'` with `hasMainUv` / convolution boundaries), `autoRenderToScreen`, custom `renderPass` factory, ref-counted `gl.toneMapping` / `gl.autoClear` guards, and `requestRebuild()`.
-- Added [`NgtpEffectGroup`](/reference/postprocessing/effect-group/) (`<ngtp-effect-group [enabled]="...">`) to toggle pass groups at runtime without rebuilding shaders, with a trailing `CopyPass` fallback so disabling a terminal group never blanks the screen.
-- Updated [`NgtpN8AO`](/reference/postprocessing/n8ao/) with top-level `[enabled]`, v1/v2 `n8ao` compatibility, and `firstFrame()` reset on re-enable.
-
-### GPU depth picking & stylized effects (`5.4.0`)
-
-- Added [`NgtpDepthPicking`](/reference/postprocessing/depth-picking/) (`readDepth()` and `pickWorldPosition()`) and migrated [`NgtpAutofocus`](/reference/postprocessing/autofocus/) onto it with `AutofocusApi` (`hitpoint`, `dofEffect`, `update()`).
-- Added four new stylized effects: [`NgtpHalftone`](/reference/postprocessing/halftone/), [`NgtpKuwahara`](/reference/postprocessing/kuwahara/), [`NgtpLinocut`](/reference/postprocessing/linocut/), and [`NgtpSharpness`](/reference/postprocessing/sharpness/).
-- Raised the minimum `postprocessing` peer to `>=6.36.0 <7.0.0`.
-
-### Live-mutable effect props & custom accessors (`5.5.0`)
-
-Previously, changing `[options]` on many effects reconstructed the underlying `Effect` instance and triggered a composer pass rebuild. Starting in `5.5.0`, non-structural options mutate existing `Effect` instances in place—so driving sliders or signals on `NgtpFXAA`, `NgtpScanline`, `NgtpSepia`, `NgtpColorDepth`, `NgtpToneMapping`, `NgtpSMAA`, `NgtpLUT`, `NgtpSSAO`, `NgtpGodRays`, `NgtpGrid`, `NgtpOutline`, `NgtpSelectiveBloom`, `NgtpDepthOfField`, `NgtpAutofocus`, `NgtpTexture`, and `NgtpASCII` no longer tears down passes on every tweak.
-
-- **Shared `NgtpEffect` hostDirective & `opacity`:** `NgtpColorAverage` and `NgtpASCII` now host `NgtpEffect` (`[blendFunction]`, `[opacity]`), and effects that manage their own instances expose live `opacity` in `[options]`.
-- **Newly exposed live options:** `FXAA` (`minEdgeThreshold`, `maxEdgeThreshold`, `subpixelQuality`, `samples`), `Scanline` (`scrollSpeed`), `ToneMapping` (`adaptive`, `maxLuminance`, `middleGrey`, `averageLuminance`, `resolution`, `minLuminance`, `adaptationRate`), `SMAA` (`edgeDetectionMode`, `predicationMode`, live `applyPreset()`), `LUT` (`lut`, `inputColorSpace`, `tetrahedralInterpolation`), and `ColorDepth` (`bits` mapped to `bitDepth`).
-- **Custom `Effect` class accessors:** Direct getters and setters on `ASCIIEffect`, `LensFlareEffect`, `RampEffect`, `TiltShift2Effect`, and `WaterEffect`.
-
-See the [Postprocessing overview](/reference/postprocessing/introduction/) for the full live-mutable vs. structural breakdown.
-
-## Rapier Physics (`5.3.0` & `5.4.0`)
-
-- **Collider, scaling & reactivity fixes (`5.3.0`):** Fixed duplicate auto-colliders and nested boundaries in `NgtrMeshCollider`, split transform/velocity/option channels so option edits keep velocity and sleep state intact, added 15-shape scaling, fixed `NgtrRoundConvexHullArgs` to Rapier's 2-tuple, hardened `NgtrPhysics` teardown, and updated `revoluteJoint` limits for Rapier `0.21.0`.
-- **Instanced colliders & exit events (`5.4.0`):** Fixed instanced custom colliders and separated contact vs. sensor exit callbacks in [`NgtrRigidBody`](/reference/rapier/rigid-body/) and [`NgtrColliders`](/reference/rapier/colliders/) so contact pairs emit only `collisionExit` and sensors emit only `intersectionExit`.
-
-## Refreshed docs
-
-Along with `5.5.0`, we shipped a Studio Graphite refresh for the documentation site—self-hosted Space Grotesk, Plus Jakarta Sans, and Geist Mono fonts, a live 3D landing hero, unified `56rem` alignment across callouts, code blocks, tables, and interactive previews, and cleaner demo chrome.
+- **Angular library builder & wider compatibility (`5.0.0`–`5.2.0`):** Migrated all packages to `@angular/build:library` (requires Angular `>=22.3.2 <23.0.0`), widened Three.js to `r157–r187`, fixed projected content surviving `@if` toggles, audited every package for strict `pnpm` peers (widening `n8ao` to v1/v2 and `camera-controls` to v2/v3), and updated `angular-three-plugin` for Nx 24 + `angular-three-ecctrl` in `aux`. See the [v5.0/v5.1 post](/blog/v5/).
+- **Core `*parent` + `*args` & `NgtPortal` (`5.3.0`):** Composing [`*parent`](/reference/core/parent/) with `*args` preserves both across signal updates and `@if` toggles, and [`NgtPortal`](/reference/core/portal/) keeps parent-owned container stores isolated — try [Kinetic Bay](https://demo.angularthree.org/misc/kinetic-bay).
+- **Rapier physics parity (`5.3.0`–`5.4.0`):** Fixed `NgtrMeshCollider` duplicate auto-colliders and nested boundaries, split transform/velocity/option channels so option edits keep velocity and sleep state intact, added 15-shape scaling, fixed `NgtrRoundConvexHullArgs` and Rapier `0.21.0` joint limits, fixed instanced custom colliders, and separated `collisionExit` vs. `intersectionExit` callbacks in [`NgtrRigidBody`](/reference/rapier/rigid-body/) and [`NgtrColliders`](/reference/rapier/colliders/) — see [Rapier Parity Fixes](https://demo.angularthree.org/rapier/parity-fixes) and [Lusion Connectors](https://demo.angularthree.org/rapier/lusion-connectors).
+- **New optics & shader demos (`5.3.0`–`5.5.0`):** [LUT Sunset Island](https://demo.angularthree.org/postprocessing/lut), [Lens Flare](https://demo.angularthree.org/postprocessing/lensflare), [GPGPU Curl Noise](https://demo.angularthree.org/misc/gpgpu-curl-noise), [Diamond Refraction](https://demo.angularthree.org/misc/diamond-refraction), and [Spotlight Shadows](https://demo.angularthree.org/misc/spotlight-shadows).
+- **Refreshed Studio Graphite docs:** Self-hosted Space Grotesk, Plus Jakarta Sans, and Geist Mono fonts, live 3D landing hero, unified `56rem` alignment across callouts/code/tables/previews, and cleaner demo chrome.
 
 ## Upgrading
 
