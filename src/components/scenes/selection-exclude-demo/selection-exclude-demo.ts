@@ -19,27 +19,142 @@ import * as THREE from 'three';
 	template: `
 		<ngt-color *args="['#0e1117']" attach="background" />
 
-		<ngt-ambient-light #ambient [intensity]="Math.PI * 0.5" />
-		<ngt-directional-light #dir [position]="[4, 6, 5]" [intensity]="Math.PI" />
+		<ngt-ambient-light #ambient [intensity]="Math.PI * 0.45" />
+		<ngt-directional-light #dir [position]="[4, 6, 5]" [intensity]="Math.PI * 0.9" />
 
+		<!-- Grounded dark metallic floor & pedestal (outside select so it never blooms) -->
+		<ngt-group [position.y]="-1.55">
+			<ngt-mesh>
+				<ngt-cylinder-geometry *args="[4.5, 4.8, 0.14, 48]" />
+				<ngt-mesh-standard-material color="#111827" [metalness]="0.65" [roughness]="0.55" />
+			</ngt-mesh>
+			<ngt-mesh [position.y]="0.18">
+				<ngt-cylinder-geometry *args="[1.55, 1.75, 0.22, 36]" />
+				<ngt-mesh-standard-material color="#1e293b" [metalness]="0.7" [roughness]="0.35" />
+			</ngt-mesh>
+		</ngt-group>
+
+		<!-- Outer reactor assembly — always selected for selective bloom -->
 		<ngt-group select>
-			<!-- Always selected by the outer group -->
-			<ngt-mesh #box [position.x]="-2">
-				<ngt-box-geometry *args="[1.1, 1.1, 1.1]" />
-				<ngt-mesh-standard-material color="#38bdf8" emissive="#0ea5e9" [emissiveIntensity]="0.8" />
+			<!-- Top glowing cyan plasma flux ring -->
+			<ngt-group #topRing [position.y]="1.05">
+				<ngt-mesh [rotation.x]="Math.PI / 2">
+					<ngt-torus-geometry *args="[1.22, 0.065, 20, 64]" />
+					<ngt-mesh-standard-material
+						color="#38bdf8"
+						emissive="#0ea5e9"
+						[emissiveIntensity]="1.2"
+						[metalness]="0.4"
+						[roughness]="0.25"
+					/>
+				</ngt-mesh>
+				@for (angle of fluxNodeAngles; track angle) {
+					<ngt-group [rotation.y]="angle">
+						<ngt-mesh [position]="[1.22, 0, 0]">
+							<ngt-box-geometry *args="[0.16, 0.12, 0.16]" />
+							<ngt-mesh-standard-material
+								color="#38bdf8"
+								emissive="#0ea5e9"
+								[emissiveIntensity]="1.2"
+								[metalness]="0.4"
+								[roughness]="0.25"
+							/>
+						</ngt-mesh>
+					</ngt-group>
+				}
+			</ngt-group>
+
+			<!-- Bottom glowing cyan plasma flux ring -->
+			<ngt-group #bottomRing [position.y]="-1.05">
+				<ngt-mesh [rotation.x]="Math.PI / 2">
+					<ngt-torus-geometry *args="[1.22, 0.065, 20, 64]" />
+					<ngt-mesh-standard-material
+						color="#38bdf8"
+						emissive="#0ea5e9"
+						[emissiveIntensity]="1.2"
+						[metalness]="0.4"
+						[roughness]="0.25"
+					/>
+				</ngt-mesh>
+				@for (angle of fluxNodeAngles; track angle) {
+					<ngt-group [rotation.y]="angle">
+						<ngt-mesh [position]="[1.22, 0, 0]">
+							<ngt-box-geometry *args="[0.16, 0.12, 0.16]" />
+							<ngt-mesh-standard-material
+								color="#38bdf8"
+								emissive="#0ea5e9"
+								[emissiveIntensity]="1.2"
+								[metalness]="0.4"
+								[roughness]="0.25"
+							/>
+						</ngt-mesh>
+					</ngt-group>
+				}
+			</ngt-group>
+
+			<!-- Glowing cyan base emitter ring -->
+			<ngt-mesh [position.y]="-1.24" [rotation.x]="Math.PI / 2">
+				<ngt-torus-geometry *args="[1.38, 0.045, 16, 64]" />
+				<ngt-mesh-standard-material
+					color="#38bdf8"
+					emissive="#0ea5e9"
+					[emissiveIntensity]="1.0"
+					[metalness]="0.5"
+					[roughness]="0.3"
+				/>
 			</ngt-mesh>
 
-			<!-- Excluded subtree -->
+			<!-- Excluded subtree: 6-ribbed containment cage enclosing the core -->
 			<ngt-group [selectExclude]="excludeSubtree()">
-				<ngt-mesh #sphere>
-					<ngt-sphere-geometry *args="[0.7, 32, 32]" />
-					<ngt-mesh-standard-material color="#f43f5e" emissive="#e11d48" [emissiveIntensity]="0.8" />
+				@for (angle of ribAngles; track angle) {
+					<ngt-group [rotation.y]="angle">
+						<ngt-mesh [position]="[1.08, 0, 0]">
+							<ngt-box-geometry *args="[0.09, 1.56, 0.14]" />
+							<ngt-mesh-standard-material
+								color="#fb7185"
+								emissive="#e11d48"
+								[emissiveIntensity]="0.75"
+								[metalness]="0.45"
+								[roughness]="0.3"
+							/>
+						</ngt-mesh>
+					</ngt-group>
+				}
+
+				<!-- Upper collar ring -->
+				<ngt-mesh [position.y]="0.72" [rotation.x]="Math.PI / 2">
+					<ngt-torus-geometry *args="[1.08, 0.06, 16, 48]" />
+					<ngt-mesh-standard-material
+						color="#fb7185"
+						emissive="#e11d48"
+						[emissiveIntensity]="0.75"
+						[metalness]="0.45"
+						[roughness]="0.3"
+					/>
 				</ngt-mesh>
 
-				<!-- Nested opt-back-in inside the excluded group -->
-				<ngt-mesh #knot [select]="optBackIn()" [position.x]="2">
-					<ngt-torus-knot-geometry *args="[0.5, 0.18, 96, 16]" />
-					<ngt-mesh-standard-material color="#a855f7" emissive="#9333ea" [emissiveIntensity]="0.8" />
+				<!-- Lower collar ring -->
+				<ngt-mesh [position.y]="-0.72" [rotation.x]="Math.PI / 2">
+					<ngt-torus-geometry *args="[1.08, 0.06, 16, 48]" />
+					<ngt-mesh-standard-material
+						color="#fb7185"
+						emissive="#e11d48"
+						[emissiveIntensity]="0.75"
+						[metalness]="0.45"
+						[roughness]="0.3"
+					/>
+				</ngt-mesh>
+
+				<!-- Nested opt-back-in inside the excluded containment cage: tumbling faceted plasma core -->
+				<ngt-mesh #core [select]="optBackIn()">
+					<ngt-octahedron-geometry *args="[0.56, 0]" />
+					<ngt-mesh-standard-material
+						color="#e879f9"
+						emissive="#a855f7"
+						[emissiveIntensity]="1.4"
+						[metalness]="0.25"
+						[roughness]="0.2"
+					/>
 				</ngt-mesh>
 			</ngt-group>
 		</ngt-group>
@@ -47,7 +162,7 @@ import * as THREE from 'three';
 		<ngtp-effect-composer>
 			<ngtp-selective-bloom
 				[lights]="[ambient, dir]"
-				[options]="{ intensity: 3.5, luminanceThreshold: 0.1, luminanceSmoothing: 0.05 }"
+				[options]="{ intensity: 3.2, luminanceThreshold: 0.1, luminanceSmoothing: 0.05 }"
 			/>
 		</ngtp-effect-composer>
 	`,
@@ -58,21 +173,24 @@ import * as THREE from 'three';
 })
 class SelectionExcludeScene {
 	protected readonly Math = Math;
+	protected readonly ribAngles = Array.from({ length: 6 }, (_, i) => (i * Math.PI * 2) / 6);
+	protected readonly fluxNodeAngles = Array.from({ length: 4 }, (_, i) => (i * Math.PI * 2) / 4);
 
 	excludeSubtree = input(true);
 	optBackIn = input(true);
 
-	private boxRef = viewChild.required<ElementRef<THREE.Mesh>>('box');
-	private knotRef = viewChild.required<ElementRef<THREE.Mesh>>('knot');
+	private topRingRef = viewChild.required<ElementRef<THREE.Group>>('topRing');
+	private bottomRingRef = viewChild.required<ElementRef<THREE.Group>>('bottomRing');
+	private coreRef = viewChild.required<ElementRef<THREE.Mesh>>('core');
 
 	constructor() {
 		extend(THREE);
 
 		beforeRender(({ delta }) => {
-			this.boxRef().nativeElement.rotation.y += delta * 0.5;
-			this.boxRef().nativeElement.rotation.x += delta * 0.3;
-			this.knotRef().nativeElement.rotation.y -= delta * 0.6;
-			this.knotRef().nativeElement.rotation.x += delta * 0.35;
+			this.topRingRef().nativeElement.rotation.y += delta * 0.45;
+			this.bottomRingRef().nativeElement.rotation.y -= delta * 0.45;
+			this.coreRef().nativeElement.rotation.y += delta * 0.65;
+			this.coreRef().nativeElement.rotation.x += delta * 0.4;
 		});
 	}
 }
@@ -80,7 +198,7 @@ class SelectionExcludeScene {
 @Component({
 	selector: 'app-selection-exclude-demo',
 	template: `
-		<ngt-canvas [camera]="{ position: [0, 0.6, 5.5], fov: 45 }">
+		<ngt-canvas [camera]="{ position: [0, 0.65, 5.2], fov: 45 }">
 			<app-selection-exclude-scene *canvasContent [excludeSubtree]="excludeSubtree()" [optBackIn]="optBackIn()" />
 		</ngt-canvas>
 

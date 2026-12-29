@@ -140,26 +140,35 @@ header.header {
 
 .sidebar-pane ul ul li:has(> a[aria-current='page']) {
 	border-inline-start-color: var(--sl-color-accent-high);
+	box-shadow: inset 1px 0 0 var(--sl-color-accent-high);
 }
 
 .sidebar-pane .top-level a {
 	border-radius: 0.375rem;
-	border-inline-start: 2px solid transparent;
 	transition:
 		color 150ms ease-out,
 		background-color 150ms ease-out,
 		border-color 150ms ease-out;
 }
 
+.sidebar-pane .top-level > li > a {
+	border-inline-start: 2px solid transparent;
+}
+
 .sidebar-pane a[aria-current='page'],
 .sidebar-pane a[aria-current='page']:hover,
 .sidebar-pane a[aria-current='page']:focus {
 	background-color: var(--ngt-surface-2);
-	border-inline-start: 2px solid var(--sl-color-accent-high);
-	border-start-start-radius: 0;
-	border-end-start-radius: 0;
 	color: var(--sl-color-white);
 	font-weight: 600;
+}
+
+.sidebar-pane .top-level > li > a[aria-current='page'],
+.sidebar-pane .top-level > li > a[aria-current='page']:hover,
+.sidebar-pane .top-level > li > a[aria-current='page']:focus {
+	border-inline-start-color: var(--sl-color-accent-high);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
 }
 
 .sidebar-pane .starlight-sidebar-topics a {
