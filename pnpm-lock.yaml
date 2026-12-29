@@ -81,26 +81,26 @@ importers:
         specifier: ^2.0.5
         version: 2.0.5
       angular-three:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
       angular-three-cannon:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@pmndrs/cannon-worker-api@2.4.0(three@0.184.0))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(cannon-es@0.20.0)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@pmndrs/cannon-worker-api@2.4.0(three@0.184.0))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(cannon-es@0.20.0)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0)
       angular-three-postprocessing:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(maath@0.10.8(@types/three@0.184.1)(three@0.184.0))(n8ao@2.1.2(postprocessing@6.39.6(three@0.184.0))(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(postprocessing@6.39.6(three@0.184.0))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(maath@0.10.8(@types/three@0.184.1)(three@0.184.0))(n8ao@2.1.2(postprocessing@6.39.6(three@0.184.0))(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(postprocessing@6.39.6(three@0.184.0))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0)
       angular-three-rapier:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@dimforge/rapier3d-compat@0.21.0)(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@dimforge/rapier3d-compat@0.21.0)(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0)
       angular-three-soba:
-        specifier: 5.5.0
-        version: 5.5.0(b36e2a3ed79ac8a963aeef0f033f2659)
+        specifier: 5.5.1
+        version: 5.5.1(00cf64c796b5e3835154238382bc20d1)
       angular-three-theatre:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@theatre/core@0.7.2)(@theatre/studio@0.7.2(@theatre/core@0.7.2))(angular-three-soba@5.5.0(b36e2a3ed79ac8a963aeef0f033f2659))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@theatre/core@0.7.2)(@theatre/studio@0.7.2(@theatre/core@0.7.2))(angular-three-soba@5.5.1(00cf64c796b5e3835154238382bc20d1))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0)
       angular-three-tweakpane:
-        specifier: 5.5.0
-        version: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@tweakpane/core@2.0.5)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(tweakpane@4.0.5)
+        specifier: 5.5.1
+        version: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@tweakpane/core@2.0.5)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(tweakpane@4.0.5)
       astro:
         specifier: ^7.5.4
         version: 7.5.4(@astrojs/markdown-remark@7.4.0(supports-color@8.1.1))(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.2)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.44.0)(yaml@2.9.1)
@@ -175,8 +175,8 @@ importers:
         specifier: ~0.184.1
         version: 0.184.1
       angular-three-plugin:
-        specifier: 5.5.0
-        version: 5.5.0(@types/node@26.6.11)(nx@24.2.1(typescript@6.0.3))(supports-color@8.1.1)(three@0.184.0)
+        specifier: 5.5.1
+        version: 5.5.1(@types/node@26.6.11)(nx@24.2.1(typescript@6.0.3))(supports-color@8.1.1)(three@0.184.0)
       fast-glob:
         specifier: ^3.3.3
         version: 3.3.3
@@ -3270,8 +3270,8 @@ packages:
     resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
     hasBin: true
 
-  angular-three-cannon@5.5.0:
-    resolution: {integrity: sha512-/Qg4u5PuRUuiDUyhFu94Iw+FstR1+ZIfej+/3/2gHOP4qI71gGM7v/wpTusnQC5fudEDLIU7CP/RLo1qxuixlA==}
+  angular-three-cannon@5.5.1:
+    resolution: {integrity: sha512-VULHcU2QzpEMY/ExpJss08aCAuLy403QlIR6aXmOU16l0fyRX+9Mt2Bu8pnMjCU6CkDqhDSwaHQu0dKhj7/gxw==}
     peerDependencies:
       '@angular/core': '>=22.3.2 <23.0.0'
       '@pmndrs/cannon-worker-api': ^2.0.0
@@ -3284,13 +3284,13 @@ packages:
       cannon-es-debugger:
         optional: true
 
-  angular-three-plugin@5.5.0:
-    resolution: {integrity: sha512-3//V+tzyafJoL08nVrDDnExH2i3SSzzxC9fMLT6PinN4XghhsogvU61TuNZ2OKBE+ef9ANd/d1MhaL9yyQ9VZQ==}
+  angular-three-plugin@5.5.1:
+    resolution: {integrity: sha512-V4vWeXDuDPhHYvWVEgjcgVpafNcusALwr8w9jkx1t9Up9aJshEDz9r6yC9gxrj5mc/S0FcjFYXx/i85x7JiShw==}
     peerDependencies:
       nx: '>=23 <=25'
 
-  angular-three-postprocessing@5.5.0:
-    resolution: {integrity: sha512-gY8bPYjB/WbBZb7Ft/RtCF04hFQYWaInI2epY1fGbsav+NKZeqS01GKs+BTeSg1+tupCs+sV9RLkiqGwaxfqwA==}
+  angular-three-postprocessing@5.5.1:
+    resolution: {integrity: sha512-ZsRxmlYMcUL+mYcKyZmYcKwQkuXF1laMIKlXr/iGLm8GpeFCqsLsBSa4+oOnJPiPzvfSl0tr2PKYURKjUly8XA==}
     peerDependencies:
       '@angular/core': '>=22.3.2 <23.0.0'
       angular-three: '>=5.0.0 <6.0.0'
@@ -3304,8 +3304,8 @@ packages:
       n8ao:
         optional: true
 
-  angular-three-rapier@5.5.0:
-    resolution: {integrity: sha512-ndb1lQ4/VrRPYeP2Js+z4/OXMQkPxz0XNblYE+ZM+bEo1uxga3Cy1LFnoh7lgwLd0ZLq1wh2oJNwH2frFvxgwQ==}
+  angular-three-rapier@5.5.1:
+    resolution: {integrity: sha512-oLN8Vo3VYRdJW313iCFbSl1JFnqR2VS4UHpZpEomkotD2/QzebBJgnNeVKXPlUwK7IwotHKPSuWxGu8lEyz3WA==}
     peerDependencies:
       '@angular/common': '>=22.3.2 <23.0.0'
       '@angular/core': '>=22.3.2 <23.0.0'
@@ -3315,8 +3315,8 @@ packages:
       three: '>=0.157.0 <0.188.0'
       three-stdlib: ^2.0.0
 
-  angular-three-soba@5.5.0:
-    resolution: {integrity: sha512-O0N6WYIG4hQIKStMCK93sNt6F87YQIlzjwBIh2QF/yT+fwsQDLOT4ugd5L3QhMPjcJywrSLNDjBLwtGUtCzScg==}
+  angular-three-soba@5.5.1:
+    resolution: {integrity: sha512-CgNfnFgXCrU/CO9kCspL/0wBahF2jKH7smpPB/hq2Z8RxuVNkjgR/tJOE2TI82LuvNnbntYgeV2r/nZ1mIvA9g==}
     peerDependencies:
       '@angular/common': '>=22.3.2 <23.0.0'
       '@angular/core': '>=22.3.2 <23.0.0'
@@ -3353,8 +3353,8 @@ packages:
       troika-three-text:
         optional: true
 
-  angular-three-theatre@5.5.0:
-    resolution: {integrity: sha512-9NDQbFZwplFCKxKB8ZndbYR4iBlsL1USIO9S1c4IuQu7Bsh5vIGhRzoBk2hEusFMhBqGAqvfLVSEgQfCe3N9dQ==}
+  angular-three-theatre@5.5.1:
+    resolution: {integrity: sha512-ubnKK1ije0lyZHRzM9lmqph5J8n+Byvgvwcs411vc3LOnJ2zm8ziDvM+2d9kmgkc+BvBgDbqCkKNFN6oJLAEyg==}
     peerDependencies:
       '@angular/core': '>=22.3.2 <23.0.0'
       '@theatre/core': '>=0.7.0 <0.8.0'
@@ -3364,8 +3364,8 @@ packages:
       ngxtension: '>=3.0.0'
       three: '>=0.157.0 <0.188.0'
 
-  angular-three-tweakpane@5.5.0:
-    resolution: {integrity: sha512-w0fuGV/64BXHU0WvUl00dwQbKsjxEN99YROQd7SM1dyYTjPif449nHw+rnybvs3BIST3ZURMG671AZDVq+qsDg==}
+  angular-three-tweakpane@5.5.1:
+    resolution: {integrity: sha512-X5EzaCuP9/M2lgdTZ7zzPRRayJE9Q+iM+V2N1WLD4AgZ6H5yvB4lG99W85V0XmlL3IvP70MrfsoDSE2HrYV5Jg==}
     peerDependencies:
       '@angular/core': '>=22.3.2 <23.0.0'
       '@tweakpane/core': ^2.0.0
@@ -3373,8 +3373,8 @@ packages:
       rxjs: '>=7.4.0 <8.0.0'
       tweakpane: ^4.0.0
 
-  angular-three@5.5.0:
-    resolution: {integrity: sha512-Ts2CaK2eTekqiqCLBQRl7wh+Psd71fOUWm1sWvOagm9QExIYG+nJkkU/RggRDgTFdWYod7uqWAMVbTjM/f9AoA==}
+  angular-three@5.5.1:
+    resolution: {integrity: sha512-UORzPQDWmLDx9MGR8JdV56pwTPy/gvaT3b4TLBGEZD3nMWnS8lrkIXl1k9NbZ0nFYaUNyesq4ZchcPsKW1OSsw==}
     peerDependencies:
       '@angular/core': '>=22.3.2 <23.0.0'
       ngxtension: '>=3.0.0'
@@ -8633,17 +8633,17 @@ snapshots:
     dependencies:
       process-ancestry: 0.1.0
 
-  angular-three-cannon@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@pmndrs/cannon-worker-api@2.4.0(three@0.184.0))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(cannon-es@0.20.0)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0):
+  angular-three-cannon@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@pmndrs/cannon-worker-api@2.4.0(three@0.184.0))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(cannon-es@0.20.0)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@pmndrs/cannon-worker-api': 2.4.0(three@0.184.0)
-      angular-three: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+      angular-three: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
       cannon-es: 0.20.0
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       three: 0.184.0
       tslib: 2.9.1
 
-  angular-three-plugin@5.5.0(@types/node@26.6.11)(nx@24.2.1(typescript@6.0.3))(supports-color@8.1.1)(three@0.184.0):
+  angular-three-plugin@5.5.1(@types/node@26.6.11)(nx@24.2.1(typescript@6.0.3))(supports-color@8.1.1)(three@0.184.0):
     dependencies:
       '@nx/devkit': 24.2.1(nx@24.2.1(typescript@6.0.3))
       '@rosskevin/gltfjsx': 8.0.2(@types/node@26.6.11)(supports-color@8.1.1)
@@ -8663,10 +8663,10 @@ snapshots:
       - three
       - utf-8-validate
 
-  angular-three-postprocessing@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(maath@0.10.8(@types/three@0.184.1)(three@0.184.0))(n8ao@2.1.2(postprocessing@6.39.6(three@0.184.0))(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(postprocessing@6.39.6(three@0.184.0))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0):
+  angular-three-postprocessing@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(maath@0.10.8(@types/three@0.184.1)(three@0.184.0))(n8ao@2.1.2(postprocessing@6.39.6(three@0.184.0))(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(postprocessing@6.39.6(three@0.184.0))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      angular-three: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+      angular-three: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
       maath: 0.10.8(@types/three@0.184.1)(three@0.184.0)
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       postprocessing: 6.39.6(three@0.184.0)
@@ -8676,22 +8676,22 @@ snapshots:
     optionalDependencies:
       n8ao: 2.1.2(postprocessing@6.39.6(three@0.184.0))(three@0.184.0)
 
-  angular-three-rapier@5.5.0(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@dimforge/rapier3d-compat@0.21.0)(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0):
+  angular-three-rapier@5.5.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@dimforge/rapier3d-compat@0.21.0)(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three-stdlib@2.36.1(three@0.184.0))(three@0.184.0):
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@dimforge/rapier3d-compat': 0.21.0
-      angular-three: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+      angular-three: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       three: 0.184.0
       three-stdlib: 2.36.1(three@0.184.0)
       tslib: 2.9.1
 
-  angular-three-soba@5.5.0(b36e2a3ed79ac8a963aeef0f033f2659):
+  angular-three-soba@5.5.1(00cf64c796b5e3835154238382bc20d1):
     dependencies:
       '@angular/common': 22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
-      angular-three: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+      angular-three: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       three: 0.184.0
       three-stdlib: 2.36.1(three@0.184.0)
@@ -8706,18 +8706,18 @@ snapshots:
       three-mesh-bvh: 0.10.1(three@0.184.0)
       troika-three-text: 0.54.0(three@0.184.0)
 
-  angular-three-theatre@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@theatre/core@0.7.2)(@theatre/studio@0.7.2(@theatre/core@0.7.2))(angular-three-soba@5.5.0(b36e2a3ed79ac8a963aeef0f033f2659))(angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0):
+  angular-three-theatre@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@theatre/core@0.7.2)(@theatre/studio@0.7.2(@theatre/core@0.7.2))(angular-three-soba@5.5.1(00cf64c796b5e3835154238382bc20d1))(angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(three@0.184.0):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@theatre/core': 0.7.2
       '@theatre/studio': 0.7.2(@theatre/core@0.7.2)
-      angular-three: 5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
-      angular-three-soba: 5.5.0(b36e2a3ed79ac8a963aeef0f033f2659)
+      angular-three: 5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0)
+      angular-three-soba: 5.5.1(00cf64c796b5e3835154238382bc20d1)
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       three: 0.184.0
       tslib: 2.9.1
 
-  angular-three-tweakpane@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@tweakpane/core@2.0.5)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(tweakpane@4.0.5):
+  angular-three-tweakpane@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@tweakpane/core@2.0.5)(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(tweakpane@4.0.5):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@tweakpane/core': 2.0.5
@@ -8726,7 +8726,7 @@ snapshots:
       tslib: 2.9.1
       tweakpane: 4.0.5
 
-  angular-three@5.5.0(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0):
+  angular-three@5.5.1(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(ngxtension@7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(rxjs@7.8.2)(three@0.184.0):
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       ngxtension: 7.3.1(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)

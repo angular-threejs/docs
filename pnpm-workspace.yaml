@@ -6,14 +6,14 @@ allowBuilds:
     nx: false
     sharp: false
 minimumReleaseAgeExclude:
-    - angular-three-cannon@5.5.0
-    - angular-three-plugin@5.5.0
-    - angular-three-postprocessing@5.5.0
-    - angular-three-rapier@5.5.0
-    - angular-three-soba@5.5.0
-    - angular-three-theatre@5.5.0
-    - angular-three-tweakpane@5.5.0
-    - angular-three@5.5.0
+    - angular-three-cannon@5.5.1
+    - angular-three-plugin@5.5.1
+    - angular-three-postprocessing@5.5.1
+    - angular-three-rapier@5.5.1
+    - angular-three-soba@5.5.1
+    - angular-three-theatre@5.5.1
+    - angular-three-tweakpane@5.5.1
+    - angular-three@5.5.1
     - '@astrojs/runtime@0.1.6'
     - '@astrojs/vite-plugin-astro@0.1.9'
     - astro@7.5.4
