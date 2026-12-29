@@ -1,0 +1,83 @@
+---
+title: screenVideoTextureResource
+description: angular-three-soba/loaders screenVideoTextureResource API
+---
+
+Creates a user-initiated capture resource that turns a `navigator.mediaDevices.getDisplayMedia()` screen share into a `THREE.VideoTexture`. Unlike `videoTextureResource`, capture does not start automatically on mount; call `start()` synchronously inside a user-gesture handler to prompt for screen-sharing permission.
+
+## Signature
+
+```ts
+interface NgtsCaptureVideoResource extends Resource<THREE.VideoTexture | undefined> {
+	start(): void;
+	stop(): void;
+	destroy(): void;
+}
+
+function screenVideoTextureResource(
+	options?: NgtsVideoTextureOptions & {
+		constraints?: () => DisplayMediaStreamOptions | undefined;
+	},
+): NgtsCaptureVideoResource;
+```
+
+## Usage
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { screenVideoTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-screen-share-monitor',
+	template: `
+		@if (screen.value(); as map) {
+			<ngt-mesh [position.y]="1.5">
+				<ngt-plane-geometry />
+				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ScreenShareMonitor {
+	protected screen = screenVideoTextureResource({
+		constraints: () => ({ video: true, audio: false }),
+	});
+
+	// Call synchronously from a button (click) handler to preserve transient user activation
+	startSharing() {
+		this.screen.start();
+	}
+
+	stopSharing() {
+		this.screen.stop();
+	}
+}
+```
+
+> **Important:** Always call `screen.start()` synchronously inside a user-gesture event handler (such as a button `(click)`). Deferring the call with `setTimeout` or an `await` beforehand can cause browsers to reject `getDisplayMedia()` due to expired transient user activation.
+
+## Options
+
+Accepts all [`NgtsVideoTextureOptions`](./video-texture-resource#options) plus:
+
+| Option        | Type                                           | Default | Description                                                                                        |
+| ------------- | ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| `constraints` | `() => DisplayMediaStreamOptions \| undefined` | -       | Optional reactive getter returning constraints passed to `navigator.mediaDevices.getDisplayMedia`. |
+
+## Resource Handle (`NgtsCaptureVideoResource`)
+
+Extends Angular's `Resource<THREE.VideoTexture | undefined>` (`value`, `status`, `error`, `isLoading`, `hasValue`, `snapshot`) with explicit lifecycle controls:
+
+| Method      | Description                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `start()`   | Initiates `getDisplayMedia()` capture synchronously, replacing any previously active session.                              |
+| `stop()`    | Stops all owned media tracks, disposes the `THREE.VideoTexture`, detaches the `<video>`, and transitions back to `'idle'`. |
+| `destroy()` | Stops any active capture and permanently destroys the underlying resource. Subsequent `start()` calls become no-ops.       |
+
+## Lifecycle & Cleanup
+
+- **Browser "Stop sharing" button:** `screenVideoTextureResource` listens for `ended` events on captured tracks. When the user clicks the browser's built-in "Stop sharing" control, owned tracks are stopped, the texture is disposed, and the resource transitions cleanly back to `'idle'`.
+- **`stop()` vs `destroy()`:** Use `stop()` when the user may start a new screen share later in the same component lifecycle. Use `destroy()` when tearing down capture permanently.
+- **Component destroy:** Active streams, tracks, `<video>` elements, and `THREE.VideoTexture` instances are automatically stopped and disposed via `DestroyRef`.

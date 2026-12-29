@@ -335,6 +335,10 @@ export function ngtSidebar() {
 								slug: 'reference/soba/abstractions/prism-geometry',
 							},
 							{
+								label: 'NgtsSVG',
+								slug: 'reference/soba/abstractions/svg',
+							},
+							{
 								label: 'helper',
 								slug: 'reference/soba/abstractions/helper',
 							},
@@ -445,6 +449,34 @@ export function ngtSidebar() {
 							{
 								label: 'fbxResource',
 								slug: 'reference/soba/loaders/fbx-resource',
+							},
+							{
+								label: 'ktx2Resource',
+								slug: 'reference/soba/loaders/ktx2-resource',
+							},
+							{
+								label: 'videoTextureResource',
+								slug: 'reference/soba/loaders/video-texture-resource',
+							},
+							{
+								label: 'screenVideoTextureResource',
+								slug: 'reference/soba/loaders/screen-video-texture-resource',
+							},
+							{
+								label: 'webcamVideoTextureResource',
+								slug: 'reference/soba/loaders/webcam-video-texture-resource',
+							},
+							{
+								label: 'cubeTextureResource',
+								slug: 'reference/soba/loaders/cube-texture-resource',
+							},
+							{
+								label: 'svgResource',
+								slug: 'reference/soba/loaders/svg-resource',
+							},
+							{
+								label: 'exportGLTF',
+								slug: 'reference/soba/loaders/export-gltf',
 							},
 							{
 								label: 'progress',

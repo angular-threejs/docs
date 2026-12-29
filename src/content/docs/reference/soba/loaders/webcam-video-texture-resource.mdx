@@ -1,0 +1,91 @@
+---
+title: webcamVideoTextureResource
+description: angular-three-soba/loaders webcamVideoTextureResource API
+---
+
+Creates a user-initiated capture resource that turns a `navigator.mediaDevices.getUserMedia()` webcam feed into a `THREE.VideoTexture`. Defaults capture constraints to `{ video: true }` and exposes explicit `start()`, `stop()`, and `destroy()` controls so camera permissions are requested only when triggered by the user.
+
+## Signature
+
+```ts
+interface NgtsCaptureVideoResource extends Resource<THREE.VideoTexture | undefined> {
+	start(): void;
+	stop(): void;
+	destroy(): void;
+}
+
+function webcamVideoTextureResource(
+	options?: NgtsVideoTextureOptions & {
+		constraints?: () => MediaStreamConstraints | undefined;
+	},
+): NgtsCaptureVideoResource;
+```
+
+## Usage
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import { webcamVideoTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-webcam-mirror',
+	template: `
+		@if (webcam.value(); as map) {
+			<ngt-mesh [scale.x]="-1">
+				<ngt-plane-geometry />
+				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class WebcamMirror {
+	protected facingMode = signal<'user' | 'environment'>('user');
+
+	protected webcam = webcamVideoTextureResource({
+		constraints: () => ({
+			video: { facingMode: this.facingMode() },
+			audio: false,
+		}),
+	});
+
+	enableCamera() {
+		this.webcam.start();
+	}
+
+	disableCamera() {
+		this.webcam.stop();
+	}
+
+	teardownCamera() {
+		this.webcam.destroy();
+	}
+}
+```
+
+Invoke `webcam.start()` from a user interaction handler (such as a button `(click)`) to avoid unexpected permission prompts on component mount.
+
+## Options
+
+Accepts all [`NgtsVideoTextureOptions`](./video-texture-resource#options) plus:
+
+| Option        | Type                                        | Default                   | Description                                                                                     |
+| ------------- | ------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
+| `constraints` | `() => MediaStreamConstraints \| undefined` | `() => ({ video: true })` | Optional reactive getter returning constraints passed to `navigator.mediaDevices.getUserMedia`. |
+
+## Resource Handle (`NgtsCaptureVideoResource`)
+
+Extends Angular's `Resource<THREE.VideoTexture | undefined>` (`value`, `status`, `error`, `isLoading`, `hasValue`, `snapshot`) with explicit lifecycle controls:
+
+| Method      | Description                                                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `start()`   | Initiates `getUserMedia()` capture synchronously, stopping and replacing any previously active capture session.             |
+| `stop()`    | Stops all owned camera tracks, disposes the `THREE.VideoTexture`, detaches the `<video>`, and transitions back to `'idle'`. |
+| `destroy()` | Stops any active capture and permanently destroys the underlying resource. Subsequent `start()` calls become no-ops.        |
+
+## Lifecycle & Cleanup
+
+- **Automatic track-ended cleanup:** If the camera device is disconnected or permissions are revoked mid-stream, `webcamVideoTextureResource` listens for track `ended` events, stops all owned tracks, disposes the texture, and transitions back to `'idle'`.
+- **`stop()` vs `destroy()`:** Calling `stop()` turns off the camera indicator light while keeping the resource reusable via a future `start()` call. Calling `destroy()` permanently disposes the resource.
+- **Component destroy:** All active `MediaStreamTrack`s, `<video>` elements, and `THREE.VideoTexture` instances are deterministically stopped and disposed when the component is destroyed.

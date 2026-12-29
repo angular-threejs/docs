@@ -1,0 +1,103 @@
+---
+title: videoTextureResource
+description: angular-three-soba/loaders videoTextureResource API
+---
+
+Creates a streaming Angular resource that loads a video URL or `MediaStream` into a `THREE.VideoTexture` configured with `THREE.SRGBColorSpace`. Supports standard HTML5 video formats (MP4, WebM) as well as HLS (`.m3u8`) streams via an optional consumer-provided `hls.js` loader.
+
+## Signature
+
+```ts
+type NgtsVideoSource = string | MediaStream | null | undefined;
+
+function videoTextureResource(
+	src: () => NgtsVideoSource,
+	options?: NgtsVideoTextureOptions,
+): ResourceRef<THREE.VideoTexture | undefined>;
+```
+
+## Usage
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { videoTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-video-screen',
+	template: `
+		@if (video.value(); as map) {
+			<ngt-mesh [position.z]="-1">
+				<ngt-plane-geometry />
+				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class VideoScreen {
+	protected video = videoTextureResource(() => '/videos/demo.mp4');
+}
+```
+
+Passing `null`, `undefined`, or an empty string keeps the resource idle until a valid source is provided.
+
+## Options
+
+| Option        | Type                                                                | Default            | Description                                                                                                        |
+| ------------- | ------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `unsuspended` | `'canplay' \| 'canplaythrough' \| 'loadedmetadata' \| 'loadeddata'` | `'loadedmetadata'` | HTML `<video>` readiness event that resolves the resource with the `THREE.VideoTexture`.                           |
+| `start`       | `boolean`                                                           | `true`             | Automatically calls `video.play()` once ready. Browser autoplay rejections are handled gracefully and non-fatally. |
+| `muted`       | `boolean`                                                           | `true`             | Sets `video.muted` on the underlying `<video>` element.                                                            |
+| `loop`        | `boolean`                                                           | `true`             | Sets `video.loop` on the underlying `<video>` element.                                                             |
+| `playsInline` | `boolean`                                                           | `true`             | Sets `video.playsInline` for mobile inline playback.                                                               |
+| `crossOrigin` | `string \| null`                                                    | `'anonymous'`      | Sets `video.crossOrigin`. Pass `null` to omit setting the attribute.                                               |
+| `hls`         | `Record<string, unknown>`                                           | -                  | Optional configuration object forwarded to the `hls.js` constructor for `.m3u8` URLs.                              |
+| `loadHls`     | `() => Promise<NgtsHlsModule>`                                      | -                  | Consumer-owned lazy factory for `hls.js`, e.g. `() => import('hls.js')`.                                           |
+| `onVideo`     | `(video: HTMLVideoElement) => void`                                 | -                  | Callback invoked with the created `<video>` element before attaching the source.                                   |
+| `injector`    | `Injector`                                                          | -                  | Optional injector for dependency injection context.                                                                |
+
+## HLS (`.m3u8`) Streams
+
+`hls.js` (`^1.5.17`) is an optional peer dependency of `angular-three-soba`. Install it only if you need `.m3u8` playback on browsers without native HLS support (such as Chromium or Firefox):
+
+```bash
+npm install hls.js
+# pnpm add hls.js
+# yarn add hls.js
+```
+
+Provide a consumer-owned `loadHls` dynamic import factory so `hls.js` is code-split and loaded only when needed. `loadHls` is invoked only for `.m3u8` URLs when `video.canPlayType('application/vnd.apple.mpegurl')` returns a falsy value (Safari uses native HLS directly):
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { videoTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-hls-screen',
+	template: `
+		@if (stream.value(); as map) {
+			<ngt-mesh>
+				<ngt-plane-geometry />
+				<ngt-mesh-basic-material [map]="map" [toneMapped]="false" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class HlsScreen {
+	protected stream = videoTextureResource(() => 'https://example.com/live/stream.m3u8', {
+		loadHls: () => import('hls.js'),
+		hls: { lowLatencyMode: true },
+	});
+}
+```
+
+For custom wrappers or typing your `loadHls` factory, `angular-three-soba/loaders` exports the structural types `NgtsHlsModule`, `NgtsHlsConstructor`, and `NgtsHlsLike`.
+
+## Lifecycle & Cleanup
+
+- Resolved textures automatically have `colorSpace` set to `THREE.SRGBColorSpace`.
+- Built on Angular's streaming `resource({ stream })` so idempotent teardown stays active after the texture resolves. Whenever the source changes, `reload()` is called, or the owning injector/component is destroyed, `videoTextureResource` removes event listeners, pauses the `<video>`, destroys any active HLS instance, clears `srcObject` and `src`, and disposes the `THREE.VideoTexture`.
+- Stays cleanly idle during server-side rendering (SSR).

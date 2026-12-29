@@ -3,16 +3,26 @@ title: Introduction
 description: angular-three-soba/loaders introduction
 ---
 
-`angular-three-soba/loaders` provides various loaders for files such as GLTF, FBX, textures, and fonts.
+`angular-three-soba/loaders` provides resource-based loaders for 3D models, textures, cubemaps, video streams, fonts, and SVGs, plus a glTF/GLB exporter and progress tracking utilities.
 
 ## Resource-based APIs (recommended)
 
 These functions use Angular's resource API and are the recommended approach for loading assets:
 
-- [gltfResource](./gltf-resource) - Load GLTF/GLB 3D models with Draco and Meshopt support
+- [gltfResource](./gltf) - Load GLTF/GLB 3D models with Draco and Meshopt support
 - [textureResource](./texture-resource) - Load texture images
 - [fontResource](./font-resource) - Load font files for TextGeometry
 - [fbxResource](./fbx-resource) - Load FBX 3D models
+- [ktx2Resource](./ktx2-resource) - Load Basis Universal / KTX2 compressed textures with automatic GPU format detection
+- [videoTextureResource](./video-texture-resource) - Load video URLs, `MediaStream`s, and HLS `.m3u8` streams as `THREE.VideoTexture`
+- [screenVideoTextureResource](./screen-video-texture-resource) - Capture screen shares via `getDisplayMedia()` as `THREE.VideoTexture`
+- [webcamVideoTextureResource](./webcam-video-texture-resource) - Capture webcam feeds via `getUserMedia()` as `THREE.VideoTexture`
+- [cubeTextureResource](./cube-texture-resource) - Load six-face `THREE.CubeTexture` cubemaps
+- [svgResource](./svg-resource) - Load SVG URLs or parse inline SVG markup into `SVGResult`
+
+## Exporting
+
+- [exportGLTF](./export-gltf) - Export `THREE.Object3D` hierarchies to binary `.glb` or JSON `.gltf` `File`s
 
 ## Progress Tracking
 

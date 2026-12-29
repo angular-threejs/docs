@@ -1,0 +1,92 @@
+---
+title: svgResource
+description: angular-three-soba/loaders svgResource API
+---
+
+Creates a resource for loading and parsing SVG files or inline SVG markup using `SVGLoader` from `three-stdlib`.
+
+> Looking for declarative 3D rendering of SVGs with automatic fill/stroke meshing and disposal? See [`NgtsSVG`](/reference/soba/abstractions/svg/) for a declarative component with a live interactive preview.
+
+## Signature
+
+```ts
+type NgtsSVGSource = string | { svg: string } | null | undefined;
+
+function svgResource(input: () => NgtsSVGSource, options?: { injector?: Injector }): ResourceRef<SVGResult | undefined>;
+```
+
+## Usage
+
+### Loading from a URL
+
+```ts
+import { ChangeDetectionStrategy, Component, computed, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { svgResource } from 'angular-three-soba/loaders';
+import { SVGLoader } from 'three-stdlib';
+
+@Component({
+	selector: 'app-svg-inspector',
+	template: `
+		@if (svg.value(); as result) {
+			<!-- Build custom geometries from result.paths -->
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SvgInspector {
+	protected svg = svgResource(() => '/assets/logo.svg');
+
+	protected shapes = computed(() => {
+		const result = this.svg.value();
+		if (!result) return [];
+		return result.paths.flatMap((path) => SVGLoader.createShapes(path));
+	});
+}
+```
+
+### Parsing inline SVG markup
+
+Pass `{ svg: string }` to parse inline markup directly via `SVGLoader.parse()` without making a network request:
+
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { svgResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-inline-svg',
+	template: ``,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class InlineSvg {
+	protected badge = svgResource(() => ({
+		svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#38bdf8" /></svg>',
+	}));
+}
+```
+
+## Options
+
+| Option     | Type       | Default | Description                                         |
+| ---------- | ---------- | ------- | --------------------------------------------------- |
+| `injector` | `Injector` | -       | Optional injector for dependency injection context. |
+
+## Static Methods
+
+- `svgResource.preload(url: string)` - Preloads an SVG URL into the cache.
+- `svgResource.clear(url?: string)` - Clears a specific URL from the cache, or clears the entire URL cache when called with no arguments.
+
+```ts
+// Preload an SVG URL
+svgResource.preload('/assets/logo.svg');
+
+// Clear a single URL or all cached URLs
+svgResource.clear('/assets/logo.svg');
+svgResource.clear();
+```
+
+## Notes
+
+- **Caching:** URL sources are loaded via `SVGLoader.loadAsync` and cached across consumers. Inline `{ svg: string }` sources are parsed synchronously with `SVGLoader.parse()` and are never stored in the URL cache.
+- **SSR safety:** In server-side rendering or any environment where `DOMParser` is unavailable, `svgResource` remains cleanly idle without throwing.
+- **Declarative rendering:** Use [`NgtsSVG`](/reference/soba/abstractions/svg/) to render SVG URLs, inline `{ svg: string }` sources, or pre-parsed `SVGResult` objects directly as Y-flipped Three.js fill and stroke meshes.

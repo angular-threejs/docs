@@ -1,0 +1,106 @@
+---
+title: ktx2Resource
+description: angular-three-soba/loaders ktx2Resource API
+---
+
+Creates a resource for loading Basis Universal / KTX2 compressed textures using `KTX2Loader` from `three-stdlib`. Automatically runs `detectSupport(gl)` for the active renderer, caches loaded textures per renderer in a `WeakMap`, initializes textures via `gl.initTexture(texture)`, and disposes idle transcoder worker pools after `1500ms`.
+
+## Signature
+
+```ts
+type NgtsKTX2Texture = THREE.CompressedTexture | THREE.DataTexture;
+
+function ktx2Resource<TUrl extends string | string[] | Record<string, string>>(
+	input: () => TUrl,
+	options?: NgtsKTX2ResourceOptions<TUrl>,
+): ResourceRef<NgtLoaderResults<TUrl, NgtsKTX2Texture> | undefined>;
+```
+
+## Usage
+
+### Loading a single texture
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ktx2Resource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-textured-plane',
+	template: `
+		@if (texture.value(); as map) {
+			<ngt-mesh [rotation.y]="0.25">
+				<ngt-plane-geometry />
+				<ngt-mesh-standard-material [map]="map" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TexturedPlane {
+	protected texture = ktx2Resource(() => '/textures/albedo.ktx2');
+}
+```
+
+### Loading multiple named textures with a self-hosted transcoder
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ktx2Resource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-pbr-material',
+	template: `
+		@if (maps.value(); as textures) {
+			<ngt-mesh>
+				<ngt-sphere-geometry />
+				<ngt-mesh-standard-material [map]="textures.map" [normalMap]="textures.normalMap" />
+			</ngt-mesh>
+		}
+	`,
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PbrMaterial {
+	protected maps = ktx2Resource(
+		() => ({
+			map: '/textures/albedo.ktx2',
+			normalMap: '/textures/normal.ktx2',
+		}),
+		{ basisPath: '/basis/', workerLimit: 2 },
+	);
+}
+```
+
+You can also pass an array of URLs (`() => ['/textures/a.ktx2', '/textures/b.ktx2']`), which resolves to an array of `NgtsKTX2Texture` instances in the same order.
+
+## Options
+
+| Option        | Type                                                      | Default                                                                 | Description                                                                                       |
+| ------------- | --------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `basisPath`   | `string`                                                  | `'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/'` | Base URL for the Apache-2.0 Basis Universal transcoder files (`basis_transcoder.js` and `.wasm`). |
+| `workerLimit` | `number`                                                  | `4`                                                                     | Maximum Web Workers per loader pool. Must be a positive integer; throws `RangeError` otherwise.   |
+| `extensions`  | `(loader: KTX2Loader) => void`                            | -                                                                       | Custom configuration callback invoked on the `KTX2Loader` instance before loading.                |
+| `onLoad`      | `(data: NgtLoaderResults<TUrl, NgtsKTX2Texture>) => void` | -                                                                       | Callback fired when the texture(s) finish loading.                                                |
+| `injector`    | `Injector`                                                | -                                                                       | Optional injector for dependency injection context.                                               |
+
+## Static Methods
+
+- `ktx2Resource.setBasisPath(path: string)` - Sets the default Basis Universal transcoder directory globally for subsequent `ktx2Resource` and `preload` calls.
+- `ktx2Resource.preload(input, gl, options?)` - Preloads one or more `.ktx2` textures into the renderer-scoped cache for `gl: THREE.WebGLRenderer`.
+- `ktx2Resource.clear(input, gl, options?)` - Removes one or more cached URLs from the renderer-scoped cache and `THREE.Cache`.
+
+```ts
+// Configure self-hosted transcoder files once at app startup
+ktx2Resource.setBasisPath('/basis/');
+
+// Preload and clear with the active WebGLRenderer
+ktx2Resource.preload('/textures/albedo.ktx2', gl);
+ktx2Resource.clear('/textures/albedo.ktx2', gl);
+```
+
+## Notes
+
+- **Self-hosting in production:** The Basis Universal transcoder (`basis_transcoder.js` and `basis_transcoder.wasm`, Apache-2.0 licensed) defaults to jsDelivr CDN. Copy those two files from `three/examples/jsm/libs/basis/` into your app's static assets and call `ktx2Resource.setBasisPath('/basis/')` or pass `basisPath: '/basis/'` for offline/production deployments.
+- **Renderer-scoped caching & GPU upload:** Loaded textures are cached per `THREE.WebGLRenderer` instance using a `WeakMap` so multi-canvas scenes keep hardware format detection (`detectSupport(gl)`) isolated. Every resolved texture is automatically uploaded via `gl.initTexture(texture)`.
+- **Worker lifecycle:** Transcoder worker pools are automatically disposed after `1500ms` of inactivity and recreated on demand if new `.ktx2` files are requested.

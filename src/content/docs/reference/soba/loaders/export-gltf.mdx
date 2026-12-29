@@ -1,0 +1,92 @@
+---
+title: exportGLTF
+description: angular-three-soba/loaders exportGLTF API
+---
+
+Plain async function that exports a `THREE.Object3D` (or an array of `THREE.Object3D`s) into a binary `.glb` or JSON `.gltf` `File` using `GLTFExporter` from `three-stdlib`.
+
+Unlike the `*Resource` loaders, `exportGLTF` does not require an Angular injection context and performs no DOM mutations or automatic downloads — it returns a standard `File` that you can download, upload to a server, or inspect directly.
+
+## Signature
+
+```ts
+interface NgtsExportGLTFOptions extends GLTFExporterOptions {
+	/** Output file name (auto-appends `.glb` or `.gltf`). @default 'scene' */
+	name?: string;
+	/** Register custom GLTFExporter plugins before parsing. */
+	extensions?: (exporter: GLTFExporter) => void;
+}
+
+function exportGLTF(input: THREE.Object3D | THREE.Object3D[], options?: NgtsExportGLTFOptions): Promise<File>;
+```
+
+## Usage
+
+### Exporting as binary `.glb` (default)
+
+```ts
+import { exportGLTF } from 'angular-three-soba/loaders';
+import * as THREE from 'three';
+
+// Produces a File named 'scene.glb' with MIME type 'model/gltf-binary'
+const glbFile = await exportGLTF(mesh);
+
+// Suffixes (.glb / .gltf) are normalized automatically -> 'robot.glb'
+const namedFile = await exportGLTF([meshA, meshB], { name: 'robot.gltf' });
+```
+
+### Exporting as JSON `.gltf` with custom exporter plugins
+
+```ts
+import { exportGLTF } from 'angular-three-soba/loaders';
+
+// Produces a File named 'showroom.gltf' with MIME type 'model/gltf+json'
+const gltfFile = await exportGLTF(scene, {
+	name: 'showroom',
+	binary: false,
+	onlyVisible: true,
+	extensions: (exporter) => {
+		exporter.register((writer) => ({
+			beforeParse: () => console.log('Exporting with writer', writer),
+		}));
+	},
+});
+```
+
+### Triggering a browser download
+
+Because `exportGLTF` produces no DOM side effects, trigger downloads explicitly in browser code when needed:
+
+```ts
+import { exportGLTF } from 'angular-three-soba/loaders';
+import * as THREE from 'three';
+
+async function downloadModel(object: THREE.Object3D, name = 'scene') {
+	const file = await exportGLTF(object, { name });
+	const url = URL.createObjectURL(file);
+
+	try {
+		const anchor = document.createElement('a');
+		anchor.href = url;
+		anchor.download = file.name;
+		anchor.click();
+	} finally {
+		URL.revokeObjectURL(url);
+	}
+}
+```
+
+## Options
+
+`NgtsExportGLTFOptions` extends `GLTFExporterOptions` from `three-stdlib`:
+
+| Option                    | Type                               | Default    | Description                                                                                                       |
+| ------------------------- | ---------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`                    | `string`                           | `'scene'`  | Output filename. Automatically strips/normalizes any trailing `.glb` or `.gltf` to match `binary`.                |
+| `binary`                  | `boolean`                          | `true`     | When `true`, outputs binary `.glb` (`model/gltf-binary`). When `false`, outputs JSON `.gltf` (`model/gltf+json`). |
+| `extensions`              | `(exporter: GLTFExporter) => void` | -          | Callback invoked with the `GLTFExporter` instance before `parseAsync` (e.g. to register custom plugins).          |
+| `trs`                     | `boolean`                          | `false`    | Export position, rotation, and scale separately instead of a baked node matrix.                                   |
+| `onlyVisible`             | `boolean`                          | `true`     | Export only visible objects.                                                                                      |
+| `maxTextureSize`          | `number`                           | `Infinity` | Maximum image size (width and height) for exported textures.                                                      |
+| `animations`              | `THREE.AnimationClip[]`            | -          | List of animation clips to include in the exported glTF.                                                          |
+| `includeCustomExtensions` | `boolean`                          | `false`    | Export custom glTF extensions defined in `object.userData.gltfExtensions`.                                        |

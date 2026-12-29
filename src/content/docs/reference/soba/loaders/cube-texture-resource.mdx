@@ -1,0 +1,117 @@
+---
+title: cubeTextureResource
+description: angular-three-soba/loaders cubeTextureResource API
+---
+
+Creates a resource for loading six-face `THREE.CubeTexture` cubemaps using `THREE.CubeTextureLoader`. Automatically applies `colorSpace` synchronously upon resolution and initializes the texture with the active WebGL renderer.
+
+## Signature
+
+```ts
+type NgtsCubeTextureFiles = readonly [string, string, string, string, string, string];
+
+interface NgtsCubeTextureResource extends Resource<THREE.CubeTexture | undefined> {
+	reload(): boolean;
+	destroy(): void;
+}
+
+function cubeTextureResource(
+	files: () => NgtsCubeTextureFiles | null | undefined,
+	options?: NgtsCubeTextureOptions,
+): NgtsCubeTextureResource;
+```
+
+The six face URLs must follow Three.js cubemap face order: `[px, nx, py, ny, pz, nz]`. Returning `null` or `undefined` from `files()` keeps the resource idle.
+
+## Usage
+
+### As a scene background and environment map
+
+```ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { cubeTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-skybox',
+	template: `
+		@if (skybox.value(); as envMap) {
+			<ngt-primitive *args="[envMap]" attach="background" />
+			<ngt-primitive *args="[envMap]" attach="environment" />
+		}
+
+		<ngt-mesh>
+			<ngt-sphere-geometry />
+			<ngt-mesh-standard-material [metalness]="1" [roughness]="0.08" />
+		</ngt-mesh>
+	`,
+	imports: [NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Skybox {
+	protected skybox = cubeTextureResource(
+		() => ['px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png'] as const,
+		{ path: '/textures/cube/' },
+	);
+}
+```
+
+### Assigning imperatively to `scene.environment`
+
+```ts
+import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
+import { injectStore } from 'angular-three';
+import { cubeTextureResource } from 'angular-three-soba/loaders';
+
+@Component({
+	selector: 'app-env-setup',
+	template: ``,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class EnvSetup {
+	private store = injectStore();
+	private envMap = cubeTextureResource(() => ['px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png'] as const, {
+		path: '/textures/studio/',
+	});
+
+	constructor() {
+		effect((onCleanup) => {
+			const texture = this.envMap.value();
+			if (!texture) return;
+
+			const scene = this.store.snapshot.scene;
+			const previous = scene.environment;
+			scene.environment = texture;
+
+			onCleanup(() => {
+				if (scene.environment === texture) {
+					scene.environment = previous;
+				}
+			});
+		});
+	}
+}
+```
+
+## Options
+
+| Option       | Type                                        | Default                | Description                                                                      |
+| ------------ | ------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------- |
+| `path`       | `string`                                    | -                      | Base URL path prepended to each face filename via `CubeTextureLoader.setPath()`. |
+| `colorSpace` | `THREE.ColorSpace`                          | `THREE.SRGBColorSpace` | Color space applied to the loaded `THREE.CubeTexture`.                           |
+| `extensions` | `(loader: THREE.CubeTextureLoader) => void` | -                      | Custom configuration callback invoked on the `CubeTextureLoader` before loading. |
+| `onLoad`     | `(texture: THREE.CubeTexture) => void`      | -                      | Callback fired when the cube texture finishes loading.                           |
+| `injector`   | `Injector`                                  | -                      | Optional injector for dependency injection context.                              |
+
+## Static Methods
+
+- `cubeTextureResource.preload(files, options?)` - Preloads a six-face cubemap into the cache (`options` accepts `path`, `colorSpace`, and `extensions`).
+- `cubeTextureResource.clear(files)` - Clears the cached cubemap entry for the given six face URLs.
+
+```ts
+const faces = ['px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png'] as const;
+
+cubeTextureResource.preload(faces, { path: '/textures/cube/' });
+cubeTextureResource.clear(faces);
+```

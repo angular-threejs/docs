@@ -1,0 +1,11 @@
+---
+title: NgtsSVG
+description: angular-three-soba/abstractions NgtsSVG API
+---
+
+import ReferenceWrapper from '@ui/reference/reference-wrapper.astro';
+import Svg, { content, sceneGraphContent } from '@soba/abstractions/svg/svg?includeContent';
+
+<ReferenceWrapper path="soba/abstractions/svg" demoContent={content} demoSceneGraphContent={sceneGraphContent}>
+	<Svg client:only />
+</ReferenceWrapper>
