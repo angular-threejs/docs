@@ -9,9 +9,8 @@ import { HeroLogoSceneGraph } from './scene-graph';
 			[camera]="{ position: [0, 0, 5.4], fov: 38 }"
 			[dpr]="[1, 2]"
 			[gl]="{ alpha: true, antialias: true }"
-			(created)="ready.set(true)"
 		>
-			<app-hero-logo-scene-graph *canvasContent />
+			<app-hero-logo-scene-graph *canvasContent (rendered)="ready.set(true)" (contextLost)="ready.set(false)" />
 		</ngt-canvas>
 	`,
 	imports: [NgtCanvas, HeroLogoSceneGraph],

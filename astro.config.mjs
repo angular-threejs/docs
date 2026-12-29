@@ -136,6 +136,7 @@ export default defineConfig({
 			components: {
 				Banner: './src/components/ui/global-banner.astro',
 				Head: './src/components/ui/head.astro',
+				Hero: './src/components/ui/hero.astro',
 			},
 			plugins: [
 				ngtSidebar(),

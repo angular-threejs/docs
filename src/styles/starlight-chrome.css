@@ -24,6 +24,14 @@ pre,
 		'calt' 0;
 }
 
+.expressive-code .gutter .ln {
+	color: #8b95a6;
+}
+
+:root[data-theme='light'] .expressive-code .gutter .ln {
+	color: #525d70;
+}
+
 .expressive-code .gutter .ln,
 .ngt-tabular,
 .compat-table td,
@@ -309,17 +317,11 @@ starlight-tabs .tablist-wrapper ~ [role='tabpanel'] {
    6. Tables & API Badges
    -------------------------------------------------------------------------- */
 .sl-markdown-content table {
-	display: table;
+	display: block;
 	width: 100%;
+	overflow-x: auto;
 	border-collapse: collapse;
 	font-size: 0.875rem;
-}
-
-@media (max-width: 48rem) {
-	.sl-markdown-content table {
-		display: block;
-		overflow-x: auto;
-	}
 }
 
 .sl-markdown-content table th {
@@ -417,6 +419,11 @@ div.tp-dfwv {
 	div.tp-fldv_m {
 		margin: auto;
 	}
+}
+
+.ngt-stage div.tp-dfwv {
+	max-height: calc(100% - 1rem);
+	overflow-y: auto;
 }
 
 .sl-markdown-content astro-island[ng-version] {

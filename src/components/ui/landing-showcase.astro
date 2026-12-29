@@ -1,6 +1,6 @@
 ---
 interface Props {
-	eyebrow: string;
+	eyebrow?: string;
 	title: string;
 	accentWord?: string;
 	flip?: boolean;
@@ -16,7 +16,11 @@ const titleAfter = accentIndex >= 0 && accentWord ? title.slice(accentIndex + ac
 
 <section class="ngt-showcase not-content border-t border-[var(--ngt-border-subtle)] py-12 lg:py-16">
 	<header class="mb-6">
-		<p class="mb-2 font-mono text-xs font-medium tracking-wider text-[var(--ngt-axis-cyan)] uppercase">{eyebrow}</p>
+		{eyebrow && (
+			<p class="mb-2 font-mono text-xs font-medium tracking-wider text-[var(--ngt-axis-cyan)] uppercase">
+				{eyebrow}
+			</p>
+		)}
 		<h2 class="text-2xl font-bold tracking-tight text-[var(--sl-color-white)] md:text-3xl">
 			{titleBefore}
 			{titleAccent && <span class="ngt-hero-accent">{titleAccent}</span>}
@@ -28,7 +32,12 @@ const titleAfter = accentIndex >= 0 && accentWord ? title.slice(accentIndex + ac
 	</header>
 
 	<div class="grid grid-cols-1 gap-0 overflow-hidden rounded-[var(--ngt-radius-stage)] border border-[var(--ngt-border-strong)] bg-[var(--ngt-surface-1)] lg:grid-cols-12">
-		<div class:list={['flex flex-col lg:col-span-5', flip ? 'lg:order-2' : 'lg:order-1']}>
+		<div
+			class:list={[
+				'ngt-stage flex flex-col !rounded-none !border-0 lg:col-span-5',
+				flip ? 'lg:order-2' : 'lg:order-1',
+			]}
+		>
 			<div class="ngt-stage-bar">
 				<span class="ngt-stage-hint">Live Preview</span>
 				<span class="ngt-stage-badge">WebGL · Interactive</span>
@@ -52,31 +61,6 @@ const titleAfter = accentIndex >= 0 && accentWord ? title.slice(accentIndex + ac
 </section>
 
 <style is:global>
-	.page:has(.ngt-hero) {
-		background-color: var(--sl-color-bg);
-		background-image:
-			radial-gradient(ellipse 68% 42% at 50% 0%, var(--ngt-hero-glow), transparent 72%),
-			linear-gradient(to right, var(--ngt-grid-line) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--ngt-grid-line) 1px, transparent 1px);
-		background-size:
-			100% 100%,
-			36px 36px,
-			36px 36px;
-		background-position:
-			center top,
-			center top,
-			center top;
-	}
-
-	main:has(.ngt-hero) > .content-panel:has(#_top) {
-		display: none;
-	}
-
-	main:has(.ngt-hero) > .content-panel:has(.ngt-hero) {
-		border-top: 0;
-		padding-top: 0;
-	}
-
 	.ngt-btn-primary,
 	.ngt-btn-secondary {
 		display: inline-flex;

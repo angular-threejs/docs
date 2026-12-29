@@ -5,9 +5,10 @@ import {
 	DestroyRef,
 	ElementRef,
 	inject,
+	output,
 	viewChild,
 } from '@angular/core';
-import { beforeRender, extend } from 'angular-three';
+import { beforeRender, extend, injectStore } from 'angular-three';
 import { NgtsOrbitControls } from 'angular-three-soba/controls';
 import {
 	AmbientLight,
@@ -66,13 +67,18 @@ const LOGO_SCALE = 0.0036;
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroLogoSceneGraph {
+	readonly rendered = output<void>();
+	readonly contextLost = output<void>();
+
 	protected readonly logoScale = LOGO_SCALE;
 	protected readonly logoParts: LogoPart[] = [];
 	protected readonly orbitOptions;
 
 	private readonly logoGroupRef = viewChild<ElementRef<Group>>('logoGroup');
-	private readonly prefersReducedMotion =
+	private readonly store = injectStore();
+	private prefersReducedMotion =
 		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	private hasEmittedRendered = false;
 
 	constructor() {
 		extend({ Group, Mesh, LineSegments, AmbientLight, DirectionalLight, PointLight });
@@ -157,19 +163,44 @@ export class HeroLogoSceneGraph {
 			});
 		}
 
-		if (!this.prefersReducedMotion) {
-			beforeRender(({ clock }) => {
-				const group = this.logoGroupRef()?.nativeElement;
-				if (!group) return;
-				const elapsed = clock.getElapsedTime();
-				group.position.y = Math.sin(elapsed * 1.0) * 0.06;
-				group.rotation.y = -0.22 + Math.sin(elapsed * 0.55) * 0.26;
-				group.rotation.x = 0.08 + Math.cos(elapsed * 0.45) * 0.06;
-				group.rotation.z = Math.sin(elapsed * 0.4) * 0.02;
-			});
-		}
+		const destroyRef = inject(DestroyRef);
 
-		inject(DestroyRef).onDestroy(() => {
+		const mediaQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+		const onMotionChange = (event: MediaQueryListEvent) => {
+			this.prefersReducedMotion = event.matches;
+		};
+		mediaQuery?.addEventListener('change', onMotionChange);
+
+		const domElement = this.store.snapshot.gl?.domElement;
+		const onContextLost = () => {
+			this.hasEmittedRendered = false;
+			this.contextLost.emit();
+		};
+		const onContextRestored = () => {
+			this.hasEmittedRendered = false;
+		};
+		domElement?.addEventListener('webglcontextlost', onContextLost);
+		domElement?.addEventListener('webglcontextrestored', onContextRestored);
+
+		beforeRender(({ clock }) => {
+			const group = this.logoGroupRef()?.nativeElement;
+			if (!group) return;
+			if (!this.hasEmittedRendered) {
+				this.hasEmittedRendered = true;
+				this.rendered.emit();
+			}
+			if (this.prefersReducedMotion) return;
+			const elapsed = clock.getElapsedTime();
+			group.position.y = Math.sin(elapsed * 1.0) * 0.06;
+			group.rotation.y = -0.22 + Math.sin(elapsed * 0.55) * 0.26;
+			group.rotation.x = 0.08 + Math.cos(elapsed * 0.45) * 0.06;
+			group.rotation.z = Math.sin(elapsed * 0.4) * 0.02;
+		});
+
+		destroyRef.onDestroy(() => {
+			mediaQuery?.removeEventListener('change', onMotionChange);
+			domElement?.removeEventListener('webglcontextlost', onContextLost);
+			domElement?.removeEventListener('webglcontextrestored', onContextRestored);
 			for (const part of this.logoParts) {
 				part.geometry.dispose();
 				part.edgesGeometry.dispose();

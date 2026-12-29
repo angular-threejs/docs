@@ -46,8 +46,11 @@
 	--ngt-surface-1: #111319;
 	--ngt-surface-2: #171a22;
 	--ngt-stage-bg: #0d0f14;
-	--ngt-border-subtle: rgba(255, 255, 255, 0.09);
-	--ngt-border-strong: rgba(255, 255, 255, 0.16);
+	--ngt-border-subtle: rgba(255, 255, 255, 0.11);
+	--ngt-border-strong: #5c667a;
+	--ngt-axis-x: #fb7185;
+	--ngt-axis-y: #4ade80;
+	--ngt-axis-z: #38bdf8;
 	--ngt-axis-cyan: #22d3ee;
 	--ngt-axis-cyan-soft: rgba(34, 211, 238, 0.12);
 	--ngt-grid-line: rgba(255, 255, 255, 0.04);
@@ -73,8 +76,11 @@
 	--ngt-surface-1: #ffffff;
 	--ngt-surface-2: #eef0f5;
 	--ngt-stage-bg: #f1f3f7;
-	--ngt-border-subtle: rgba(15, 23, 42, 0.09);
-	--ngt-border-strong: rgba(15, 23, 42, 0.16);
+	--ngt-border-subtle: rgba(15, 23, 42, 0.12);
+	--ngt-border-strong: #7d8799;
+	--ngt-axis-x: #be123c;
+	--ngt-axis-y: #15803d;
+	--ngt-axis-z: #0369a1;
 	--ngt-axis-cyan: #0e7490;
 	--ngt-axis-cyan-soft: rgba(14, 116, 144, 0.09);
 	--ngt-grid-line: rgba(15, 23, 42, 0.045);
