@@ -1,0 +1,122 @@
+---
+title: Angular Three 5.5.0
+excerpt: Angular Three 5.5.0 adds Soba asset loaders and NgtsSVG, live-mutable postprocessing props, and NgtSelection parity — alongside refreshed docs.
+date: 2026-12-29
+authors:
+    - chau
+tags:
+    - angular
+    - three
+    - release
+featured: true
+---
+
+Angular Three 5.5.0 is out. This release rounds out asset loading and export in `angular-three-soba`, makes `angular-three-postprocessing` options mutate effects in place instead of rebuilding them, and brings `NgtSelection` / `NgtSelect` to full parity with `react-postprocessing`. We also refreshed the documentation site with a new Studio Graphite theme and cleaner reading layout.
+
+## Soba loaders, `NgtsSVG`, and `exportGLTF`
+
+`angular-three-soba/loaders` picks up seven new utilities covering compressed textures, video streams, media capture, cubemaps, SVGs, and scene export:
+
+- **[`ktx2Resource`](/reference/soba/loaders/ktx2-resource/):** Loads Basis Universal `.ktx2` textures with renderer-scoped `KTX2Loader` caching, idle worker-pool disposal, and `setBasisPath` / `preload` / `clear` helpers.
+- **[`videoTextureResource`](/reference/soba/loaders/video-texture-resource/):** Streams `<video>` URLs and `MediaStream` sources into a `THREE.VideoTexture` with automatic teardown. For `.m3u8` HLS streams outside native Safari playback, pass a consumer-owned `loadHls` loader backed by the optional `hls.js` (`^1.5.17`) peer dependency.
+- **[`screenVideoTextureResource`](/reference/soba/loaders/screen-video-texture-resource/)** & **[`webcamVideoTextureResource`](/reference/soba/loaders/webcam-video-texture-resource/):** Imperative `start()` / `stop()` / `destroy()` capture resources over `getDisplayMedia` and `getUserMedia` with automatic track-ended cleanup.
+- **[`cubeTextureResource`](/reference/soba/loaders/cube-texture-resource/):** Loads 6-face `THREE.CubeTexture` sets with `path`, `colorSpace`, `reload()`, and static `preload` / `clear`.
+- **[`svgResource`](/reference/soba/loaders/svg-resource/):** Parses SVG URLs (cached) or inline `{ svg: string }` payloads via `SVGLoader`.
+- **[`exportGLTF`](/reference/soba/loaders/export-gltf/):** Async helper that exports any `THREE.Object3D` (or array of objects) to a binary `.glb` or JSON `.gltf` `File`.
+
+In `angular-three-soba/abstractions`, **[`NgtsSVG`](/reference/soba/abstractions/svg/)** (`<ngts-svg>`) turns an SVG URL, inline `{ svg: string }`, or pre-parsed `SVGResult` directly into scene meshes with fill/stroke toggles, opacity overrides, depth strategies (`'renderOrder'` or `'offset'`), and pointer events.
+
+```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, viewChild } from '@angular/core';
+import { NgtsSVG } from 'angular-three-soba/abstractions';
+import { exportGLTF, ktx2Resource, videoTextureResource } from 'angular-three-soba/loaders';
+import * as THREE from 'three';
+
+@Component({
+	template: `
+		<ngt-group #root>
+			<ngts-svg [src]="{ svg: emblem }" [options]="{ scale: 0.02, depth: 'offset' }" />
+
+			@if (texture.value(); as map) {
+				<ngt-mesh [position.x]="2.5">
+					<ngt-plane-geometry />
+					<ngt-mesh-basic-material [map]="map" />
+				</ngt-mesh>
+			}
+		</ngt-group>
+	`,
+	imports: [NgtsSVG],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AssetScene {
+	protected rootRef = viewChild.required<ElementRef<THREE.Group>>('root');
+	protected emblem = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#38bdf8" /></svg>`;
+
+	protected texture = ktx2Resource(() => '/textures/albedo.ktx2');
+	protected stream = videoTextureResource(() => 'https://example.com/live.m3u8', {
+		loadHls: () => import('hls.js'),
+	});
+
+	async saveGlb() {
+		return exportGLTF(this.rootRef().nativeElement, { name: 'asset-scene' });
+	}
+}
+```
+
+## Live-mutable postprocessing props
+
+Previously, changing `[options]` on many `angular-three-postprocessing` effects reconstructed the underlying `Effect` instance and triggered a composer pass rebuild. Starting in 5.5.0, non-structural options mutate existing `Effect` instances in place—so driving sliders or signals on `NgtpFXAA`, `NgtpScanline`, `NgtpSepia`, `NgtpColorDepth`, `NgtpToneMapping`, `NgtpSMAA`, `NgtpLUT`, `NgtpSSAO`, `NgtpGodRays`, `NgtpGrid`, `NgtpOutline`, `NgtpSelectiveBloom`, `NgtpDepthOfField`, `NgtpAutofocus`, `NgtpTexture`, and `NgtpASCII` no longer tears down passes on every tweak.
+
+A few highlights from the update:
+
+- **Shared `NgtpEffect` hostDirective & `opacity`:** `NgtpColorAverage` and `NgtpASCII` now host `NgtpEffect` (`[blendFunction]`, `[opacity]`), and effects that manage their own instances (`NgtpLUT`, `NgtpSSAO`, `NgtpGodRays`, `NgtpGrid`, `NgtpOutline`, `NgtpSelectiveBloom`, `NgtpDepthOfField`, `NgtpAutofocus`, `NgtpTexture`) expose live `opacity` in `[options]`.
+- **Newly exposed live options:** `FXAA` (`minEdgeThreshold`, `maxEdgeThreshold`, `subpixelQuality`, `samples`), `Scanline` (`scrollSpeed`), `ToneMapping` (`adaptive`, `maxLuminance`, `middleGrey`, `averageLuminance`, `resolution`, `minLuminance`, `adaptationRate`), `SMAA` (`edgeDetectionMode`, `predicationMode`, live `applyPreset()`), `LUT` (`lut`, `inputColorSpace`, `tetrahedralInterpolation`), and `ColorDepth` (`bits` mapped to `bitDepth`).
+- **Custom `Effect` class accessors:** Direct property getters and setters on `ASCIIEffect`, `LensFlareEffect`, `RampEffect`, `TiltShift2Effect`, and `WaterEffect` for imperative control when you hold a ref to the underlying effect.
+
+See the updated [Postprocessing overview](/reference/postprocessing/introduction/) and individual effect pages for the full live-mutable vs. structural breakdown.
+
+## `NgtSelection` and `[selectExclude]` parity
+
+`NgtSelection` (`NgtSelectionApi` + `NgtSelect`) in `angular-three` has been updated to match `react-postprocessing`'s selection model:
+
+- **Any `Object3D` host:** `[select]` is no longer limited to `ngt-mesh` and `ngt-group`. It works on `ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-points`, `ngt-primitive`, and custom `extend()`ed classes, collecting any `Mesh`, `Line`, or `Points` (and subclasses) in the subtree.
+- **Subtree opt-out with nested opt-back-in:** Mark any object or group with `selectExclude` to prune it from ancestor `[select]` traversals, and put an explicit `select` on a descendant inside that excluded group to opt it back in.
+- **Ref-counted overlapping claims & disabled-context cleanup:** Overlapping `[select]` directives share ref-counted claims so releasing one never drops another's selection or removes manual `NgtSelectionApi.update()` entries. Toggling `[selection]="false"` hides `selected()` while still cleaning up destroyed or deselected children.
+- **Dev-mode warnings:** Clear console warnings when `[select]` / `[selectExclude]` is placed on a non-`Object3D` host or when `[select]` has no ancestor `NgtSelectionApi`.
+
+```angular-html
+<ngt-group selection>
+	<ngt-group select>
+		<ngt-mesh [position.x]="-1.5">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material />
+		</ngt-mesh>
+
+		<ngt-group selectExclude>
+			<ngt-mesh>
+				<ngt-sphere-geometry />
+				<ngt-mesh-standard-material />
+			</ngt-mesh>
+
+			<!-- Opts back in despite the excluded parent group -->
+			<ngt-mesh select [position.x]="1.5">
+				<ngt-torus-knot-geometry />
+				<ngt-mesh-standard-material />
+			</ngt-mesh>
+		</ngt-group>
+	</ngt-group>
+</ngt-group>
+```
+
+Check out the updated [NgtSelection reference](/reference/core/selection/) for details.
+
+## Refreshed docs
+
+If the site looks different today, we also shipped a Studio Graphite refresh for the docs—self-hosted Space Grotesk, Plus Jakarta Sans, and Geist Mono fonts, a live 3D landing hero, unified `56rem` reading alignment across callouts, code blocks, tables, and interactive previews, and cleaner demo chrome.
+
+## Upgrading
+
+Update `angular-three` and any companion packages you use to `5.5.0` (keep all Angular Three packages on the same major). No breaking changes were introduced; if you stream `.m3u8` HLS videos with `videoTextureResource` on browsers without native HLS support, install the optional `hls.js` (`^1.5.17`) peer dependency.
+
+See the [installation guide](/learn/getting-started/installation/) and [compatibility matrix](/learn/getting-started/installation/#compatibility-matrix) for supported dependency ranges, or read the full release notes on GitHub: [v5.5.0](https://github.com/angular-threejs/angular-three/releases/tag/v5.5.0).
