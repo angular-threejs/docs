@@ -1,6 +1,6 @@
 ---
 title: Angular Three v5.5
-excerpt: Highlights from Angular Three 5.0 through 5.5 — NgtsSVG & Soba loaders, *parent + *args + @if composition, live-mutable postprocessing & stylized effects, NgtpEffectGroup, GPU depth picking, NgtSelection parity, Soba ergonomics, and more.
+excerpt: 'Highlights from Angular Three 5.0 through 5.5: NgtsSVG & Soba loaders, *parent + *args + @if composition, live-mutable postprocessing & stylized effects, NgtpEffectGroup, GPU depth picking, NgtSelection parity, Soba ergonomics, and more.'
 date: 2026-12-29
 authors:
     - chau
@@ -13,7 +13,7 @@ featured: true
 
 import BlogDemo from '@ui/blog-demo.astro';
 
-Angular Three 5.5.0 is out. Since [Angular Three 5.0 and 5.1](/blog/v5/), we shipped four consecutive releases (`5.2.0` through `5.5.0`) across Core, Soba, Postprocessing, Rapier, the plugin, and the docs site. Here are the highlights from `5.0.0` through `5.5.0`—what changed, why it matters, and live previews you can poke at right on the page.
+Angular Three 5.5.0 is out. Since [Angular Three 5.0 and 5.1](/blog/v5/), we shipped four consecutive releases (`5.2.0` through `5.5.0`) across Core, Soba, Postprocessing, Rapier, the plugin, and the docs site. Here are the highlights from `5.0.0` through `5.5.0`: what changed, why it matters, and live previews you can poke at right on the page.
 
 ## `NgtsSVG`, Soba Loaders, and `exportGLTF`
 
@@ -38,7 +38,7 @@ Try the full [Soba Loaders & Assets showcase](https://demo.angularthree.org/soba
 
 Because Angular only allows one structural directive per element, attaching a dynamically constructed object to an arbitrary scene target requires nesting [`*parent`](/reference/core/parent/) and [`*args`](/reference/core/args/) with an `<ng-container>` (often with `@if` in between).
 
-Previously, both directives acted as independent one-shot injectors: once the outer directive rendered on initial mount, it marked itself consumed. Whenever an inner `*args` signal changed—reconstructing the Three.js object—or an `@if` toggled off and back on, the outer `*parent` stayed consumed and the rebuilt mesh silently dropped back to the template's default parent (or lost its constructor arguments). Upward injector walks could also leak an unconsumed outer directive onto unrelated siblings or grandchildren.
+Previously, both directives acted as independent one-shot injectors: once the outer directive rendered on initial mount, it marked itself consumed. Whenever an inner `*args` signal changed (reconstructing the Three.js object) or an `@if` toggled off and back on, the outer `*parent` stayed consumed and the rebuilt mesh silently dropped back to the template's default parent (or lost its constructor arguments). Upward injector walks could also leak an unconsumed outer directive onto unrelated siblings or grandchildren.
 
 `5.3.0` ([angular-threejs/angular-three#107](https://github.com/angular-threejs/angular-three/pull/107)) rewrote directive coordination so composition works reliably in both nesting orders:
 
@@ -46,7 +46,7 @@ Previously, both directives acted as independent one-shot injectors: once the ou
 - **Clean `@if` toggles and isolation:** Structural comment-anchor tracking and nearest-match lookup let `@if` blocks release and re-claim the outer directive on re-entry without ever leaking onto siblings or grandchildren.
 - **Portal container provenance:** In the same release, [`NgtPortal`](/reference/core/portal/) preserves parent-owned container stores (like `store.scene()` or declarative groups) while still isolating standalone virtual scenes and groups.
 
-In the demo below, the vinyl record is declared at the scene root—outside both turntables. Switch decks (`*parent`), swap between a 12″ LP and 7″ single (`*args`), or eject and reload (`@if`): the record stays locked to the active spinning platter instead of dropping to the origin between decks. See the full [Kinetic Bay showcase](https://demo.angularthree.org/misc/kinetic-bay) for dual-order `*parent`/`*args` composition alongside live `NgtPortal` switching.
+In the demo below, the vinyl record is declared at the scene root, outside both turntables. Switch decks (`*parent`), swap between a 12″ LP and 7″ single (`*args`), or eject and reload (`@if`): the record stays locked to the active spinning platter instead of dropping to the origin between decks. See the full [Kinetic Bay showcase](https://demo.angularthree.org/misc/kinetic-bay) for dual-order `*parent`/`*args` composition alongside live `NgtPortal` switching.
 
 <BlogDemo demo="parent-args" hint='Switch decks (*parent), swap 7"/12" vinyl (*args), or eject (@if)' />
 
@@ -62,7 +62,7 @@ In the demo below, the vinyl record is declared at the scene root—outside both
 
 ## Live-Mutable Postprocessing Props & Stylized Effects
 
-Previously, changing a postprocessing `[options]` input often tore down and recreated the underlying `Effect` and rebuilt composer passes—causing visible hitches whenever you wired a slider, animation, or signal into an effect. Across `5.4.0` and `5.5.0`, `angular-three-postprocessing` fixes that and expands its stylized toolkit:
+Previously, changing a postprocessing `[options]` input often tore down and recreated the underlying `Effect` and rebuilt composer passes, causing visible hitches whenever you wired a slider, animation, or signal into an effect. Across `5.4.0` and `5.5.0`, `angular-three-postprocessing` fixes that and expands its stylized toolkit:
 
 - **In-place option mutation:** Non-structural `[options]` updates now mutate the existing `Effect` instance directly instead of recreating effect instances or rebuilding the composer's pass list.
 - **Four new stylized effects:** Added [`NgtpHalftone`](/reference/postprocessing/halftone/), [`NgtpKuwahara`](/reference/postprocessing/kuwahara/), [`NgtpLinocut`](/reference/postprocessing/linocut/), and [`NgtpSharpness`](/reference/postprocessing/sharpness/) for graphic, painterly, and print-style looks.
@@ -70,7 +70,7 @@ Previously, changing a postprocessing `[options]` input often tore down and recr
 
 Check out the standalone showcases on `demo.angularthree.org`: [Halftone](https://demo.angularthree.org/postprocessing/halftone), [Kuwahara](https://demo.angularthree.org/postprocessing/kuwahara), [Linocut](https://demo.angularthree.org/postprocessing/linocut), [ShockWave](https://demo.angularthree.org/postprocessing/shockwave), and [Depth Picking & Stylized Lab](https://demo.angularthree.org/postprocessing/depth-picking-lab), or read the [Postprocessing overview](/reference/postprocessing/introduction/).
 
-<BlogDemo demo="halftone" hint="Adjust shape, radius, scatter & greyscale — options mutate in place" />
+<BlogDemo demo="halftone" hint="Adjust shape, radius, scatter & greyscale (options mutate in place)" />
 
 ```angular-html
 <ngtp-effect-composer>
@@ -121,9 +121,9 @@ See both running together in [Depth Picking & Stylized Lab](https://demo.angular
 
 ## `NgtSelection` & `[selectExclude]` Parity
 
-Real 3D assemblies are nested hierarchies—like a glowing reactor core tucked inside a structural containment cage that sits inside a glowing outer frame. Splitting that hierarchy just to control which meshes receive selective bloom breaks transforms and animations. `5.5.0` brings [`NgtSelection`](/reference/core/selection/) (`NgtSelectionApi` + `NgtSelect`) to full parity with `react-postprocessing`:
+Real 3D assemblies are nested hierarchies, like a glowing reactor core tucked inside a structural containment cage that sits inside a glowing outer frame. Splitting that hierarchy just to control which meshes receive selective bloom breaks transforms and animations. `5.5.0` brings [`NgtSelection`](/reference/core/selection/) (`NgtSelectionApi` + `NgtSelect`) to full parity with `react-postprocessing`:
 
-- **Any Three.js `Object3D` host:** `[select]` now attaches cleanly to `ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-points`, `ngt-primitive`, and custom `extend()`ed classes—not just standard meshes.
+- **Any Three.js `Object3D` host:** `[select]` now attaches cleanly to `ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-points`, `ngt-primitive`, and custom `extend()`ed classes, not just standard meshes.
 - **Scoped exclusion with nested opt-back-in:** `[selectExclude]` prunes a subtree from an ancestor's selection while still letting a nested `[select]` inside that subtree opt back in.
 - **Ref-counted claims & clean teardown:** Overlapping claims are ref-counted so manual `update()` entries survive directive toggles, and setting `[selection]="false"` cleans up cleanly.
 
@@ -146,10 +146,10 @@ See the full [Selective Bloom demo](https://demo.angularthree.org/postprocessing
 
 ## Soba Vanilla Wrappers & Core Ergonomics
 
-Between `5.3.0` and `5.4.0`, `angular-three-soba` added twenty everyday primitives with **zero new peer dependencies**—reducing the amount of imperative Three.js setup you have to rewrite per project:
+Between `5.3.0` and `5.4.0`, `angular-three-soba` added twenty everyday primitives with **zero new peer dependencies**, reducing the amount of imperative Three.js setup you have to rewrite per project:
 
-- **Vanilla wrappers (`5.3.0`):** [`NgtsStars`](/reference/soba/staging/stars/), [`NgtsTrail`](/reference/soba/staging/trail/), [`NgtsOutlines`](/reference/soba/abstractions/outlines/), [`NgtsSpriteAnimator`](/reference/soba/abstractions/sprite-animator/), [`NgtsMeshDiscardMaterial`](/reference/soba/materials/mesh-discard-material/), [`NgtsFisheye`](/reference/soba/cameras/fisheye/), and the typed [`shaderMaterial`](/reference/soba/shaders/shader-material/) helper — try them in the [Vanilla Wrappers showcase](https://demo.angularthree.org/soba/vanilla-wrappers).
-- **Core ergonomics (`5.4.0`):** [`NgtsImage`](/reference/soba/abstractions/image/) + `ImageMaterial`, [`NgtsClone`](/reference/soba/abstractions/clone/), [`NgtsRoundedBoxGeometry`](/reference/soba/abstractions/rounded-box-geometry/), [`NgtsScreenSpace`](/reference/soba/abstractions/screen-space/), [`NgtsScreenSizer`](/reference/soba/abstractions/screen-sizer/), [`NgtsScreenQuad`](/reference/soba/abstractions/screen-quad/), [`NgtsHUD`](/reference/soba/staging/hud/), [`NgtsResize`](/reference/soba/staging/resize/), [`NgtsPerformanceMonitor`](/reference/soba/performances/performance-monitor/), [`meshBounds`](/reference/soba/performances/mesh-bounds/), [`NgtsPresentationControls`](/reference/soba/controls/presentation-controls/), [`aspect`](/reference/soba/misc/aspect/), and [`cursor`](/reference/soba/misc/cursor/) — try them in the [Core Ergonomics showcase](https://demo.angularthree.org/soba/core-ergonomics).
+- **Vanilla wrappers (`5.3.0`):** [`NgtsStars`](/reference/soba/staging/stars/), [`NgtsTrail`](/reference/soba/staging/trail/), [`NgtsOutlines`](/reference/soba/abstractions/outlines/), [`NgtsSpriteAnimator`](/reference/soba/abstractions/sprite-animator/), [`NgtsMeshDiscardMaterial`](/reference/soba/materials/mesh-discard-material/), [`NgtsFisheye`](/reference/soba/cameras/fisheye/), and the typed [`shaderMaterial`](/reference/soba/shaders/shader-material/) helper. Try them in the [Vanilla Wrappers showcase](https://demo.angularthree.org/soba/vanilla-wrappers).
+- **Core ergonomics (`5.4.0`):** [`NgtsImage`](/reference/soba/abstractions/image/) + `ImageMaterial`, [`NgtsClone`](/reference/soba/abstractions/clone/), [`NgtsRoundedBoxGeometry`](/reference/soba/abstractions/rounded-box-geometry/), [`NgtsScreenSpace`](/reference/soba/abstractions/screen-space/), [`NgtsScreenSizer`](/reference/soba/abstractions/screen-sizer/), [`NgtsScreenQuad`](/reference/soba/abstractions/screen-quad/), [`NgtsHUD`](/reference/soba/staging/hud/), [`NgtsResize`](/reference/soba/staging/resize/), [`NgtsPerformanceMonitor`](/reference/soba/performances/performance-monitor/), [`meshBounds`](/reference/soba/performances/mesh-bounds/), [`NgtsPresentationControls`](/reference/soba/controls/presentation-controls/), [`aspect`](/reference/soba/misc/aspect/), and [`cursor`](/reference/soba/misc/cursor/). Try them in the [Core Ergonomics showcase](https://demo.angularthree.org/soba/core-ergonomics).
 
 <BlogDemo demo="image" hint="Drag sliders to tweak zoom, radius, grayscale & aspect ratio" />
 
@@ -160,7 +160,7 @@ Between `5.3.0` and `5.4.0`, `angular-three-soba` added twenty everyday primitiv
 ## And more...
 
 - **Angular library builder & strict peer compatibility (`5.0.0`–`5.2.0`):** Migrated every package to `@angular/build:library` (requiring Angular `>=22.3.2 <23.0.0`), widened Three.js support to `r157–r187`, fixed projected content surviving `@if` toggles so conditional wrappers don't prematurely destroy projected Three.js objects, audited strict `pnpm` peer ranges (widening `n8ao` to v1/v2 and `camera-controls` to v2/v3), and updated `angular-three-plugin` for Nx 24 + `angular-three-ecctrl` in `aux`. See the [v5.0/v5.1 post](/blog/v5/).
-- **Rapier physics parity (`5.3.0`–`5.4.0`):** Eliminated duplicate auto-colliders and nested boundary leaks in `NgtrMeshCollider`, split transform/velocity/option channels so editing body options no longer wipes velocity or wakes sleeping bodies, added 15-shape scaling, fixed `NgtrRoundConvexHullArgs` and Rapier `0.21.0` joint limits, fixed instanced custom colliders, and separated `collisionExit` vs. `intersectionExit` callbacks in [`NgtrRigidBody`](/reference/rapier/rigid-body/) and [`NgtrColliders`](/reference/rapier/colliders/) — see [Rapier Parity Fixes](https://demo.angularthree.org/rapier/parity-fixes) and [Lusion Connectors](https://demo.angularthree.org/rapier/lusion-connectors).
+- **Rapier physics parity (`5.3.0`–`5.4.0`):** Eliminated duplicate auto-colliders and nested boundary leaks in `NgtrMeshCollider`, split transform/velocity/option channels so editing body options no longer wipes velocity or wakes sleeping bodies, added 15-shape scaling, fixed `NgtrRoundConvexHullArgs` and Rapier `0.21.0` joint limits, fixed instanced custom colliders, and separated `collisionExit` vs. `intersectionExit` callbacks in [`NgtrRigidBody`](/reference/rapier/rigid-body/) and [`NgtrColliders`](/reference/rapier/colliders/). See [Rapier Parity Fixes](https://demo.angularthree.org/rapier/parity-fixes) and [Lusion Connectors](https://demo.angularthree.org/rapier/lusion-connectors).
 - **New optics & shader demos (`5.3.0`–`5.5.0`):** Added standalone showcases for [LUT Sunset Island](https://demo.angularthree.org/postprocessing/lut), [Lens Flare](https://demo.angularthree.org/postprocessing/lensflare), [GPGPU Curl Noise](https://demo.angularthree.org/misc/gpgpu-curl-noise), [Diamond Refraction](https://demo.angularthree.org/misc/diamond-refraction), and [Spotlight Shadows](https://demo.angularthree.org/misc/spotlight-shadows).
 - **Refreshed docs:** Updated the docs site with a live 3D landing hero, unified alignment across callouts, code blocks, tables, and live previews, and cleaner demo chrome.
 

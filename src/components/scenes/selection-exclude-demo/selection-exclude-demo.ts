@@ -34,7 +34,7 @@ import * as THREE from 'three';
 			</ngt-mesh>
 		</ngt-group>
 
-		<!-- Outer reactor assembly — always selected for selective bloom -->
+		<!-- Outer reactor assembly: always selected for selective bloom -->
 		<ngt-group select>
 			<!-- Top glowing cyan plasma flux ring -->
 			<ngt-group #topRing [position.y]="1.05">
