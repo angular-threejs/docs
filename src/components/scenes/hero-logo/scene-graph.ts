@@ -6,6 +6,7 @@ import {
 	ElementRef,
 	inject,
 	output,
+	signal,
 	viewChild,
 } from '@angular/core';
 import { beforeRender, extend, injectStore } from 'angular-three';
@@ -35,6 +36,52 @@ const ANGULAR_THREE_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="8
 <path fill-rule="evenodd" clip-rule="evenodd" d="M332.524 0L31.1795 649.476L0 153.97L332.524 0ZM310.907 34.9365L322.448 10.0686L278.414 30.458L279.753 55.2862L310.907 34.9365ZM307.007 43.3399L296.282 66.4511L282.422 59.3987L307.007 43.3399ZM294.216 70.9015L282.014 97.1947L280.211 63.7749L294.216 70.9015ZM277.149 107.678L266.415 130.808L214.307 104.293L274.833 64.7576L277.149 107.678ZM264.349 135.259L254.908 155.601L216.001 181.058L212.096 108.669L264.349 135.259ZM251.004 164.015L236.883 194.442L218.667 185.173L251.004 164.015ZM234.818 198.893L218.823 233.357L216.459 189.551L234.818 198.893ZM214.427 242.831L207.378 258.019L151.04 229.35L211.566 189.815L214.427 242.831ZM205.039 263.058L197.754 278.756L153.923 307.386L149.986 235.031L205.039 263.058ZM193.854 287.159L177.578 322.232L156.546 311.529L193.854 287.159ZM175.513 326.682L157.073 366.416L154.348 315.912L175.513 326.682ZM152.676 375.889L148.073 385.808L88.9282 355.711L149.454 316.176L152.676 375.889ZM146.008 390.258L143.578 395.494L90.4983 430.165L86.717 360.087L146.008 390.258ZM138.132 407.229L119.195 448.034L94.7247 435.582L138.132 407.229ZM117.13 452.484L93.9146 502.507L90.5139 438.94L117.13 452.484ZM86.4459 518.601L87.3299 516.696L26.0102 485.493L30.4455 555.18L86.4459 518.601ZM82.546 527.004L59.8904 575.822L30.8177 561.028L30.8033 560.803L82.546 527.004ZM31.1795 566.714L57.8251 580.272L35.1519 629.128L31.1795 566.714ZM25.2041 472.828L20.899 405.185L81.5182 436.032L25.2041 472.828ZM15.7297 323.965L20.2333 394.726L79.1547 356.239L15.7297 323.965ZM10.5556 242.67L15.1211 314.403L74.7947 275.359L10.5556 242.67ZM9.32593 223.349L10.005 234.018L70.4309 194.548L6.00282 161.763L9.32593 223.349ZM7.09606 156.087L68.1855 127.801L71.4507 188.835L7.09606 156.087ZM72.9742 125.583L82.356 121.239L136.916 149.003L76.3438 188.568L72.9742 125.583ZM88.0164 118.618L136.5 96.1689L139.114 144.62L88.0164 118.618ZM141.288 93.952L163.219 83.7971L204.533 104.821L144.007 144.356L141.288 93.952ZM168.879 81.1762L204.807 64.5402L206.745 100.444L168.879 81.1762ZM209.595 62.3233L244.081 46.355L272.164 60.6452L211.638 100.18L209.595 62.3233ZM249.742 43.734L273.127 32.9058L274.377 56.27L249.742 43.734ZM12.5743 238.196L73.1 198.661L77.0024 270.981L12.5743 238.196ZM21.2977 399.887L81.8239 360.352L85.7261 432.672L21.2977 399.887ZM207.203 108.933L211.108 181.323L146.673 148.47L207.203 108.933ZM81.8956 270.717L77.9932 198.396L142.422 231.181L81.8956 270.717ZM84.5615 274.831L145.093 235.293L149.033 307.702L84.5615 274.831ZM82.3539 279.209L146.788 312.062L86.259 351.599L82.3539 279.209ZM77.4607 279.473L81.3659 351.863L16.9339 319.076L77.4607 279.473ZM208.9 185.701L148.369 225.239L144.429 152.829L208.9 185.701ZM79.0103 192.682L139.539 153.146L143.475 225.5L79.0103 192.682ZM89.4919 511.565L27.0581 479.795L85.7409 441.451L89.4919 511.565Z" fill="#ffffff"/>
 </svg>`;
 
+type HeroTheme = 'dark' | 'light';
+
+interface HeroMeshPalette {
+	color: string;
+	emissive: string;
+	emissiveIntensity: number;
+	metalness: number;
+	roughness: number;
+}
+
+interface HeroEdgePalette {
+	color: string;
+	opacity: number;
+}
+
+interface HeroPalette {
+	ambient: number;
+	shield: HeroMeshPalette;
+	shieldEdge: HeroEdgePalette;
+	accent: HeroMeshPalette;
+	accentEdge: HeroEdgePalette;
+}
+
+const HERO_PALETTES: Record<HeroTheme, HeroPalette> = {
+	dark: {
+		ambient: 0.95,
+		shield: { color: '#2a2f3d', emissive: '#1b1f29', emissiveIntensity: 0.4, metalness: 0.35, roughness: 0.34 },
+		shieldEdge: { color: '#e4e8f0', opacity: 0.92 },
+		accent: { color: '#9333ea', emissive: '#581c87', emissiveIntensity: 0.45, metalness: 0.32, roughness: 0.3 },
+		accentEdge: { color: '#d8b4fe', opacity: 0.95 },
+	},
+	light: {
+		ambient: 1.1,
+		shield: { color: '#8b95a6', emissive: '#2a2f3d', emissiveIntensity: 0.12, metalness: 0.22, roughness: 0.45 },
+		shieldEdge: { color: '#1b1f29', opacity: 0.9 },
+		accent: { color: '#7e22ce', emissive: '#581c87', emissiveIntensity: 0.22, metalness: 0.2, roughness: 0.38 },
+		accentEdge: { color: '#3b0764', opacity: 0.94 },
+	},
+};
+
+function readRootTheme(): HeroTheme {
+	return typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light'
+		? 'light'
+		: 'dark';
+}
+
 interface LogoPart {
 	geometry: ExtrudeGeometry;
 	edgesGeometry: EdgesGeometry;
@@ -42,12 +89,12 @@ interface LogoPart {
 	edgeMaterial: LineBasicMaterial;
 }
 
-const LOGO_SCALE = 0.0036;
+const TARGET_RADIUS = 1.54;
 
 @Component({
 	selector: 'app-hero-logo-scene-graph',
 	template: `
-		<ngt-ambient-light [intensity]="0.9" />
+		<ngt-ambient-light [intensity]="ambientIntensity()" />
 		<ngt-directional-light [position]="[4, 5, 6]" color="#ffffff" [intensity]="2.6" />
 		<ngt-directional-light [position]="[-4, -2, 5]" color="#e2e8f0" [intensity]="1.1" />
 		<ngt-point-light [position]="[-4, 2, 4]" color="#c084fc" [intensity]="22" />
@@ -70,7 +117,8 @@ export class HeroLogoSceneGraph {
 	readonly rendered = output<void>();
 	readonly contextLost = output<void>();
 
-	protected readonly logoScale = LOGO_SCALE;
+	protected readonly ambientIntensity = signal(HERO_PALETTES.dark.ambient);
+	protected readonly logoScale: number;
 	protected readonly logoParts: LogoPart[] = [];
 	protected readonly orbitOptions;
 
@@ -84,6 +132,16 @@ export class HeroLogoSceneGraph {
 	constructor() {
 		extend({ Group, Mesh, LineSegments, AmbientLight, DirectionalLight, PointLight });
 
+		const ensureTransparentClear = () => {
+			const { gl: currentGl, scene: currentScene } = this.store.snapshot;
+			currentGl?.setClearColor(0x000000, 0);
+			if (currentScene) {
+				currentScene.background = null;
+			}
+		};
+		ensureTransparentClear();
+		const { gl } = this.store.snapshot;
+
 		this.orbitOptions = {
 			enableZoom: false,
 			enablePan: false,
@@ -93,35 +151,46 @@ export class HeroLogoSceneGraph {
 		};
 
 		const shieldMaterial = new MeshStandardMaterial({
-			color: '#343b52',
-			emissive: '#181c2b',
-			emissiveIntensity: 0.3,
-			metalness: 0.68,
-			roughness: 0.26,
 			polygonOffset: true,
 			polygonOffsetFactor: 1,
 			polygonOffsetUnits: 1,
 		});
 		const shieldEdgeMaterial = new LineBasicMaterial({
-			color: '#e2e8f0',
 			transparent: true,
-			opacity: 0.85,
 		});
 		const accentMaterial = new MeshStandardMaterial({
-			color: '#a855f7',
-			emissive: '#581c87',
-			emissiveIntensity: 0.45,
-			metalness: 0.62,
-			roughness: 0.22,
 			polygonOffset: true,
 			polygonOffsetFactor: 1,
 			polygonOffsetUnits: 1,
 		});
 		const accentEdgeMaterial = new LineBasicMaterial({
-			color: '#d8b4fe',
 			transparent: true,
-			opacity: 0.92,
 		});
+
+		const applyTheme = (theme: HeroTheme) => {
+			const palette = HERO_PALETTES[theme];
+			shieldMaterial.color.set(palette.shield.color);
+			shieldMaterial.emissive.set(palette.shield.emissive);
+			shieldMaterial.emissiveIntensity = palette.shield.emissiveIntensity;
+			shieldMaterial.metalness = palette.shield.metalness;
+			shieldMaterial.roughness = palette.shield.roughness;
+
+			shieldEdgeMaterial.color.set(palette.shieldEdge.color);
+			shieldEdgeMaterial.opacity = palette.shieldEdge.opacity;
+
+			accentMaterial.color.set(palette.accent.color);
+			accentMaterial.emissive.set(palette.accent.emissive);
+			accentMaterial.emissiveIntensity = palette.accent.emissiveIntensity;
+			accentMaterial.metalness = palette.accent.metalness;
+			accentMaterial.roughness = palette.accent.roughness;
+
+			accentEdgeMaterial.color.set(palette.accentEdge.color);
+			accentEdgeMaterial.opacity = palette.accentEdge.opacity;
+
+			this.ambientIntensity.set(palette.ambient);
+		};
+
+		applyTheme(readRootTheme());
 
 		const parsed = new SVGLoader().parse(ANGULAR_THREE_LOGO_SVG);
 		const geometries: { geometry: ExtrudeGeometry; isAccent: boolean }[] = [];
@@ -153,8 +222,15 @@ export class HeroLogoSceneGraph {
 			boundingBox.getCenter(center);
 		}
 
+		let maxRadius = 0;
 		for (const { geometry, isAccent } of geometries) {
 			geometry.translate(-center.x, -center.y, -center.z);
+			const position = geometry.getAttribute('position');
+			if (position) {
+				for (let i = 0; i < position.count; i++) {
+					maxRadius = Math.max(maxRadius, Math.hypot(position.getX(i), position.getY(i), position.getZ(i)));
+				}
+			}
 			const edgesGeometry = new EdgesGeometry(geometry, 24);
 			this.logoParts.push({
 				geometry,
@@ -164,7 +240,20 @@ export class HeroLogoSceneGraph {
 			});
 		}
 
+		this.logoScale = maxRadius > 0 ? TARGET_RADIUS / maxRadius : 0.003;
+
 		const destroyRef = inject(DestroyRef);
+
+		let themeObserver: MutationObserver | null = null;
+		if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+			themeObserver = new MutationObserver(() => {
+				applyTheme(readRootTheme());
+			});
+			themeObserver.observe(document.documentElement, {
+				attributes: true,
+				attributeFilter: ['data-theme'],
+			});
+		}
 
 		const mediaQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 		const onMotionChange = (event: MediaQueryListEvent) => {
@@ -172,7 +261,7 @@ export class HeroLogoSceneGraph {
 		};
 		mediaQuery?.addEventListener('change', onMotionChange);
 
-		const domElement = this.store.snapshot.gl?.domElement;
+		const domElement = gl?.domElement;
 		const onContextLost = () => {
 			this.isContextLost = true;
 			this.renderedFrames = 0;
@@ -181,14 +270,15 @@ export class HeroLogoSceneGraph {
 		const onContextRestored = () => {
 			this.isContextLost = false;
 			this.renderedFrames = 0;
+			ensureTransparentClear();
 		};
 		domElement?.addEventListener('webglcontextlost', onContextLost);
 		domElement?.addEventListener('webglcontextrestored', onContextRestored);
 
-		beforeRender(({ clock, gl }) => {
+		beforeRender(({ clock, gl: renderer }) => {
 			const group = this.logoGroupRef()?.nativeElement;
 			if (!group) return;
-			if (this.isContextLost || gl.getContext().isContextLost()) {
+			if (this.isContextLost || renderer.getContext().isContextLost()) {
 				if (this.renderedFrames > 0) {
 					this.renderedFrames = 0;
 					this.contextLost.emit();
@@ -210,6 +300,7 @@ export class HeroLogoSceneGraph {
 		});
 
 		destroyRef.onDestroy(() => {
+			themeObserver?.disconnect();
 			mediaQuery?.removeEventListener('change', onMotionChange);
 			domElement?.removeEventListener('webglcontextlost', onContextLost);
 			domElement?.removeEventListener('webglcontextrestored', onContextRestored);

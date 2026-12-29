@@ -97,6 +97,48 @@ header.header {
 	color: var(--sl-color-text-accent);
 }
 
+.ngt-hero .ngt-hero-viewport:has([data-webgl-ready]) {
+	cursor: grab;
+}
+
+.ngt-hero .ngt-hero-viewport:has([data-webgl-ready]):active {
+	cursor: grabbing;
+}
+
+.ngt-hero .ngt-hero-viewport .ngt-hero-canvas {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.ngt-hero .ngt-hero-viewport:has([data-webgl-ready]) .ngt-hero-canvas {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.ngt-hero .ngt-hero-viewport .ngt-hero-fallback {
+	transition: none;
+}
+
+.ngt-hero .ngt-hero-viewport:has([data-webgl-ready]) .ngt-hero-fallback {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.ngt-hero .ngt-hero-fallback--light {
+	display: none;
+}
+
+:root[data-theme='light'] .ngt-hero .ngt-hero-fallback--dark {
+	display: none;
+}
+
+:root[data-theme='light'] .ngt-hero .ngt-hero-fallback--light {
+	display: block;
+}
+
 /* --------------------------------------------------------------------------
    4. Sidebar & starlight-sidebar-topics
    Note: Starlight renders <sl-sidebar-pane class="sidebar-pane">.

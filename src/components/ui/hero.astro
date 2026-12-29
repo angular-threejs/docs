@@ -1,8 +1,27 @@
 ---
 import DefaultHero from '@astrojs/starlight/components/Hero.astro';
 import HeroLogoScene from '@scenes/hero-logo/hero-logo';
+import { dependencies } from '../../../package.json';
 import angularThreeDarkSvg from '../../assets/angular-three-dark.svg';
 import angularThreeLightSvg from '../../assets/angular-three.svg';
+
+function parseMajorMinor(pkgName: string, spec: string | undefined): { major: string; minor: string } {
+	const match = spec?.match(
+		/^[~^]?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$/,
+	);
+	if (!match) {
+		throw new Error(`Invalid or missing version spec for "${pkgName}" in package.json: ${spec ?? 'undefined'}`);
+	}
+	return { major: match[1], minor: match[2] };
+}
+
+const ngt = parseMajorMinor('angular-three', dependencies['angular-three']);
+const angular = parseMajorMinor('@angular/core', dependencies['@angular/core']);
+const three = parseMajorMinor('three', dependencies['three']);
+
+const ngtVersion = `v${ngt.major}.${ngt.minor}`;
+const angularVersion = `Angular ${angular.major}`;
+const threeVersion = `Three.js r${three.minor}`;
 
 const isLanding = Astro.locals.starlightRoute.id === '';
 ---
@@ -13,7 +32,7 @@ const isLanding = Astro.locals.starlightRoute.id === '';
 			<div class="flex flex-col items-start gap-6 lg:col-span-7">
 				<div class="inline-flex items-center gap-2 rounded-full border border-[var(--ngt-border-strong)] bg-[var(--ngt-surface-1)] px-3 py-1 font-mono text-xs text-[var(--sl-color-gray-2)]">
 					<span class="h-1.5 w-1.5 rounded-full bg-[var(--ngt-axis-cyan)]" aria-hidden="true"></span>
-					<span class="ngt-tabular">v5.4 · Angular 22 · Three.js</span>
+					<span class="ngt-tabular">Angular Three {ngtVersion}</span>
 				</div>
 				<h1
 					id="_top"
@@ -23,7 +42,7 @@ const isLanding = Astro.locals.starlightRoute.id === '';
 					Declarative 3D scenes with <span class="ngt-hero-accent">Angular</span>
 				</h1>
 				<p class="max-w-[54ch] text-base leading-relaxed text-[var(--sl-color-gray-2)] sm:text-lg">
-					Build reactive, type-safe Three.js scene graphs using Angular templates, signals, and directives —
+					Build reactive, type-safe Three.js scene graphs using Angular templates, signals, and directives,
 					with full access to the Three.js ecosystem.
 				</p>
 				<div class="flex flex-wrap items-center gap-3 pt-1">
@@ -42,14 +61,14 @@ const isLanding = Astro.locals.starlightRoute.id === '';
 				<dl class="ngt-tabular mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ngt-border-subtle)] pt-5 font-mono text-xs text-[var(--sl-color-gray-3)]">
 					<div class="flex items-center gap-1.5">
 						<dt class="sr-only">Angular version</dt>
-						<dd>Angular 22</dd>
+						<dd>{angularVersion}</dd>
 					</div>
 					<span aria-hidden="true" class="text-[var(--ngt-border-strong)]">
 						·
 					</span>
 					<div class="flex items-center gap-1.5">
 						<dt class="sr-only">Three.js version</dt>
-						<dd>Three.js r184</dd>
+						<dd>{threeVersion}</dd>
 					</div>
 					<span aria-hidden="true" class="text-[var(--ngt-border-strong)]">
 						·
@@ -61,56 +80,36 @@ const isLanding = Astro.locals.starlightRoute.id === '';
 				</dl>
 			</div>
 			<div class="lg:col-span-5">
-				<div class="ngt-stage ngt-hero-viewport not-content">
-					<div class="ngt-stage-bar">
-						<span class="ngt-stage-hint">
-							<span class="h-1.5 w-1.5 rounded-full bg-[var(--ngt-axis-cyan)]" aria-hidden="true"></span>
-							VIEWPORT · NGT-RENDERER
-						</span>
-						<span
-							class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider"
-							aria-hidden="true"
-						>
-							<span class="text-[var(--ngt-axis-x)]">X</span>
-							<span class="text-[var(--ngt-axis-y)]">Y</span>
-							<span class="text-[var(--ngt-axis-z)]">Z</span>
-						</span>
-					</div>
+				<div
+					class="ngt-hero-viewport not-content relative mx-auto aspect-square w-full max-w-[340px] select-none sm:max-w-[380px] lg:max-w-[440px]"
+					role="img"
+					aria-label="Interactive 3D Angular Three logo. Drag to orbit."
+				>
 					<div
-						class="ngt-hero-stage-canvas relative h-[340px] w-full sm:h-[380px] lg:h-[420px]"
-						role="img"
-						aria-label="Interactive 3D Angular Three logo — drag to orbit"
+						class="ngt-hero-fallback pointer-events-none absolute inset-0 flex items-center justify-center"
+						aria-hidden="true"
 					>
-						<div
-							class="ngt-hero-fallback pointer-events-none absolute inset-0 flex items-center justify-center p-10"
-							aria-hidden="true"
-						>
-							<img
-								src={angularThreeDarkSvg.src}
-								alt=""
-								width="240"
-								height="256"
-								loading="eager"
-								decoding="async"
-								class="ngt-hero-fallback--dark h-56 w-auto object-contain opacity-90"
-							/>
-							<img
-								src={angularThreeLightSvg.src}
-								alt=""
-								width="240"
-								height="256"
-								loading="eager"
-								decoding="async"
-								class="ngt-hero-fallback--light h-56 w-auto object-contain opacity-90"
-							/>
-						</div>
-						<div class="relative z-10 h-full w-full" aria-hidden="true">
-							<HeroLogoScene client:only />
-						</div>
+						<img
+							src={angularThreeDarkSvg.src}
+							alt=""
+							width="240"
+							height="256"
+							loading="eager"
+							decoding="async"
+							class="ngt-hero-fallback--dark h-[70%] w-auto object-contain opacity-90"
+						/>
+						<img
+							src={angularThreeLightSvg.src}
+							alt=""
+							width="240"
+							height="256"
+							loading="eager"
+							decoding="async"
+							class="ngt-hero-fallback--light h-[70%] w-auto object-contain opacity-90"
+						/>
 					</div>
-					<div class="ngt-stage-bar ngt-stage-bar--footer">
-						<span class="ngt-stage-hint">Drag to orbit</span>
-						<span class="ngt-stage-badge">WebGL · Interactive</span>
+					<div class="ngt-hero-canvas absolute inset-0" aria-hidden="true">
+						<HeroLogoScene client:only />
 					</div>
 				</div>
 			</div>
