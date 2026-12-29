@@ -44,22 +44,20 @@ function getExtendsContent(extends_: Array<{ name: string; link: string }>) {
 
 <h2 id="options">Options</h2>
 
-{
-	options.extends ? (
-		<p>
-			<code>options</code> input accepts any properties from{' '}
-			{getExtendsContent(options.extends).map((item) => {
-				if (item.isComma) return ', ';
-				if (item.isAnd) return ' and ';
-				return (
-					<a href={item.link} target="_blank" rel="noreferrer">
-						<code>{item.name}</code>
-					</a>
-				);
-			})}
-			{options.properties?.length ? <span>in addition to the following:</span> : null}
-		</p>
-	) : null
-}
+{options.extends ? (
+	<p>
+		<code>options</code> input accepts any properties from{' '}
+		{getExtendsContent(options.extends).map((item) => {
+			if (item.isComma) return ', ';
+			if (item.isAnd) return ' and ';
+			return (
+				<a href={item.link} target="_blank" rel="noreferrer">
+					<code>{item.name}</code>
+				</a>
+			);
+		})}
+		{options.properties?.length ? <span>in addition to the following:</span> : null}
+	</p>
+) : null}
 
 {options.properties ? <ReferenceIO subtitle="Properties" items={options.properties} /> : null}

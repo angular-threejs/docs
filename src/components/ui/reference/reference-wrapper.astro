@@ -26,26 +26,24 @@ const { options, outputs, inputs, credits, arguments: args, returns } = entry.da
 const { Content } = await render(entry);
 ---
 
-{
-	demoContent ? (
-		<Tabs>
-			<TabItem label="Preview">
-				<DemoWrapper>
-					<slot />
-				</DemoWrapper>
-				{credits ? <Credit link={credits.link}>{credits.text}</Credit> : null}
+{demoContent ? (
+	<Tabs>
+		<TabItem label="Preview">
+			<DemoWrapper>
+				<slot />
+			</DemoWrapper>
+			{credits ? <Credit link={credits.link}>{credits.text}</Credit> : null}
+		</TabItem>
+		<TabItem label="canvas.ts">
+			<Code code={demoContent} lang="angular-ts" />
+		</TabItem>
+		{demoSceneGraphContent ? (
+			<TabItem label="scene-graph.ts">
+				<Code code={demoSceneGraphContent} lang="angular-ts" />
 			</TabItem>
-			<TabItem label="canvas.ts">
-				<Code code={demoContent} lang="angular-ts" />
-			</TabItem>
-			{demoSceneGraphContent ? (
-				<TabItem label="scene-graph.ts">
-					<Code code={demoSceneGraphContent} lang="angular-ts" />
-				</TabItem>
-			) : null}
-		</Tabs>
-	) : null
-}
+		) : null}
+	</Tabs>
+) : null}
 
 <Content />
 

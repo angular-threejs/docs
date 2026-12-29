@@ -9,43 +9,41 @@ const { package: packageName } = Astro.props;
 const entries: PackageEntry[] = await getPackagePeerDeps(packageName);
 ---
 
-{
-	entries.length > 0 ? (
-		entries.map((entry: PackageEntry, index: number) => (
-			<details class="peer-deps-details" open={index === 0}>
-				<summary>
-					Version: <code>{entry.version}</code>
-				</summary>
-				<div class="peer-deps-content">
-					<table class="peer-deps-table">
-						<thead>
+{entries.length > 0 ? (
+	entries.map((entry: PackageEntry, index: number) => (
+		<details class="peer-deps-details" open={index === 0}>
+			<summary>
+				Version: <code>{entry.version}</code>
+			</summary>
+			<div class="peer-deps-content">
+				<table class="peer-deps-table">
+					<thead>
+						<tr>
+							<th>Peer Dependency</th>
+							<th>Version</th>
+						</tr>
+					</thead>
+					<tbody>
+						{Object.entries(entry.peerDependencies).map(([name, version]) => (
 							<tr>
-								<th>Peer Dependency</th>
-								<th>Version</th>
+								<td>
+									<code>{name}</code>
+								</td>
+								<td>
+									<code>{version}</code>
+								</td>
 							</tr>
-						</thead>
-						<tbody>
-							{Object.entries(entry.peerDependencies).map(([name, version]) => (
-								<tr>
-									<td>
-										<code>{name}</code>
-									</td>
-									<td>
-										<code>{version}</code>
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</details>
-		))
-	) : (
-		<p>
-			<em>No additional peer dependencies required beyond the core dependencies.</em>
-		</p>
-	)
-}
+						))}
+					</tbody>
+				</table>
+			</div>
+		</details>
+	))
+) : (
+	<p>
+		<em>No additional peer dependencies required beyond the core dependencies.</em>
+	</p>
+)}
 
 <style>
 	.peer-deps-details {

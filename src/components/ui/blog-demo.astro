@@ -11,14 +11,12 @@ const isPage = Boolean(Astro.locals.starlightRoute);
 const { demo } = Astro.props;
 ---
 
-{
-	isPage && (
-		<div class="h-96 w-full rounded border border-dashed border-accent-500">
-			{demo === 'hud' ? (
-				<HudScene client:only="@analogjs/astro-angular" />
-			) : (
-				<LightformerDemo client:only="@analogjs/astro-angular" />
-			)}
-		</div>
-	)
-}
+{isPage && (
+	<div class="h-96 w-full rounded border border-dashed border-accent-500">
+		{demo === 'hud' ? (
+			<HudScene client:only="@analogjs/astro-angular" />
+		) : (
+			<LightformerDemo client:only="@analogjs/astro-angular" />
+		)}
+	</div>
+)}

@@ -24,15 +24,13 @@ const subtitleId = subtitle?.toLowerCase().replaceAll(' ', '-');
 		</tr>
 	</thead>
 	<tbody>
-		{
-			items.map((item) => (
-				<tr>
-					<td>{item.name}</td>
-					<td>{item.type}</td>
-					<td>{item.description}</td>
-					{withRequired ? <td>{item.required ? 'yes' : 'no'}</td> : null}
-				</tr>
-			))
-		}
+		{items.map((item) => (
+			<tr>
+				<td>{item.name}</td>
+				<td>{item.type}</td>
+				<td>{item.description}</td>
+				{withRequired ? <td>{item.required ? 'yes' : 'no'}</td> : null}
+			</tr>
+		))}
 	</tbody>
 </table>
