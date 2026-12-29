@@ -2,128 +2,204 @@
 title: Welcome to Angular Three
 description: Get started building your 3D scene graphs with Angular Three
 template: splash
-hero:
-    title: |
-        Declarative 3D experiences with
-        <code class="text-accent-600 dark:text-accent-200">Angular</code>
-    image:
-        dark: ../../assets/angular-three-dark.svg
-        light: ../../assets/angular-three.svg
-    actions:
-        - text: Getting started
-          link: /learn/getting-started/introduction
-          icon: right-arrow
-        - text: Check out the demo
-          link: https://demo.angularthree.org
-          icon: external
-          variant: minimal
+tableOfContents: false
 ---
 
 import FloatingCodeBlock from '@ui/floating-code-block.astro';
+import LandingShowcase from '@ui/landing-showcase.astro';
+import HeroLogoScene from '@scenes/hero-logo/hero-logo';
 import SimpleScene from '@scenes/simple-scene/simple-scene';
 import RapierDemo from '@scenes/rapier-demo/rapier-demo';
 import PointerDemo from '@scenes/pointer-demo/pointer-demo';
 import GLTFDemoHome from '@scenes/gltf-demo-home/gltf-demo-home';
+import angularThreeDarkSvg from '../../assets/angular-three-dark.svg';
+import angularThreeLightSvg from '../../assets/angular-three.svg';
 
-<section class="flex min-h-screen w-full items-center justify-center py-12 md:py-0">
-	<div class="grid h-full w-full grid-cols-1 gap-8 md:grid-cols-8 md:gap-4">
-		<div class="order-1 col-span-1 md:order-1 md:col-span-3">
-			<h1>
-				<span class="text-accent-600 dark:text-accent-200">Declarative</span>
-				scene graphs
+<section class="ngt-hero not-content py-10 lg:py-16">
+	<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+		<div class="flex flex-col items-start gap-6 lg:col-span-7">
+			<div class="inline-flex items-center gap-2 rounded-full border border-[var(--ngt-border-strong)] bg-[var(--ngt-surface-1)] px-3 py-1 font-mono text-xs text-[var(--sl-color-gray-2)]">
+				<span class="h-1.5 w-1.5 rounded-full bg-[var(--ngt-axis-cyan)]" aria-hidden="true"></span>
+				<span class="ngt-tabular">v5.4 · Angular 22 · Three.js</span>
+			</div>
+			<h1
+				data-page-title
+				class="text-4xl leading-[1.08] font-bold tracking-tight text-[var(--sl-color-white)] sm:text-5xl lg:text-6xl"
+			>
+				Declarative 3D scenes with <span class="ngt-hero-accent">Angular</span>
 			</h1>
-			<p>
-				Angular Three allows users to use every feature of THREE.js in a declarative way via Angular{' '}
-				<strong>template syntax</strong>. Scale your 3D experiences with ease by leveraging Angular's
-				batteries-included APIs like <strong>Signal</strong>, and more
+			<p class="max-w-[54ch] text-base leading-relaxed text-[var(--sl-color-gray-2)] sm:text-lg">
+				Build reactive, type-safe Three.js scene graphs using Angular templates, signals, and directives — with
+				full access to the Three.js ecosystem.
 			</p>
-			<div class="h-[300px] w-full">
-				<SimpleScene client:only />
+			<div class="flex flex-wrap items-center gap-3 pt-1">
+				<a href="/learn/getting-started/introduction" class="ngt-btn-primary">
+					Get started <span aria-hidden="true">→</span>
+				</a>
+				<a
+					href="https://demo.angularthree.org"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="ngt-btn-secondary"
+				>
+					Explore live demos <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+			<dl class="ngt-tabular mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--ngt-border-subtle)] pt-5 font-mono text-xs text-[var(--sl-color-gray-3)]">
+				<div class="flex items-center gap-1.5">
+					<dt class="sr-only">Angular version</dt>
+					<dd>Angular 22</dd>
+				</div>
+				<span aria-hidden="true" class="text-[var(--ngt-border-strong)]">
+					·
+				</span>
+				<div class="flex items-center gap-1.5">
+					<dt class="sr-only">Three.js version</dt>
+					<dd>Three.js r184</dd>
+				</div>
+				<span aria-hidden="true" class="text-[var(--ngt-border-strong)]">
+					·
+				</span>
+				<div class="flex items-center gap-1.5">
+					<dt class="sr-only">Documentation coverage</dt>
+					<dd>222+ live docs &amp; demos</dd>
+				</div>
+			</dl>
+		</div>
+		<div class="lg:col-span-5">
+			<div class="ngt-stage ngt-hero-viewport not-content">
+				<div class="ngt-stage-bar">
+					<span class="ngt-stage-hint">
+						<span class="h-1.5 w-1.5 rounded-full bg-[var(--ngt-axis-cyan)]" aria-hidden="true"></span>
+						VIEWPORT · NGT-RENDERER
+					</span>
+					<span
+						class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider"
+						aria-hidden="true"
+					>
+						<span class="text-[#f87171]">X</span>
+						<span class="text-[#4ade80]">Y</span>
+						<span class="text-[var(--ngt-axis-cyan)]">Z</span>
+					</span>
+				</div>
+				<div
+					class="ngt-hero-stage-canvas relative h-[340px] w-full sm:h-[380px] lg:h-[420px]"
+					role="img"
+					aria-label="Interactive 3D Angular Three logo — drag to orbit"
+				>
+					<div
+						class="ngt-hero-fallback pointer-events-none absolute inset-0 flex items-center justify-center p-10"
+						aria-hidden="true"
+					>
+						<img
+							src={angularThreeDarkSvg.src}
+							alt=""
+							width="240"
+							height="256"
+							loading="eager"
+							decoding="async"
+							class="ngt-hero-fallback--dark h-56 w-auto object-contain opacity-90"
+						/>
+						<img
+							src={angularThreeLightSvg.src}
+							alt=""
+							width="240"
+							height="256"
+							loading="eager"
+							decoding="async"
+							class="ngt-hero-fallback--light h-56 w-auto object-contain opacity-90"
+						/>
+					</div>
+					<div class="relative z-10 h-full w-full" aria-hidden="true">
+						<HeroLogoScene client:only />
+					</div>
+				</div>
+				<div class="ngt-stage-bar ngt-stage-bar--footer">
+					<span class="ngt-stage-hint">Drag to orbit</span>
+					<span class="ngt-stage-badge">WebGL · Interactive</span>
+				</div>
 			</div>
 		</div>
-		<FloatingCodeBlock
-			class="order-2 col-span-1 max-h-[500px] md:order-2 md:col-span-5 md:max-h-[800px]"
-			snippets={[
-				{ title: 'canvas.ts', name: 'simple-scene-canvas' },
-				{ title: 'scene-graph.ts', name: 'simple-scene' },
-			]}
-		/>
 	</div>
 </section>
 
-<section class="flex min-h-screen w-full items-center justify-center py-12 md:py-0">
-	<div class="grid h-full w-full grid-cols-1 gap-8 md:grid-cols-8 md:gap-4">
-		<FloatingCodeBlock
-			class="order-2 col-span-1 max-h-[500px] md:order-1 md:col-span-5 md:max-h-[800px]"
-			snippets={[
-				{ title: 'canvas.ts', name: 'rapier-demo' },
-				{ title: 'scene-graph.ts', name: 'rapier-demo-scene-graph' },
-			]}
-		/>
-		<div class="order-1 col-span-1 md:order-2 md:col-span-3">
-			<h1>
-				Powerful <span class="text-accent-600 dark:text-accent-200">utilities</span>
-			</h1>
-			<p>
-				Angular Three comes with integrations for physics engines like
-				<strong>Rapier</strong> and <strong>Cannon</strong>; as well as postprocessing library like
-				<strong>Postprocessing</strong>. On top of that, <code>angular-three-soba</code> provides a collection
-				of utilities to help you focus on building your ideas.
-			</p>
-			<div class="h-[300px] w-full">
-				<RapierDemo client:only />
-			</div>
-		</div>
+<LandingShowcase eyebrow="01 · Template Syntax" title="Declarative scene graphs" accentWord="Declarative">
+	<p slot="copy">
+		Angular Three allows users to use every feature of THREE.js in a declarative way via Angular{' '}
+		<strong>template syntax</strong>. Scale your 3D experiences with ease by leveraging Angular's batteries-included
+		APIs like <strong>Signal</strong>, and more.
+	</p>
+	<div slot="stage" class="h-full w-full">
+		<SimpleScene client:only />
 	</div>
-</section>
+	<FloatingCodeBlock
+		slot="code"
+		class="h-full !rounded-none !border-0 !bg-transparent !p-0 !shadow-none"
+		snippets={[
+			{ title: 'canvas.ts', name: 'simple-scene-canvas' },
+			{ title: 'scene-graph.ts', name: 'simple-scene' },
+		]}
+	/>
+</LandingShowcase>
 
-<section class="flex min-h-screen w-full items-center justify-center py-12 md:py-0">
-	<div class="grid h-full w-full grid-cols-1 gap-8 md:grid-cols-8 md:gap-4">
-		<div class="order-1 col-span-1 md:order-1 md:col-span-3">
-			<h1>
-				Apply <span class="text-accent-600 dark:text-accent-200">familiar</span>
-				workflow
-			</h1>
-			<p>
-				Angular Three, as a custom Angular renderer, allows you to apply your Angular knowledge to THREE.js
-				elements. Extend Angular Three with <strong>Components</strong> or provi THREE.js elements custom
-				behaviors with custom <strong>Directives</strong>. Everything Angular provides is at your fingertips.
-			</p>
-			<div class="h-[300px] w-full">
-				<PointerDemo client:only />
-			</div>
-		</div>
-		<FloatingCodeBlock
-			class="order-2 col-span-1 max-h-[500px] md:order-2 md:col-span-5 md:max-h-[800px]"
-			snippets={[
-				{ title: 'canvas.ts', name: 'pointer-demo' },
-				{ title: 'scene-graph.ts', name: 'pointer-demo-scene-graph' },
-			]}
-		/>
+<LandingShowcase eyebrow="02 · Ecosystem & Physics" title="Powerful utilities" accentWord="utilities" flip={true}>
+	<p slot="copy">
+		Angular Three comes with integrations for physics engines like <strong>Rapier</strong> and{' '}
+		<strong>Cannon</strong>; as well as postprocessing library like <strong>Postprocessing</strong>. On top of that,{' '}
+		<code>angular-three-soba</code> provides a collection of utilities to help you focus on building your ideas.
+	</p>
+	<div slot="stage" class="h-full w-full">
+		<RapierDemo client:only />
 	</div>
-</section>
+	<FloatingCodeBlock
+		slot="code"
+		class="h-full !rounded-none !border-0 !bg-transparent !p-0 !shadow-none"
+		snippets={[
+			{ title: 'canvas.ts', name: 'rapier-demo' },
+			{ title: 'scene-graph.ts', name: 'rapier-demo-scene-graph' },
+		]}
+	/>
+</LandingShowcase>
 
-<section class="flex min-h-screen w-full items-center justify-center py-12 md:py-0">
-	<div class="grid h-full w-full grid-cols-1 gap-8 md:grid-cols-8 md:gap-4">
-		<FloatingCodeBlock
-			class="order-2 col-span-1 max-h-[500px] md:order-1 md:col-span-5 md:max-h-[800px]"
-			snippets={[
-				{ title: 'canvas.ts', name: 'gltf-demo-home' },
-				{ title: 'scene-graph.ts', name: 'gltf-demo-home-scene-graph' },
-				{ title: 'bot.ts', name: 'gltf-demo-home-bot' },
-			]}
-		/>
-		<div class="order-1 col-span-1 md:order-2 md:col-span-3">
-			<h1>
-				Seamless <span class="text-accent-600 dark:text-accent-200">integrations</span> of 3D assets
-			</h1>
-			<p>
-				Angular Three makes working with external 3D assets effortless. Import, load, animate, and clone/reuse
-				GLTF models with just a few lines of code.
-			</p>
-			<div class="h-[300px] w-full">
-				<GLTFDemoHome client:only />
-			</div>
-		</div>
+<LandingShowcase eyebrow="03 · Angular Renderer" title="Apply familiar workflow" accentWord="familiar">
+	<p slot="copy">
+		Angular Three, as a custom Angular renderer, allows you to apply your Angular knowledge to THREE.js elements.
+		Extend Angular Three with <strong>Components</strong> or provide THREE.js elements custom behaviors with custom{' '}
+		<strong>Directives</strong>. Everything Angular provides is at your fingertips.
+	</p>
+	<div slot="stage" class="h-full w-full">
+		<PointerDemo client:only />
 	</div>
-</section>
+	<FloatingCodeBlock
+		slot="code"
+		class="h-full !rounded-none !border-0 !bg-transparent !p-0 !shadow-none"
+		snippets={[
+			{ title: 'canvas.ts', name: 'pointer-demo' },
+			{ title: 'scene-graph.ts', name: 'pointer-demo-scene-graph' },
+		]}
+	/>
+</LandingShowcase>
+
+<LandingShowcase
+	eyebrow="04 · Asset Pipeline"
+	title="Seamless integrations of 3D assets"
+	accentWord="integrations"
+	flip={true}
+>
+	<p slot="copy">
+		Angular Three makes working with external 3D assets effortless. Import, load, animate, and clone/reuse GLTF
+		models with just a few lines of code.
+	</p>
+	<div slot="stage" class="h-full w-full">
+		<GLTFDemoHome client:only />
+	</div>
+	<FloatingCodeBlock
+		slot="code"
+		class="h-full !rounded-none !border-0 !bg-transparent !p-0 !shadow-none"
+		snippets={[
+			{ title: 'canvas.ts', name: 'gltf-demo-home' },
+			{ title: 'scene-graph.ts', name: 'gltf-demo-home-scene-graph' },
+			{ title: 'bot.ts', name: 'gltf-demo-home-bot' },
+		]}
+	/>
+</LandingShowcase>

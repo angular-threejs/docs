@@ -1,0 +1,155 @@
+---
+interface Props {
+	eyebrow: string;
+	title: string;
+	accentWord?: string;
+	flip?: boolean;
+}
+
+const { eyebrow, title, accentWord, flip = false } = Astro.props;
+
+const accentIndex = accentWord ? title.indexOf(accentWord) : -1;
+const titleBefore = accentIndex >= 0 ? title.slice(0, accentIndex) : title;
+const titleAccent = accentIndex >= 0 && accentWord ? title.slice(accentIndex, accentIndex + accentWord.length) : '';
+const titleAfter = accentIndex >= 0 && accentWord ? title.slice(accentIndex + accentWord.length) : '';
+---
+
+<section class="ngt-showcase not-content border-t border-[var(--ngt-border-subtle)] py-12 lg:py-16">
+	<header class="mb-6">
+		<p class="mb-2 font-mono text-xs font-medium tracking-wider text-[var(--ngt-axis-cyan)] uppercase">{eyebrow}</p>
+		<h2 class="text-2xl font-bold tracking-tight text-[var(--sl-color-white)] md:text-3xl">
+			{titleBefore}
+			{titleAccent && <span class="ngt-hero-accent">{titleAccent}</span>}
+			{titleAfter}
+		</h2>
+		<div class="mt-3 max-w-[60ch] text-base leading-relaxed text-[var(--sl-color-gray-2)] [&_code]:rounded [&_code]:bg-[var(--ngt-surface-2)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.875em] [&_code]:text-[var(--ngt-axis-cyan)] [&_strong]:font-semibold [&_strong]:text-[var(--sl-color-white)]">
+			<slot name="copy" />
+		</div>
+	</header>
+
+	<div class="grid grid-cols-1 gap-0 overflow-hidden rounded-[var(--ngt-radius-stage)] border border-[var(--ngt-border-strong)] bg-[var(--ngt-surface-1)] lg:grid-cols-12">
+		<div class:list={['flex flex-col lg:col-span-5', flip ? 'lg:order-2' : 'lg:order-1']}>
+			<div class="ngt-stage-bar">
+				<span class="ngt-stage-hint">Live Preview</span>
+				<span class="ngt-stage-badge">WebGL · Interactive</span>
+			</div>
+			<div class="not-content relative h-[340px] w-full flex-1 bg-[var(--ngt-stage-bg)] lg:h-[440px]">
+				<slot name="stage" />
+			</div>
+		</div>
+
+		<div
+			class:list={[
+				'min-w-0 border-t border-[var(--ngt-border-subtle)] bg-[var(--ngt-surface-1)] lg:col-span-7 lg:border-t-0',
+				flip ? 'lg:order-1 lg:border-e' : 'lg:order-2 lg:border-s',
+			]}
+		>
+			<div class="ngt-showcase-code h-full p-3 lg:p-4">
+				<slot name="code" />
+			</div>
+		</div>
+	</div>
+</section>
+
+<style is:global>
+	.page:has(.ngt-hero) {
+		background-color: var(--sl-color-bg);
+		background-image:
+			radial-gradient(ellipse 68% 42% at 50% 0%, var(--ngt-hero-glow), transparent 72%),
+			linear-gradient(to right, var(--ngt-grid-line) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--ngt-grid-line) 1px, transparent 1px);
+		background-size:
+			100% 100%,
+			36px 36px,
+			36px 36px;
+		background-position:
+			center top,
+			center top,
+			center top;
+	}
+
+	main:has(.ngt-hero) > .content-panel:has(#_top) {
+		display: none;
+	}
+
+	main:has(.ngt-hero) > .content-panel:has(.ngt-hero) {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.ngt-btn-primary,
+	.ngt-btn-secondary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.625rem 1.25rem;
+		border-radius: 0.5rem;
+		font-family: var(--font-sans);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.4;
+		text-decoration: none;
+		transition:
+			background-color 150ms ease-out,
+			border-color 150ms ease-out,
+			color 150ms ease-out;
+	}
+
+	.ngt-btn-primary {
+		background-color: var(--sl-color-accent);
+		border: 1px solid transparent;
+		color: #ffffff;
+	}
+
+	.ngt-btn-primary:hover {
+		background-color: color-mix(in srgb, var(--sl-color-accent) 85%, #000000);
+		color: #ffffff;
+	}
+
+	.ngt-btn-secondary {
+		background-color: var(--ngt-surface-1);
+		border: 1px solid var(--ngt-border-strong);
+		color: var(--sl-color-white);
+	}
+
+	.ngt-btn-secondary:hover {
+		background-color: var(--ngt-surface-2);
+		border-color: var(--sl-color-text-accent);
+		color: var(--sl-color-white);
+	}
+
+	.ngt-btn-primary:focus-visible,
+	.ngt-btn-secondary:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+
+	.ngt-hero-stage-canvas {
+		background: radial-gradient(circle at 50% 45%, var(--ngt-hero-glow), transparent 68%);
+	}
+
+	.ngt-hero-viewport .ngt-hero-fallback {
+		transition: opacity 200ms ease-out;
+	}
+
+	.ngt-hero-viewport:has([data-webgl-ready]) .ngt-hero-fallback {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ngt-hero-fallback--light {
+		display: none;
+	}
+
+	:root[data-theme='light'] .ngt-hero-fallback--dark {
+		display: none;
+	}
+
+	:root[data-theme='light'] .ngt-hero-fallback--light {
+		display: block;
+	}
+
+	.ngt-showcase-code .expressive-code pre {
+		max-height: 380px !important;
+	}
+</style>
