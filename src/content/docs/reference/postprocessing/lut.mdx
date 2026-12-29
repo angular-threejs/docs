@@ -47,11 +47,15 @@ export class SceneGraph {
 
 ## Options
 
-| Property                   | Type            | Default             | Description                                                                                                        |
-| -------------------------- | --------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `lut`                      | `Texture`       | **required**        | The LUT texture                                                                                                    |
-| `blendFunction`            | `BlendFunction` | `BlendFunction.SRC` | How the effect blends                                                                                              |
-| `tetrahedralInterpolation` | `boolean`       | `false`             | Use tetrahedral interpolation for smoother color transitions (requires a 3D LUT texture, e.g. from a `.cube` file) |
+All options update live in place without reconstructing `LUT3DEffect`. Changing `lut` swaps the LUT texture live and automatically re-applies `tetrahedralInterpolation`.
+
+| Property                   | Type               | Default             | Description                                                                                                        |
+| -------------------------- | ------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `lut`                      | `Texture`          | **required**        | The LUT texture (swaps live without reconstructing the effect)                                                     |
+| `blendFunction`            | `BlendFunction`    | `BlendFunction.SRC` | How the effect blends                                                                                              |
+| `opacity`                  | `number`           | `undefined`         | Opacity of the LUT effect                                                                                          |
+| `tetrahedralInterpolation` | `boolean`          | `false`             | Use tetrahedral interpolation for smoother color transitions (requires a 3D LUT texture, e.g. from a `.cube` file) |
+| `inputColorSpace`          | `THREE.ColorSpace` | `undefined`         | Input color space for LUT sampling                                                                                 |
 
 ## Loading CUBE Files
 

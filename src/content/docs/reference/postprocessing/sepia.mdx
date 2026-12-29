@@ -26,43 +26,54 @@ The sepia effect applies a warm, brownish tone to your scene, creating a vintage
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpSepia } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-sepia [options]="{ intensity: 0.5 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpSepia],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-sepia [options]="{ intensity: 0.5 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSepia],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property    | Type     | Default | Description                         |
-| ----------- | -------- | ------- | ----------------------------------- |
-| `intensity` | `number` | `1.0`   | Intensity of the sepia effect (0-1) |
+`NgtpSepia` hosts the `NgtpEffect` directive (`[blendFunction]` and `[opacity]`). `intensity` updates live in place by writing to `blendMode.opacity.value`; when an explicit `[opacity]` input is provided on `<ngtp-sepia>`, `[opacity]` takes precedence over `options.intensity`.
+
+| Input / Option  | Type            | Default                | Description                                                                        |
+| --------------- | --------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `blendFunction` | `BlendFunction` | `BlendFunction.NORMAL` | Direct `NgtpEffect` input (`[blendFunction]`)                                      |
+| `opacity`       | `number`        | `undefined`            | Direct `NgtpEffect` input (`[opacity]`; takes precedence over `options.intensity`) |
+| `intensity`     | `number`        | `1.0`                  | Intensity of the sepia effect (`0`–`1`), mapped to `blendMode.opacity.value`       |
 
 ## Example: Vintage Photo Look
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh>
-      <ngt-torus-geometry *args="[1, 0.4, 16, 32]" />
-      <ngt-mesh-standard-material color="white" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpNoise, NgtpSepia, NgtpVignette } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <ngtp-sepia [options]="{ intensity: 0.8 }" />
-      <ngtp-vignette [options]="{ darkness: 0.5 }" />
-      <ngtp-noise [options]="{ opacity: 0.05 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpSepia, NgtpVignette, NgtpNoise, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh>
+			<ngt-torus-geometry *args="[1, 0.4, 16, 32]" />
+			<ngt-mesh-standard-material color="white" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-sepia [options]="{ intensity: 0.8 }" />
+			<ngtp-vignette [options]="{ darkness: 0.5 }" />
+			<ngtp-noise [options]="{ opacity: 0.05 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSepia, NgtpVignette, NgtpNoise, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

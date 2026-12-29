@@ -23,64 +23,84 @@ import GodRays, { content, sceneGraphContent } from '@postprocessing/god-rays/go
 
 The god rays effect creates volumetric light shafts emanating from a light source, simulating how light scatters through atmosphere or dust particles.
 
+> `NgtpGodRays` requires `[options]="{ autoClear: false }"` on the parent `<ngtp-effect-composer>` for proper rendering. In development mode, `NgtpGodRays` logs a console warning if `autoClear` is not `false`.
+
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
 import { NgtpEffectComposer, NgtpGodRays } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngt-mesh #sun [position]="[0, 5, -10]">
-      <ngt-sphere-geometry *args="[1, 32, 32]" />
-      <ngt-mesh-basic-material color="yellow" />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh #sun [position]="[0, 5, -10]">
+			<ngt-sphere-geometry *args="[1, 32, 32]" />
+			<ngt-mesh-basic-material color="yellow" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-god-rays [options]="{ sun: sun }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpGodRays, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer [options]="{ autoClear: false }">
+			<ngtp-god-rays [options]="{ sun }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGodRays, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
 ## Options
 
-| Property   | Type                           | Default      | Description                                |
-| ---------- | ------------------------------ | ------------ | ------------------------------------------ |
-| `sun`      | `Mesh \| Points \| ElementRef` | **required** | The light source mesh                      |
-| `density`  | `number`                       | `0.96`       | Ray density                                |
-| `decay`    | `number`                       | `0.9`        | Ray decay factor                           |
-| `weight`   | `number`                       | `0.4`        | Ray weight/intensity                       |
-| `exposure` | `number`                       | `0.6`        | Overall exposure                           |
-| `samples`  | `number`                       | `60`         | Number of samples (quality vs performance) |
-| `clampMax` | `number`                       | `1.0`        | Maximum brightness clamp                   |
-| `blur`     | `boolean`                      | `true`       | Apply blur to rays                         |
+`NgtpGodRays` defers creating `GodRaysEffect` until `sun` resolves, and only reconstructs the effect when `hasSun` (presence of a resolved `sun`) or `camera` changes. Once created, `sun` (`lightSource`), `samples`, `density`, `decay`, `weight`, `exposure`, `clampMax`, `blur`, `kernelSize`, `blendFunction`, `opacity`, and resolution (`resolutionScale`, `width`, `height`) all update live in place.
+
+| Property          | Type                           | Default                | Description                                                |
+| ----------------- | ------------------------------ | ---------------------- | ---------------------------------------------------------- |
+| `sun`             | `Mesh \| Points \| ElementRef` | **required**           | The light source mesh (`effect.lightSource`, live-mutable) |
+| `density`         | `number`                       | `0.96`                 | Ray density                                                |
+| `decay`           | `number`                       | `0.9`                  | Ray decay factor                                           |
+| `weight`          | `number`                       | `0.4`                  | Ray weight/intensity                                       |
+| `exposure`        | `number`                       | `0.6`                  | Overall exposure                                           |
+| `samples`         | `number`                       | `60`                   | Number of samples (quality vs performance)                 |
+| `clampMax`        | `number`                       | `1.0`                  | Maximum brightness clamp                                   |
+| `blur`            | `boolean`                      | `true`                 | Apply blur to rays                                         |
+| `kernelSize`      | `KernelSize`                   | `KernelSize.SMALL`     | Blur kernel size                                           |
+| `blendFunction`   | `BlendFunction`                | `BlendFunction.SCREEN` | How the effect blends with the scene                       |
+| `opacity`         | `number`                       | `undefined`            | Opacity of the god rays effect                             |
+| `resolutionScale` | `number`                       | `0.5`                  | Resolution scale factor for the god rays pass              |
+| `width`           | `number`                       | `undefined`            | Explicit render width for the god rays pass                |
+| `height`          | `number`                       | `undefined`            | Explicit render height for the god rays pass               |
 
 ## Example: Sunset Scene
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh #sunMesh [position]="[5, 3, -15]">
-      <ngt-sphere-geometry *args="[2, 32, 32]" />
-      <ngt-mesh-basic-material color="#ffaa00" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpGodRays } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <ngtp-god-rays [options]="{
-        sun: sunMesh,
-        density: 0.97,
-        decay: 0.94,
-        weight: 0.5,
-        exposure: 0.5,
-        samples: 80
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpGodRays, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh #sunMesh [position]="[5, 3, -15]">
+			<ngt-sphere-geometry *args="[2, 32, 32]" />
+			<ngt-mesh-basic-material color="#ffaa00" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer [options]="{ autoClear: false }">
+			<ngtp-god-rays
+				[options]="{
+					sun: sunMesh,
+					density: 0.97,
+					decay: 0.94,
+					weight: 0.5,
+					exposure: 0.5,
+					samples: 80,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGodRays, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

@@ -26,46 +26,55 @@ The color average effect converts the scene to grayscale by averaging the RGB ch
 ## Usage
 
 ```angular-ts
-import { NgtpEffectComposer, NgtpColorAverage } from 'angular-three-postprocessing';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgtpColorAverage, NgtpEffectComposer } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-color-average />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpColorAverage],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-color-average />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpColorAverage],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property        | Type            | Default                | Description                      |
-| --------------- | --------------- | ---------------------- | -------------------------------- |
-| `blendFunction` | `BlendFunction` | `BlendFunction.NORMAL` | How the effect blends with scene |
+`NgtpColorAverage` hosts the `NgtpEffect` directive (`[blendFunction]` defaults to `BlendFunction.NORMAL`, plus `[opacity]`). Both `blendFunction` (via `[blendFunction]` or `options.blendFunction`) and `opacity` (via `[opacity]`) update live in place without reconstructing `ColorAverageEffect`.
+
+| Input / Option  | Type            | Default                | Description                                                                         |
+| --------------- | --------------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| `blendFunction` | `BlendFunction` | `BlendFunction.NORMAL` | How the effect blends with the scene (`[blendFunction]` or `options.blendFunction`) |
+| `opacity`       | `number`        | `undefined`            | Direct `NgtpEffect` input (`[opacity]`)                                             |
 
 ## Example: Grayscale Scene
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpColorAverage, NgtpEffectComposer } from 'angular-three-postprocessing';
 import { BlendFunction } from 'postprocessing';
 
 @Component({
-  template: `
-    <ngt-mesh>
-      <ngt-sphere-geometry *args="[1, 32, 32]" />
-      <ngt-mesh-standard-material color="hotpink" />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh>
+			<ngt-sphere-geometry *args="[1, 32, 32]" />
+			<ngt-mesh-standard-material color="hotpink" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-color-average [options]="{ blendFunction: BlendFunction.NORMAL }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpColorAverage, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-color-average [blendFunction]="BlendFunction.NORMAL" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpColorAverage, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {
-  protected BlendFunction = BlendFunction;
+	protected BlendFunction = BlendFunction;
 }
 ```
 

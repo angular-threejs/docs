@@ -26,27 +26,41 @@ The tone mapping effect converts High Dynamic Range (HDR) values to Low Dynamic 
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpToneMapping } from 'angular-three-postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-tone-mapping [options]="{ mode: ToneMappingMode.ACES_FILMIC }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpToneMapping],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-tone-mapping [options]="{ mode: ToneMappingMode.ACES_FILMIC }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpToneMapping],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {
-  protected ToneMappingMode = ToneMappingMode;
+	protected ToneMappingMode = ToneMappingMode;
 }
 ```
 
-## Options
+## Inputs & Options
 
-| Property | Type              | Default                       | Description            |
-| -------- | ----------------- | ----------------------------- | ---------------------- |
-| `mode`   | `ToneMappingMode` | `ToneMappingMode.ACES_FILMIC` | Tone mapping algorithm |
+`NgtpToneMapping` hosts the `NgtpEffect` directive (`[blendFunction]` and `[opacity]`). All inputs and `[options]` properties update live in place without reconstructing `ToneMappingEffect`.
+
+| Input / Option     | Type              | Default                       | Description                                                      |
+| ------------------ | ----------------- | ----------------------------- | ---------------------------------------------------------------- |
+| `blendFunction`    | `BlendFunction`   | `BlendFunction.SRC`           | Direct `NgtpEffect` input (`[blendFunction]`)                    |
+| `opacity`          | `number`          | `undefined`                   | Direct `NgtpEffect` input (`[opacity]`)                          |
+| `mode`             | `ToneMappingMode` | `ToneMappingMode.ACES_FILMIC` | Tone mapping algorithm                                           |
+| `adaptive`         | `boolean`         | `false`                       | Uses `ToneMappingMode.REINHARD2_ADAPTIVE` when `mode` is omitted |
+| `whitePoint`       | `number`          | `4.0`                         | White point luminance for Reinhard2 modes                        |
+| `maxLuminance`     | `number`          | `undefined`                   | Fallback for `whitePoint` when `whitePoint` is not provided      |
+| `middleGrey`       | `number`          | `0.6`                         | Middle grey factor for Reinhard2 modes                           |
+| `averageLuminance` | `number`          | `1.0`                         | Average luminance used by non-adaptive Reinhard2                 |
+| `resolution`       | `number`          | `256`                         | Resolution of the luminance texture for adaptive tone mapping    |
+| `minLuminance`     | `number`          | `0.01`                        | Lower bound for adapted luminance                                |
+| `adaptationRate`   | `number`          | `1.0`                         | Luminance adaptation rate for `REINHARD2_ADAPTIVE`               |
 
 ## Tone Mapping Modes
 
@@ -68,28 +82,28 @@ ToneMappingMode.NEUTRAL; // Neutral tone mapping
 ## Example: Cinematic Look
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpToneMapping } from 'angular-three-postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 
 @Component({
-  template: `
-    <ngt-mesh>
-      <ngt-sphere-geometry *args="[1, 64, 64]" />
-      <ngt-mesh-standard-material
-        color="white"
-        [metalness]="1"
-        [roughness]="0"
-      />
-    </ngt-mesh>
+	template: `
+		<ngt-mesh>
+			<ngt-sphere-geometry *args="[1, 64, 64]" />
+			<ngt-mesh-standard-material color="white" [metalness]="1" [roughness]="0" />
+		</ngt-mesh>
 
-    <ngtp-effect-composer>
-      <ngtp-tone-mapping [options]="{ mode: ToneMappingMode.ACES_FILMIC }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpToneMapping, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+		<ngtp-effect-composer>
+			<ngtp-tone-mapping [options]="{ mode: ToneMappingMode.ACES_FILMIC }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpToneMapping, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {
-  protected ToneMappingMode = ToneMappingMode;
+	protected ToneMappingMode = ToneMappingMode;
 }
 ```
 

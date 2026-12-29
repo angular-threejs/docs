@@ -26,51 +26,62 @@ The scanline effect simulates the horizontal lines visible on CRT monitors and o
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpScanline } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-scanline [options]="{ density: 1.25 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpScanline],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-scanline [options]="{ density: 1.25 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpScanline],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property  | Type     | Default | Description          |
-| --------- | -------- | ------- | -------------------- |
-| `density` | `number` | `1.25`  | Density of scanlines |
+`NgtpScanline` hosts the `NgtpEffect` directive (`[blendFunction]` defaults to `BlendFunction.OVERLAY`, plus `[opacity]`). All inputs and `[options]` properties update live in place without reconstructing `ScanlineEffect`.
+
+| Input / Option  | Type            | Default                 | Description                                   |
+| --------------- | --------------- | ----------------------- | --------------------------------------------- |
+| `blendFunction` | `BlendFunction` | `BlendFunction.OVERLAY` | Direct `NgtpEffect` input (`[blendFunction]`) |
+| `opacity`       | `number`        | `undefined`             | Direct `NgtpEffect` input (`[opacity]`)       |
+| `density`       | `number`        | `1.25`                  | Density of scanlines                          |
+| `scrollSpeed`   | `number`        | `0`                     | Vertical scroll speed of scanlines            |
 
 ## Example: CRT Monitor Effect
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh>
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material color="cyan" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+	NgtpChromaticAberration,
+	NgtpEffectComposer,
+	NgtpNoise,
+	NgtpScanline,
+	NgtpVignette,
+} from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <!-- Combine effects for authentic CRT look -->
-      <ngtp-scanline [options]="{ density: 1.5 }" />
-      <ngtp-noise [options]="{ opacity: 0.1 }" />
-      <ngtp-vignette [options]="{ darkness: 0.6 }" />
-      <ngtp-chromatic-aberration [options]="{ offset: [0.001, 0.001] }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [
-    NgtpEffectComposer,
-    NgtpScanline,
-    NgtpNoise,
-    NgtpVignette,
-    NgtpChromaticAberration
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh>
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="cyan" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<!-- Combine effects for authentic CRT look -->
+			<ngtp-scanline [options]="{ density: 1.5, scrollSpeed: 0.05 }" />
+			<ngtp-noise [options]="{ opacity: 0.1 }" />
+			<ngtp-vignette [options]="{ darkness: 0.6 }" />
+			<ngtp-chromatic-aberration [options]="{ offset: [0.001, 0.001] }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpScanline, NgtpNoise, NgtpVignette, NgtpChromaticAberration],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

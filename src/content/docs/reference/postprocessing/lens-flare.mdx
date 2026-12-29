@@ -70,6 +70,10 @@ export class SceneGraph {}
 | `blendFunction`    | `BlendFunction`         | `BlendFunction.NORMAL`        | How the effect blends with the scene   |
 | `enabled`          | `boolean`               | `true`                        | Whether the shader effect is enabled   |
 
+## Custom Effect Accessors (`LensFlareEffect`)
+
+The underlying `LensFlareEffect` class exposes direct getters/setters for imperative updates: `enabled`, `glareSize`, `lensPosition`, `screenRes`, `starPoints`, `flareSize`, `flareSpeed`, `flareShape`, `animated`, `anamorphic`, `colorGain`, `lensDirtTexture`, `haloScale`, `secondaryGhosts`, `aditionalStreaks`, `ghostScale`, `starBurst`, and `opacity`.
+
 ## Occlusion & Behind-Camera Fading
 
 When `followMouse` is `false`, `NgtpLensFlare` projects `position` into NDC each frame and smoothly damps the flare opacity using `smoothTime`:

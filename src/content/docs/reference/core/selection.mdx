@@ -13,69 +13,141 @@ import SelectionDemo from '@scenes/selection-demo/selection-demo';
 
 `NgtSelection` is an array with `NgtSelectionApi` and `NgtSelect` so you only need to add `NgtSelection` in your `imports` array since these two directives are always used together.
 
-There are two ways to use `NgtSelectionApi`
+There are two ways to use `NgtSelectionApi`:
 
 ### `hostDirectives`
 
 This enables `NgtSelection` on the entire component; or in the case of `SceneGraph`, the entire scene graph.
 
 ```angular-ts
-import { NgtSelectionApi, NgtSelection } from 'angular-three';
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtSelection, NgtSelectionApi } from 'angular-three';
 
 @Component({
-    hostDirectives: [NgtSelectionApi],
-    imports: [NgtSelection] // for `NgtSelect`
+	hostDirectives: [NgtSelectionApi],
+	imports: [NgtSelection], // for `NgtSelect`
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
 ### `[selection]`
 
-You can _selectively_ declare which part on the scene graph is subject to `NgtSelection` by wrapping that part with `[selection]` directive.
+You can _selectively_ declare which part on the scene graph is subject to `NgtSelection` by wrapping that part with the `[selection]` directive.
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { NgtSelection } from 'angular-three';
 
 @Component({
-    template: `
-        <ng-container selection>
-            <!-- only objects in this container will be subject to NgtSelection -->
-        </ng-container>
-    `,
-    imports: [NgtSelection]
+	template: `
+		<ng-container selection>
+			<!-- only objects in this container will be subject to NgtSelection -->
+		</ng-container>
+	`,
+	imports: [NgtSelection],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-`[selection]` accepts a `boolean` input which you can use to enable/disable selection.
+### `NgtSelectionApi`
 
-### `NgtSelect`
+`NgtSelectionApi` (`[selection]`) manages the selection context for its descendant tree:
 
-With `NgtSelectionApi` enabled, you now can attach `NgtSelect` on any `ngt-mesh` or `ngt-group` on your scene graph; or part of the scene graph.
+| Member     | Type                                                                        | Default | Description                                                                                                           |
+| ---------- | --------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| `enabled`  | `InputSignalWithTransform<boolean, BooleanInput>` (`[selection]` / `input`) | `true`  | Enables or disables the selection context. When `false`, `selected()` returns a frozen empty array (`[]`).            |
+| `selected` | `Signal<readonly THREE.Object3D[]>`                                         | `[]`    | Readonly deduplicated list of currently selected `THREE.Object3D` instances (or a frozen empty array when disabled).  |
+| `update`   | `(updater: (prev: THREE.Object3D[]) => THREE.Object3D[]) => void`           | —       | Programmatically updates the underlying selection list (useful alongside or independently of declarative `[select]`). |
+
+Disabling a context (`[selection]="false"`) hides `selected()` (returning a frozen empty array) while `NgtSelect` continues syncing and releasing claims on toggle or destroy. When `[selection]` is re-enabled, `selected()` immediately reflects only the currently active claims.
+
+### `NgtSelect` (`[select]` & `[selectExclude]`)
+
+With `NgtSelectionApi` enabled, attach `[select]` to **any** Three.js `Object3D` host on your scene graph — including `ngt-mesh`, `ngt-instanced-mesh`, `ngt-skinned-mesh`, `ngt-line`, `ngt-line-loop`, `ngt-line-segments`, `ngt-points`, `ngt-group`, `ngt-primitive`, and custom `extend()`ed `Object3D` classes.
+
+`NgtSelect` verifies the host with `is.object3D(host)` and collects every selectable `Object3D` (`isMesh`, `isLine`, `isPoints`, and their subclasses) from the host and its descendants.
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
 import { NgtSelection } from 'angular-three';
 
 @Component({
-    template: `
-        <ng-container selection>
-            <ngt-group [select]="hovered()" (pointerover)="hovered.set(true)" (pointerout)="hovered.set(false)">
-                <ngt-mesh> </ngt-mesh>
-                <ngt-mesh> </ngt-mesh>
-            </ngt-group>
-        </ng-container>
-    `,
-    imports: [NgtSelection]
+	template: `
+		<ng-container selection>
+			<ngt-group [select]="hovered()" (pointerover)="hovered.set(true)" (pointerout)="hovered.set(false)">
+				<ngt-mesh>
+					<ngt-box-geometry />
+					<ngt-mesh-standard-material />
+				</ngt-mesh>
+				<ngt-points>
+					<ngt-buffer-geometry />
+					<ngt-points-material />
+				</ngt-points>
+			</ngt-group>
+		</ng-container>
+	`,
+	imports: [NgtSelection],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {
-    protected hovered = signal(false);
+	protected hovered = signal(false);
 }
 ```
 
-The `NgtSelect` directive can be used on:
+#### Subtree Opt-Out (`[selectExclude]`) & Nested Opt-Back-In
 
-- `ngt-group`: Selects all mesh children
-- `ngt-mesh`: Selects only the individual mesh
+Attach `selectExclude` (or `[selectExclude]="true"`) to any `Object3D` to exclude that node and its entire subtree from ancestor `[select]` traversals. `[selectExclude]` registers in the root `NGT_SELECTION_STATE` and takes precedence over `[select]` on the same host.
+
+An explicit nested `[select]` on a non-excluded descendant inside an excluded subtree still claims its own subtree, allowing fine-grained opt-back-in:
+
+```angular-ts
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtSelection } from 'angular-three';
+
+@Component({
+	template: `
+		<ng-container selection>
+			<ngt-group select>
+				<!-- selected by outer group -->
+				<ngt-mesh [position.x]="-2">
+					<ngt-box-geometry />
+					<ngt-mesh-standard-material />
+				</ngt-mesh>
+
+				<!-- excluded from outer group traversal -->
+				<ngt-group selectExclude>
+					<!-- not selected -->
+					<ngt-mesh>
+						<ngt-sphere-geometry />
+						<ngt-mesh-standard-material />
+					</ngt-mesh>
+
+					<!-- opts back in and claims its own subtree -->
+					<ngt-mesh select [position.x]="2">
+						<ngt-cone-geometry />
+						<ngt-mesh-standard-material />
+					</ngt-mesh>
+				</ngt-group>
+			</ngt-group>
+		</ng-container>
+	`,
+	imports: [NgtSelection],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SceneGraph {}
+```
+
+#### Overlapping Claims, Reactivity & Dev-Mode Warnings
+
+- **Ref-counted overlapping claims:** Multiple overlapping `[select]` directives share ref-counted claims per `NgtSelectionApi` context. An object is added when its claim count transitions `0 -> 1` and at most one strict match is removed on `1 -> 0`, so overlapping `[select]` bindings and manual `NgtSelectionApi.update()` entries survive cleanly.
+- **Reactivity caveat:** `NgtSelect` tracks Angular renderer child changes and Three.js `'removed'` events on watched ancestors. Imperative `Object3D.add()` / `.remove()` calls made outside Angular's renderer are not tracked reactively.
+- **Dev-mode warnings:** In development mode (`isDevMode()`), `NgtSelect` warns once per directive instance if `[select]` or `[selectExclude]` is placed on a non-`Object3D` host, or if `[select]` has no ancestor `NgtSelectionApi`.
 
 <DemoWrapper>
 	<SelectionDemo client:only />

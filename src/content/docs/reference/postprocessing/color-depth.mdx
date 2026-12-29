@@ -26,43 +26,54 @@ The color depth effect reduces the number of colors in the scene, creating a pos
 ## Usage
 
 ```angular-ts
-import { NgtpEffectComposer, NgtpColorDepth } from 'angular-three-postprocessing';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NgtpColorDepth, NgtpEffectComposer } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-color-depth [options]="{ bits: 4 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpColorDepth],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-color-depth [options]="{ bits: 4 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpColorDepth],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property | Type     | Default | Description                            |
-| -------- | -------- | ------- | -------------------------------------- |
-| `bits`   | `number` | `16`    | Color depth in bits per channel (1-16) |
+`NgtpColorDepth` hosts the `NgtpEffect` directive (`[blendFunction]` and `[opacity]`). `bits` updates live in place (mapped to `effect.bitDepth`) without reconstructing `ColorDepthEffect`.
+
+| Input / Option  | Type            | Default                | Description                                                             |
+| --------------- | --------------- | ---------------------- | ----------------------------------------------------------------------- |
+| `blendFunction` | `BlendFunction` | `BlendFunction.NORMAL` | Direct `NgtpEffect` input (`[blendFunction]`)                           |
+| `opacity`       | `number`        | `undefined`            | Direct `NgtpEffect` input (`[opacity]`)                                 |
+| `bits`          | `number`        | `16`                   | Color depth in bits per channel (`1`–`16`), mapped to `effect.bitDepth` |
 
 ## Example: Retro 8-bit Style
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh>
-      <ngt-icosahedron-geometry *args="[1, 1]" />
-      <ngt-mesh-standard-material color="orange" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpColorDepth, NgtpEffectComposer, NgtpPixelation } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <!-- Combine with pixelation for full retro effect -->
-      <ngtp-pixelation [options]="{ granularity: 8 }" />
-      <ngtp-color-depth [options]="{ bits: 4 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpColorDepth, NgtpPixelation, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh>
+			<ngt-icosahedron-geometry *args="[1, 1]" />
+			<ngt-mesh-standard-material color="orange" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<!-- Combine with pixelation for full retro effect -->
+			<ngtp-pixelation [options]="{ granularity: 8 }" />
+			<ngtp-color-depth [options]="{ bits: 4 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpColorDepth, NgtpPixelation, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

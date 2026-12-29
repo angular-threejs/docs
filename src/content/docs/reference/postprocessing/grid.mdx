@@ -26,49 +26,65 @@ The grid effect overlays a grid pattern on the scene, useful for technical visua
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpGrid } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-grid [options]="{
-        scale: 1.0,
-        lineWidth: 0.5
-      }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpGrid],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-grid
+				[options]="{
+					scale: 1.0,
+					lineWidth: 0.5,
+				}"
+			/>
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGrid],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
 ## Options
 
-| Property    | Type     | Default | Description               |
-| ----------- | -------- | ------- | ------------------------- |
-| `scale`     | `number` | `1.0`   | Scale of the grid pattern |
-| `lineWidth` | `number` | `0.0`   | Width of grid lines       |
+All options update live in place without reconstructing `GridEffect`. Setting `size` calls `effect.setSize(size.width, size.height)`; clearing `size` resets the grid dimensions back to the canvas size multiplied by DPR.
+
+| Property        | Type                                | Default                 | Description                                                                                 |
+| --------------- | ----------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------- |
+| `scale`         | `number`                            | `1.0`                   | Scale of the grid pattern                                                                   |
+| `lineWidth`     | `number`                            | `0.0`                   | Width of grid lines                                                                         |
+| `size`          | `{ width: number; height: number }` | `undefined`             | Explicit grid resolution applied via `setSize()` (resets to canvas size × DPR when cleared) |
+| `blendFunction` | `BlendFunction`                     | `BlendFunction.OVERLAY` | How the effect blends with the scene                                                        |
+| `opacity`       | `number`                            | `undefined`             | Opacity of the grid effect                                                                  |
 
 ## Example: Cyberpunk Grid
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh>
-      <ngt-torus-knot-geometry *args="[1, 0.3, 128, 32]" />
-      <ngt-mesh-standard-material color="#ff00ff" [emissive]="'#ff00ff'" [emissiveIntensity]="0.5" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpBloom, NgtpEffectComposer, NgtpGrid } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <ngtp-grid [options]="{
-        scale: 0.5,
-        lineWidth: 0.3
-      }" />
-      <ngtp-bloom [options]="{ intensity: 0.5 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpGrid, NgtpBloom, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh>
+			<ngt-torus-knot-geometry *args="[1, 0.3, 128, 32]" />
+			<ngt-mesh-standard-material color="#ff00ff" [emissive]="'#ff00ff'" [emissiveIntensity]="0.5" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<ngtp-grid
+				[options]="{
+					scale: 0.5,
+					lineWidth: 0.3,
+				}"
+			/>
+			<ngtp-bloom [options]="{ intensity: 0.5 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpGrid, NgtpBloom, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

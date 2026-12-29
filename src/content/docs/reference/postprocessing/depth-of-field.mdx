@@ -48,14 +48,24 @@ export class SceneGraph {}
 
 ## Options
 
-| Property        | Type                                                                | Default     | Description                                                                                                                 |
-| --------------- | ------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `focusDistance` | `number`                                                            | `3`         | Focus distance in world units                                                                                               |
-| `focusRange`    | `number`                                                            | `2`         | Depth-of-field range in world units                                                                                         |
-| `focalLength`   | `number`                                                            | `undefined` | Deprecated alias for `focusRange`                                                                                           |
-| `bokehScale`    | `number`                                                            | `1`         | Scale of the bokeh blur                                                                                                     |
-| `target`        | `NgtVector3`                                                        | `undefined` | World-space target position to autofocus on. Clearing `target` resets `effect.target` and restores initial `focusDistance`. |
-| `depthTexture`  | `{ texture: THREE.Texture; packing: THREE.DepthPackingStrategies }` | `undefined` | Custom depth texture and packing strategy. Clearing `depthTexture` restores the composer's original depth texture.          |
+Only `camera` changes are structural and reconstruct `DepthOfFieldEffect`. All `[options]` below mutate the existing `DepthOfFieldEffect` live in place.
+
+| Property             | Type                                                                | Default                               | Description                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `focusDistance`      | `number`                                                            | `3`                                   | Focus distance (normalized or world units depending on `worldFocusDistance`)                                                |
+| `focusRange`         | `number`                                                            | `2`                                   | Depth-of-field focus range                                                                                                  |
+| `focalLength`        | `number`                                                            | `undefined`                           | Deprecated alias for `focusRange`                                                                                           |
+| `worldFocusDistance` | `number`                                                            | `undefined`                           | Focus distance in world units                                                                                               |
+| `worldFocusRange`    | `number`                                                            | `undefined`                           | Depth-of-field range in world units                                                                                         |
+| `bokehScale`         | `number`                                                            | `1`                                   | Scale of the bokeh blur                                                                                                     |
+| `target`             | `NgtVector3`                                                        | `undefined`                           | World-space target position to autofocus on. Clearing `target` resets `effect.target` and restores initial `focusDistance`. |
+| `depthTexture`       | `{ texture: THREE.Texture; packing: THREE.DepthPackingStrategies }` | `undefined`                           | Custom depth texture and packing strategy. Clearing `depthTexture` restores the composer's original depth texture.          |
+| `maskFunction`       | `MaskFunction`                                                      | `MaskFunction.MULTIPLY_RGB_SET_ALPHA` | Mask function used by the blur pass                                                                                         |
+| `blendFunction`      | `BlendFunction`                                                     | `BlendFunction.NORMAL`                | How the effect blends with the scene                                                                                        |
+| `opacity`            | `number`                                                            | `undefined`                           | Opacity of the depth-of-field effect                                                                                        |
+| `resolutionScale`    | `number`                                                            | `0.5`                                 | Resolution scale factor for the bokeh pass                                                                                  |
+| `width`              | `number`                                                            | `undefined`                           | Explicit render width for the bokeh pass                                                                                    |
+| `height`             | `number`                                                            | `undefined`                           | Explicit render height for the bokeh pass                                                                                   |
 
 ### Default `maskFunction`
 

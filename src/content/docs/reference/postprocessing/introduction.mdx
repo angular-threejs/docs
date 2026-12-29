@@ -84,6 +84,33 @@ The `NgtpEffectComposer` accepts the following options:
 - **Ref-counted renderer guards:** While at least one composer is enabled, `NgtpEffectComposer` sets `gl.toneMapping = THREE.NoToneMapping` and `gl.autoClear = false` via ref-counted per-renderer guards. On final release, the original values are restored only if they have not been changed externally.
 - **Manual rebuilds (`requestRebuild()`):** Call `composer.requestRebuild()` to schedule pass list reconciliation on the next effect flush (and regenerate any `NgtpEffectGroup` passes evicted after an initialization error).
 
+## Live-Mutable Effect Props & Structural Rebuilds
+
+Starting in 5.5.0, non-structural `[options]` updates across post-processing components mutate the existing `Effect` instance in place rather than reconstructing the `Effect` or rebuilding the composer's `EffectPass` pipeline.
+
+Only structural inputs still reconstruct the underlying `Effect` (or defer its initial creation):
+
+- **`camera` / `scene` changes** on effects that require them (`NgtpDepthOfField`, `NgtpAutofocus`, `NgtpGodRays`, `NgtpOutline`, `NgtpSelectiveBloom`, `NgtpSSAO`).
+- **`NgtpSelectiveBloom`:** changing `mipmapBlur`.
+- **`NgtpASCII`:** changing `font`, `characters`, or `fontSize`.
+- **`NgtpSSAO`:** changing `normalPass`, `downSamplingPass`, or `normalDepthBuffer`.
+- **Deferred initialization:** `NgtpGodRays` waits until `sun` resolves before creating `GodRaysEffect`, and `NgtpTexture` waits until a texture (`texture` or `textureSrc`) is available before creating `TextureEffect`.
+
+### `NgtpSSAO` (`ngtp-ssao`) & `NgtpTexture` (`ngtp-texture`)
+
+- **`NgtpSSAO` (`ngtp-ssao`):** `normalPass`, `downSamplingPass`, `normalDepthBuffer`, and `camera` are structural. All other options update live in place: `intensity`, `luminanceInfluence`, `depthAwareUpsampling`, `color`, `blendFunction`, `opacity`, `samples`, `rings`, `minRadiusScale`, `bias`, `fade`, `radius`, distance/range/world cutoff uniforms, and resolution (`resolutionScale` / `width` / `height`).
+- **`NgtpTexture` (`ngtp-texture`):** Deferred until a texture exists (`texture` or `textureSrc`). Once created, `texture`, `aspectCorrection`, `blendFunction`, and `opacity` update live in place.
+
+### Custom `Effect` Class Accessors
+
+The custom `postprocessing` `Effect` subclasses exported by `angular-three-postprocessing` expose direct getters/setters for imperative or live updates:
+
+- **`ASCIIEffect`** (`NgtpASCII`): `cellSize`, `invert`, `color`, `characters`, `font`, `fontSize` (setting `characters`, `font`, or `fontSize` regenerates and disposes the previous canvas texture).
+- **`LensFlareEffect`** (`NgtpLensFlare`): `enabled`, `glareSize`, `lensPosition`, `screenRes`, `starPoints`, `flareSize`, `flareSpeed`, `flareShape`, `animated`, `anamorphic`, `colorGain`, `lensDirtTexture`, `haloScale`, `secondaryGhosts`, `aditionalStreaks`, `ghostScale`, `starBurst`, `opacity`.
+- **`RampEffect`** (`NgtpRamp`): `rampType`, `rampStart`, `rampEnd`, `startColor`, `endColor`, `rampBias`, `rampGain`, `rampMask`, `rampInvert`.
+- **`TiltShift2Effect`** (`NgtpTiltShift2`): `blur`, `taper`, `start`, `end`, `samples`, `direction`.
+- **`WaterEffect`** (`NgtpWater`): `factor`.
+
 ## Grouping Effects (`NgtpEffectGroup`)
 
 Wrap one or more effects in `<ngtp-effect-group [enabled]="...">` to toggle their passes at runtime without rebuilding composer passes or recompiling shaders. When a group is the terminal pass and `autoRenderToScreen` is `true`, the composer manages a trailing `CopyPass` fallback so disabling the group never blanks the screen. See [NgtpEffectGroup](/reference/postprocessing/effect-group/) for details and a live demo.

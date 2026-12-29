@@ -26,15 +26,17 @@ The water effect creates animated underwater-like distortion, simulating the vis
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpWater } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer>
-      <ngtp-water [options]="{ factor: 0.5 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpWater],
+	template: `
+		<ngtp-effect-composer>
+			<ngtp-water [options]="{ factor: 0.5 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpWater],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
@@ -45,23 +47,32 @@ export class SceneGraph {}
 | -------- | -------- | ------- | ------------------------------------ |
 | `factor` | `number` | `0`     | Distortion intensity (0 = no effect) |
 
+## Custom Effect Accessors (`WaterEffect`)
+
+The underlying `WaterEffect` class exposes a live `factor` getter/setter for imperative updates.
+
 ## Example: Heat Haze
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh [position]="[0, 0, -5]">
-      <ngt-plane-geometry *args="[10, 10]" />
-      <ngt-mesh-standard-material color="orange" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtArgs } from 'angular-three';
+import { NgtpEffectComposer, NgtpWater } from 'angular-three-postprocessing';
 
-    <ngtp-effect-composer>
-      <!-- Subtle distortion for heat haze effect -->
-      <ngtp-water [options]="{ factor: 0.1 }" />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpWater, NgtArgs],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh [position]="[0, 0, -5]">
+			<ngt-plane-geometry *args="[10, 10]" />
+			<ngt-mesh-standard-material color="orange" />
+		</ngt-mesh>
+
+		<ngtp-effect-composer>
+			<!-- Subtle distortion for heat haze effect -->
+			<ngtp-water [options]="{ factor: 0.1 }" />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpWater, NgtArgs],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

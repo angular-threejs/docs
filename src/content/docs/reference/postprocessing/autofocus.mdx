@@ -23,7 +23,7 @@ import Autofocus, { content, sceneGraphContent } from '@postprocessing/autofocus
 
 `NgtpAutofocus` (`ngtp-autofocus`) automatically focuses a `DepthOfFieldEffect` by sampling scene depth through an internal `<ngtp-depth-picking />` pass (or tracking an explicit world-space `target`). It works both directly under `<ngtp-effect-composer>` and inside `<ngtp-effect-group>`.
 
-> `NgtpAutofocus` does **not** host the `NgtpEffect` directive, so it does not expose `[blendFunction]`, `[opacity]`, or `effectRef`. Pass `blendFunction` inside `[options]` (inherited from `DepthOfFieldEffect`) and access the underlying effect through the `dofEffect` signal on `AutofocusApi`.
+> `NgtpAutofocus` does **not** host the `NgtpEffect` directive, so it does not expose `[blendFunction]`, `[opacity]`, or `effectRef`. Pass `blendFunction` and `opacity` inside `[options]` (inherited from `DepthOfFieldEffect`) and access the underlying effect through the `dofEffect` signal on `AutofocusApi`.
 
 ## Usage
 
@@ -51,20 +51,25 @@ export class SceneGraph {}
 
 ## Options
 
-`NgtpAutofocus` accepts `[options]` typed as `AutofocusOptions` (`DOFOptions & { target?, mouse?, debug?, manual?, smoothTime? }`):
+`NgtpAutofocus` accepts `[options]` typed as `AutofocusOptions` (`DOFOptions & { target?, mouse?, debug?, manual?, smoothTime? }`). Only `camera` changes are structural and reconstruct `DepthOfFieldEffect`; all other options update live in place.
 
-| Property          | Type            | Default     | Description                                                                                |
-| ----------------- | --------------- | ----------- | ------------------------------------------------------------------------------------------ |
-| `target`          | `NgtVector3`    | `undefined` | Explicit world-space focus target. When provided, bypasses GPU depth picking.              |
-| `mouse`           | `boolean`       | `false`     | When `true`, picks depth at the pointer position instead of screen center `(0, 0)`.        |
-| `debug`           | `number`        | `undefined` | Radius of debug spheres rendered at `hitpoint` and the smoothed DOF `target`.              |
-| `manual`          | `boolean`       | `false`     | Disables automatic per-frame picking and damping; call `update()` manually instead.        |
-| `smoothTime`      | `number`        | `0.25`      | Damping time in seconds for smoothing `dofEffect.target` toward `hitpoint` (`<= 0` snaps). |
-| `focusDistance`   | `number`        | `3`         | Inherited from `DepthOfFieldEffect`: initial focus distance in world units.                |
-| `focusRange`      | `number`        | `2`         | Inherited from `DepthOfFieldEffect`: depth-of-field range in world units.                  |
-| `bokehScale`      | `number`        | `1`         | Inherited from `DepthOfFieldEffect`: scale of the bokeh blur.                              |
-| `blendFunction`   | `BlendFunction` | `undefined` | Inherited from `DepthOfFieldEffect`: blend function for the depth-of-field effect.         |
-| `resolutionScale` | `number`        | `0.5`       | Inherited from `DepthOfFieldEffect`: resolution scaling factor for the bokeh pass.         |
+| Property             | Type            | Default                               | Description                                                                                |
+| -------------------- | --------------- | ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `target`             | `NgtVector3`    | `undefined`                           | Explicit world-space focus target. When provided, bypasses GPU depth picking.              |
+| `mouse`              | `boolean`       | `false`                               | When `true`, picks depth at the pointer position instead of screen center `(0, 0)`.        |
+| `debug`              | `number`        | `undefined`                           | Radius of debug spheres rendered at `hitpoint` and the smoothed DOF `target`.              |
+| `manual`             | `boolean`       | `false`                               | Disables automatic per-frame picking and damping; call `update()` manually instead.        |
+| `smoothTime`         | `number`        | `0.25`                                | Damping time in seconds for smoothing `dofEffect.target` toward `hitpoint` (`<= 0` snaps). |
+| `focusDistance`      | `number`        | `3`                                   | Inherited from `DepthOfFieldEffect`: initial focus distance.                               |
+| `focusRange`         | `number`        | `2`                                   | Inherited from `DepthOfFieldEffect`: depth-of-field range.                                 |
+| `focalLength`        | `number`        | `undefined`                           | Inherited from `DepthOfFieldEffect`: deprecated alias for `focusRange`.                    |
+| `worldFocusDistance` | `number`        | `undefined`                           | Inherited from `DepthOfFieldEffect`: focus distance in world units.                        |
+| `worldFocusRange`    | `number`        | `undefined`                           | Inherited from `DepthOfFieldEffect`: depth-of-field range in world units.                  |
+| `bokehScale`         | `number`        | `1`                                   | Inherited from `DepthOfFieldEffect`: scale of the bokeh blur.                              |
+| `maskFunction`       | `MaskFunction`  | `MaskFunction.MULTIPLY_RGB_SET_ALPHA` | Inherited from `DepthOfFieldEffect`: mask function used by the blur pass.                  |
+| `blendFunction`      | `BlendFunction` | `undefined`                           | Inherited from `DepthOfFieldEffect`: blend function for the depth-of-field effect.         |
+| `opacity`            | `number`        | `undefined`                           | Inherited from `DepthOfFieldEffect`: opacity of the depth-of-field effect.                 |
+| `resolutionScale`    | `number`        | `0.5`                                 | Inherited from `DepthOfFieldEffect`: resolution scaling factor for the bokeh pass.         |
 
 ## Imperative API (`AutofocusApi`)
 

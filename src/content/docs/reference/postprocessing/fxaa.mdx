@@ -26,42 +26,55 @@ FXAA (Fast Approximate Anti-Aliasing) is a screen-space anti-aliasing technique 
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpFXAA } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer [options]="{ multisampling: 0 }">
-      <ngtp-fxaa />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpFXAA],
+	template: `
+		<ngtp-effect-composer [options]="{ multisampling: 0 }">
+			<ngtp-fxaa />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpFXAA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property        | Type            | Default             | Description           |
-| --------------- | --------------- | ------------------- | --------------------- |
-| `blendFunction` | `BlendFunction` | `BlendFunction.SRC` | How the effect blends |
+`NgtpFXAA` hosts the `NgtpEffect` directive, so pass `blendFunction` and `opacity` as direct inputs (`[blendFunction]` / `[opacity]`) rather than inside `[options]`. All inputs and `[options]` properties update live in place without reconstructing `FXAAEffect`.
+
+| Input / Option     | Type            | Default             | Description                                                           |
+| ------------------ | --------------- | ------------------- | --------------------------------------------------------------------- |
+| `blendFunction`    | `BlendFunction` | `BlendFunction.SRC` | Direct `NgtpEffect` input (`[blendFunction]`, omitted from `options`) |
+| `opacity`          | `number`        | `undefined`         | Direct `NgtpEffect` input (`[opacity]`)                               |
+| `minEdgeThreshold` | `number`        | `undefined`         | Minimum local contrast threshold for edge detection                   |
+| `maxEdgeThreshold` | `number`        | `undefined`         | Maximum local contrast threshold for edge detection                   |
+| `subpixelQuality`  | `number`        | `undefined`         | Amount of sub-pixel aliasing removal                                  |
+| `samples`          | `number`        | `undefined`         | Maximum number of edge search samples                                 |
 
 ## Example: FXAA vs No Anti-Aliasing
 
 ```angular-ts
-@Component({
-  template: `
-    <ngt-mesh [rotation]="[0.5, 0.5, 0]">
-      <ngt-box-geometry />
-      <ngt-mesh-standard-material color="steelblue" />
-    </ngt-mesh>
+import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgtpEffectComposer, NgtpFXAA } from 'angular-three-postprocessing';
 
-    <!-- Disable multisampling and use FXAA instead -->
-    <ngtp-effect-composer [options]="{ multisampling: 0 }">
-      <ngtp-fxaa />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpFXAA],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+@Component({
+	template: `
+		<ngt-mesh [rotation]="[0.5, 0.5, 0]">
+			<ngt-box-geometry />
+			<ngt-mesh-standard-material color="steelblue" />
+		</ngt-mesh>
+
+		<!-- Disable multisampling and use FXAA instead -->
+		<ngtp-effect-composer [options]="{ multisampling: 0 }">
+			<ngtp-fxaa />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpFXAA],
+	schemas: [CUSTOM_ELEMENTS_SCHEMA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```

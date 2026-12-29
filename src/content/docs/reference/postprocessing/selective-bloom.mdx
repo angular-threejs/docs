@@ -69,18 +69,29 @@ export class SceneGraph {
 
 ## Options
 
-| Property             | Type      | Default | Description                              |
-| -------------------- | --------- | ------- | ---------------------------------------- |
-| `selectionLayer`     | `number`  | `10`    | Layer for selected objects               |
-| `inverted`           | `boolean` | `false` | Invert selection (bloom on non-selected) |
-| `ignoreBackground`   | `boolean` | `false` | Ignore background in bloom               |
-| `intensity`          | `number`  | `1`     | Bloom intensity                          |
-| `luminanceThreshold` | `number`  | `1`     | Luminance threshold                      |
-| `luminanceSmoothing` | `number`  | `0.03`  | Luminance smoothing                      |
+`mipmapBlur` (along with `scene` and `camera`) is structural and reconstructs `SelectiveBloomEffect` when changed. All other options — as well as `[selection]` and `[lights]` — update live in place without reconstructing the effect.
+
+| Property             | Type            | Default             | Update Mode | Description                                     |
+| -------------------- | --------------- | ------------------- | ----------- | ----------------------------------------------- |
+| `mipmapBlur`         | `boolean`       | `false`             | Structural  | Use mipmap blur (reconstructs effect on change) |
+| `selectionLayer`     | `number`        | `10`                | Live        | Layer for selected objects                      |
+| `inverted`           | `boolean`       | `false`             | Live        | Invert selection (bloom on non-selected)        |
+| `ignoreBackground`   | `boolean`       | `false`             | Live        | Ignore background in bloom                      |
+| `intensity`          | `number`        | `1`                 | Live        | Bloom intensity                                 |
+| `luminanceThreshold` | `number`        | `1`                 | Live        | Luminance threshold                             |
+| `luminanceSmoothing` | `number`        | `0.03`              | Live        | Luminance smoothing                             |
+| `radius`             | `number`        | `0.85`              | Live        | Mipmap blur radius                              |
+| `levels`             | `number`        | `undefined`         | Live        | Number of mipmap blur levels                    |
+| `kernelSize`         | `KernelSize`    | `KernelSize.LARGE`  | Live        | Blur kernel size                                |
+| `blendFunction`      | `BlendFunction` | `BlendFunction.ADD` | Live        | How the effect blends with the scene            |
+| `opacity`            | `number`        | `undefined`         | Live        | Opacity of the bloom effect                     |
+| `resolutionScale`    | `number`        | `0.5`               | Live        | Resolution scale factor for the bloom pass      |
+| `width`              | `number`        | `undefined`         | Live        | Explicit render width for the bloom pass        |
+| `height`             | `number`        | `undefined`         | Live        | Explicit render height for the bloom pass       |
 
 ## Declarative Selection (`NgtSelection` / `NgtSelectionApi`)
 
-Instead of passing `[selection]` manually, attach `NgtSelectionApi` as a `hostDirectives` entry (or wrapper directive) and mark meshes with `[select]`. `NgtpSelectiveBloom` automatically injects `NgtSelectionApi` when available and blooms whatever is currently selected:
+Instead of passing `[selection]` manually, attach `NgtSelectionApi` as a `hostDirectives` entry (or wrapper directive) and mark objects with `[select]`. `NgtpSelectiveBloom` automatically injects `NgtSelectionApi` when available and blooms whatever is currently selected. You can also use `[selectExclude]` to opt a subtree out of an ancestor `[select]` traversal — see [NgtSelection](/reference/core/selection/) for full details:
 
 ```angular-ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, signal, viewChild } from '@angular/core';

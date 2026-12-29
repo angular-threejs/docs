@@ -26,24 +26,32 @@ SMAA (Subpixel Morphological Anti-Aliasing) is a high-quality anti-aliasing tech
 ## Usage
 
 ```angular-ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgtpEffectComposer, NgtpSMAA } from 'angular-three-postprocessing';
 
 @Component({
-  template: `
-    <ngtp-effect-composer [options]="{ multisampling: 0 }">
-      <ngtp-smaa />
-    </ngtp-effect-composer>
-  `,
-  imports: [NgtpEffectComposer, NgtpSMAA],
+	template: `
+		<ngtp-effect-composer [options]="{ multisampling: 0 }">
+			<ngtp-smaa />
+		</ngtp-effect-composer>
+	`,
+	imports: [NgtpEffectComposer, NgtpSMAA],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SceneGraph {}
 ```
 
-## Options
+## Inputs & Options
 
-| Property | Type         | Default           | Description                               |
-| -------- | ------------ | ----------------- | ----------------------------------------- |
-| `preset` | `SMAAPreset` | `SMAAPreset.HIGH` | Quality preset (LOW, MEDIUM, HIGH, ULTRA) |
+`NgtpSMAA` hosts the `NgtpEffect` directive (`[blendFunction]` and `[opacity]`). All inputs and `[options]` properties update live in place without reconstructing `SMAAEffect` (`preset` is applied via `effect.applyPreset()`).
+
+| Input / Option      | Type                | Default             | Description                                                                    |
+| ------------------- | ------------------- | ------------------- | ------------------------------------------------------------------------------ |
+| `blendFunction`     | `BlendFunction`     | `BlendFunction.SRC` | Direct `NgtpEffect` input (`[blendFunction]`)                                  |
+| `opacity`           | `number`            | `undefined`         | Direct `NgtpEffect` input (`[opacity]`)                                        |
+| `preset`            | `SMAAPreset`        | `SMAAPreset.MEDIUM` | Quality preset (`LOW`, `MEDIUM`, `HIGH`, `ULTRA`), applied via `applyPreset()` |
+| `edgeDetectionMode` | `EdgeDetectionMode` | `undefined`         | Edge detection algorithm (`DEPTH`, `LUMA`, `COLOR`)                            |
+| `predicationMode`   | `PredicationMode`   | `undefined`         | Predicated thresholding mode (`DISABLED`, `DEPTH`, `CUSTOM`)                   |
 
 ## Note
 
@@ -53,8 +61,8 @@ When using SMAA, you typically want to disable the built-in multisampling on the
 
 ```angular-html
 <ngtp-effect-composer [options]="{ multisampling: 0 }">
-  <ngtp-smaa [options]="{ preset: SMAAPreset.ULTRA }" />
-  <!-- Other effects -->
-  <ngtp-bloom [options]="{ intensity: 0.5 }" />
+	<ngtp-smaa [options]="{ preset: SMAAPreset.ULTRA }" />
+	<!-- Other effects -->
+	<ngtp-bloom [options]="{ intensity: 0.5 }" />
 </ngtp-effect-composer>
 ```

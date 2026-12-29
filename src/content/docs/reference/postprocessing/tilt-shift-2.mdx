@@ -56,6 +56,10 @@ export class SceneGraph {}
 | `samples`   | `number` | `10`         | Number of blur samples                          |
 | `direction` | `[x, y]` | `[1, 1]`     | Blur direction                                  |
 
+## Custom Effect Accessors (`TiltShift2Effect`)
+
+The underlying `TiltShift2Effect` class exposes direct getters/setters for imperative updates: `blur`, `taper`, `start`, `end`, `samples`, and `direction`.
+
 ## Example: Diagonal Focus Band
 
 ```angular-ts
