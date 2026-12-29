@@ -6,14 +6,16 @@ interface Props {
 	hint?: string;
 }
 
-const { class: className = '', height = 'lg', badge = '3D', hint = 'Interactive Preview' } = Astro.props;
+const { class: className = '', height = 'lg', badge, hint = 'Interactive Preview' } = Astro.props;
 ---
 
 <div class:list={['ngt-stage not-content flex w-full flex-col', className]}>
-	<div class="ngt-stage-bar">
-		<span class="ngt-stage-badge">{badge}</span>
-		{hint && <span class="ngt-stage-hint">{hint}</span>}
-	</div>
+	{(badge || hint) && (
+		<div class="ngt-stage-bar">
+			{badge && <span class="ngt-stage-badge">{badge}</span>}
+			{hint && <span class="ngt-stage-hint">{hint}</span>}
+		</div>
+	)}
 	<div class:list={['relative w-full', height === 'md' ? 'h-[384px]' : 'h-[560px]']}>
 		<slot />
 	</div>

@@ -45,7 +45,7 @@ pre,
    Scoped strictly to sidebar doc pages so splash/hero pages stay centered.
    -------------------------------------------------------------------------- */
 :root[data-has-sidebar]:not([data-has-hero]) {
-	--sl-content-width: 74rem;
+	--sl-content-width: 56rem;
 }
 
 @media (min-width: 72rem) {
@@ -54,7 +54,7 @@ pre,
 	}
 }
 
-:root:not([data-has-hero]) .sl-markdown-content > :is(p, ul, ol, dl, blockquote, .starlight-aside) {
+:root:not([data-has-hero]) .sl-markdown-content > :is(p, ul, ol, dl, blockquote) {
 	max-width: var(--ngt-prose-measure);
 }
 
