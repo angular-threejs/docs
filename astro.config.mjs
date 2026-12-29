@@ -135,6 +135,7 @@ export default defineConfig({
 			routeMiddleware: ['./src/route-data.ts'],
 			components: {
 				Banner: './src/components/ui/global-banner.astro',
+				Head: './src/components/ui/head.astro',
 			},
 			plugins: [
 				ngtSidebar(),

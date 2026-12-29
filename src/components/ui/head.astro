@@ -1,0 +1,11 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import spaceGroteskWoff2 from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import plusJakartaSansWoff2 from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import geistMonoWoff2 from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+---
+
+<Default />
+<link rel="preload" as="font" type="font/woff2" href={spaceGroteskWoff2} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={plusJakartaSansWoff2} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={geistMonoWoff2} crossorigin />

@@ -1,0 +1,83 @@
+@theme {
+	--font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	/* Surgical orchid accent ramp (full 11-step scale) */
+	--color-accent-50: #faf5ff;
+	--color-accent-100: #f3e8ff;
+	--color-accent-200: #d8b4fe;
+	--color-accent-300: #c084fc;
+	--color-accent-400: #a855f7;
+	--color-accent-500: #9333ea;
+	--color-accent-600: #7e22ce;
+	--color-accent-700: #6b21a8;
+	--color-accent-800: #581c87;
+	--color-accent-900: #3b0764;
+	--color-accent-950: #1e1130;
+
+	/* Neutral cool graphite/slate gray ramp (full 11-step scale) */
+	--color-gray-50: #f8f9fb;
+	--color-gray-100: #f1f3f7;
+	--color-gray-200: #e4e8f0;
+	--color-gray-300: #cdd4e0;
+	--color-gray-400: #8b95a6;
+	--color-gray-500: #5a6476;
+	--color-gray-600: #2a2f3d;
+	--color-gray-700: #1b1f29;
+	--color-gray-800: #12141b;
+	--color-gray-900: #0b0c10;
+	--color-gray-950: #06070a;
+}
+
+/* Studio Graphite — Dark theme (default) */
+:root {
+	--sl-color-bg: #0b0c10;
+	--sl-color-bg-nav: #0e1016;
+	--sl-color-bg-sidebar: #0e1016;
+	--sl-color-accent: #9333ea;
+	--sl-color-accent-high: #d8b4fe;
+	--sl-color-accent-low: rgba(192, 132, 252, 0.14);
+	--sl-color-text-invert: #0b0c10;
+	--sl-color-hairline-light: rgba(255, 255, 255, 0.09);
+	--sl-color-hairline: rgba(255, 255, 255, 0.07);
+	--sl-color-hairline-shade: rgba(255, 255, 255, 0.09);
+
+	--ngt-surface-1: #111319;
+	--ngt-surface-2: #171a22;
+	--ngt-stage-bg: #0d0f14;
+	--ngt-border-subtle: rgba(255, 255, 255, 0.09);
+	--ngt-border-strong: rgba(255, 255, 255, 0.16);
+	--ngt-axis-cyan: #22d3ee;
+	--ngt-axis-cyan-soft: rgba(34, 211, 238, 0.12);
+	--ngt-grid-line: rgba(255, 255, 255, 0.04);
+	--ngt-radius-stage: 0.625rem;
+	--ngt-prose-measure: 66ch;
+	--ngt-hero-glow: rgba(147, 51, 234, 0.16);
+	--ngt-nav-bg-translucent: rgba(14, 16, 22, 0.78);
+}
+
+/* Studio Graphite — Light theme */
+:root[data-theme='light'] {
+	--sl-color-bg: #f8f9fb;
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #f3f5f8;
+	--sl-color-accent: #7e22ce;
+	--sl-color-accent-high: #581c87;
+	--sl-color-accent-low: #f3e8ff;
+	--sl-color-text-invert: #ffffff;
+	--sl-color-hairline-light: rgba(15, 23, 42, 0.09);
+	--sl-color-hairline: rgba(15, 23, 42, 0.08);
+	--sl-color-hairline-shade: rgba(15, 23, 42, 0.09);
+
+	--ngt-surface-1: #ffffff;
+	--ngt-surface-2: #eef0f5;
+	--ngt-stage-bg: #f1f3f7;
+	--ngt-border-subtle: rgba(15, 23, 42, 0.09);
+	--ngt-border-strong: rgba(15, 23, 42, 0.16);
+	--ngt-axis-cyan: #0e7490;
+	--ngt-axis-cyan-soft: rgba(14, 116, 144, 0.09);
+	--ngt-grid-line: rgba(15, 23, 42, 0.045);
+	--ngt-hero-glow: rgba(126, 34, 206, 0.09);
+	--ngt-nav-bg-translucent: rgba(255, 255, 255, 0.82);
+}
